@@ -211,7 +211,7 @@ def newsletter_top():
 
 
 def newsletter_prompt():
-    """The small signup panel that slides in after 45 seconds or 70% scroll (built by the script in SITE_HEAD)."""
+    """The small signup panel that slides in after 20 seconds or 70% scroll (built by the script in SITE_HEAD)."""
     form = newsletter_form("pop")
     if not form:
         return ""
@@ -385,7 +385,7 @@ SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
         .catch(function(){m.textContent="That did not go through. Please try again in a minute."})
         .finally(function(){b.disabled=false})})</script>
     <script>(function(){var H=__NL_POP__;if(!H)return;
-      // The signup panel: opened from the Subscribe item in the menu, or by itself after 45 seconds or 70% scroll.
+      // The signup panel: opened from the Subscribe item in the menu, or by itself after 20 seconds or 70% scroll.
       var K="kbai-nl",P=location.pathname,panel=null,t;
       function get(){try{return localStorage.getItem(K)}catch(e){return null}}
       function close(remember){if(!panel)return;panel.remove();panel=null;document.documentElement.classList.remove("nl-pop-open");removeEventListener("keydown",esc);
@@ -411,7 +411,7 @@ SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
           n.insertBefore(a,n.querySelector(".theme-toggle"))}
         var v=get();
         if(/^\/(newsletter|privacy|will-ai-take-my-job)\//.test(P)||v==="subscribed"||(v&&v.indexOf("closed:")===0&&Date.now()-(+v.slice(7))<2592e6))return;   // no automatic prompt here, after a signup, or for 30 days after a close
-        t=setTimeout(auto,45e3);addEventListener("scroll",onScroll,{passive:true})})})()</script>
+        t=setTimeout(auto,20e3);addEventListener("scroll",onScroll,{passive:true})})})()</script>
     <script>if(!CSS.supports("scroll-initial-target","nearest"))addEventListener("DOMContentLoaded",function(){var n=document.querySelector(".nav-scroll")||document.querySelector(".site-nav"),a=n&&n.querySelector(".active");if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
     <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?(.+)"}},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[download],[rel~=nofollow],[target=_blank],[aria-current=page]"}}]},"eagerness":"moderate"}]}</script>""".replace("__NL_ENDPOINT__", NEWSLETTER_ENDPOINT).replace("__NL_KEY__", NEWSLETTER_KEY).replace("__NL_POP__", json.dumps(newsletter_prompt()))
 
