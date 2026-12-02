@@ -29,7 +29,7 @@ NEWSLETTER_ENDPOINT = f"{NEWSLETTER_URL}/rest/v1/rpc/" if NEWSLETTER_URL and NEW
 NEWSLETTER_CONSENT = "One email a week. Unsubscribe any time."
 # Address published on /privacy/ for data requests. Empty = the LinkedIn contact from the about page is shown instead.
 PRIVACY_EMAIL = ""
-PRIVACY_UPDATED = "2026-11-22"   # change when the policy's substance changes
+PRIVACY_UPDATED = "2026-12-02"   # change when the policy's substance changes
 
 
 def slugify(name):
@@ -197,7 +197,7 @@ def newsletter_form(uid, action="subscribe"):
     leave = action == "unsubscribe"
     label = "Email address to remove" if leave else "Get the weekly summary by email"
     note = "" if leave else f'<p class="nl-note">{NEWSLETTER_CONSENT} <a href="/privacy/">Privacy</a>.</p>'
-    return (f'<form class="nl-form" data-nl="{action}" novalidate><label class="nl-label" for="nl-{uid}">{label}</label>'
+    return (f'<form class="nl-form" data-nl="{action}" data-clarity-mask="True" novalidate><label class="nl-label" for="nl-{uid}">{label}</label>'
             f'<div class="nl-row"><input type="email" id="nl-{uid}" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>'
             '<input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
             f'<button type="submit" class="nl-btn">{"Remove me" if leave else "Subscribe"}</button></div>'
@@ -265,6 +265,13 @@ def site_nav(active, page_path=None):
 #  - speculation rules: prefetch (never prerender, so no script or analytics runs) a same-site page on hover or touch;
 #    URLs with a query string (?r=, ?job=, ?q=...), data files, downloads and nofollow links are left alone
 SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zmpdib89a2");
+    </script>
     <style>
         :root{color-scheme:dark;--bg:#09090b;--bg-card:#111113;--border:#26262a;--line:#3f3f46;--mark:#3f3f46;--mark-hover:#71717a;--text:#f4f4f5;--text-muted:#a1a1aa;--text-dim:#8f8f99;--red:#ef4444;--red-text:#f87171;--radius:6px;--gutter:1.5rem;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;--orange:#f97316;--amber:#f59e0b;--yellow:#eab308;--green:#22c55e;--warn:#fb923c;--good:#4ade80;--hover-line:#7f1d1d;--on-acc:#09090b}
         :root[data-theme="light"]{color-scheme:light;--bg:#fafaf9;--bg-card:#f4f4f5;--border:#e4e4e7;--line:#a1a1aa;--mark:#d4d4d8;--mark-hover:#a1a1aa;--text:#18181b;--text-muted:#52525b;--text-dim:#6b6b74;--red:#dc2626;--red-text:#b91c1c;--orange:#c2410c;--amber:#b45309;--yellow:#a16207;--green:#15803d;--warn:#c2410c;--good:#15803d;--hover-line:#fca5a5;--on-acc:#fff}
