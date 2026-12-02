@@ -9,15 +9,6 @@
     "link": "https://developers.openai.com/api/docs/deprecations"
   },
   {
-    "name": "OpenAI Legacy GPT Image Models",
-    "dateAnnounced": "2026-06-02",
-    "dateShutdown": "2026-12-01",
-    "description": "OpenAI removes gpt-image-1-mini, gpt-image-1.5 and chatgpt-image-latest from the API on December 1, 2026, months after this generation replaced DALL·E. gpt-image-1.5 only shipped on December 16, 2025, so it gets about 350 days. The models that buried DALL·E don't outlive it by much.",
-    "replacement": "gpt-image-2.6-sunburst / gpt-image-2.6-flare",
-    "killedBy": "OpenAI",
-    "link": "https://developers.openai.com/api/docs/deprecations"
-  },
-  {
     "name": "OpenAI GPT-5 (original snapshots), o3 & o3-pro",
     "dateAnnounced": "2026-06-11",
     "dateShutdown": "2026-12-11",
@@ -43,24 +34,6 @@
     "replacement": "gpt-transcribe / gpt-live-transcribe",
     "link": "https://developers.openai.com/api/docs/deprecations#2026-08-26-transcription-models",
     "description": "On August 26 OpenAI deprecated whisper-1 (its original speech-to-text API from March 2023) together with gpt-4o-transcribe, gpt-4o-mini-transcribe and gpt-4o-transcribe-diarize, the last of which shipped in October 2025. All four die February 26, 2027. The open-source Whisper weights are unaffected; the hosted endpoint that made them a product is not."
-  },
-  {
-    "name": "Claude Sonnet 4.5",
-    "dateAnnounced": "2026-09-30",
-    "dateShutdown": "2026-11-30",
-    "killedBy": "Anthropic",
-    "replacement": "claude-sonnet-5-5",
-    "link": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-    "description": "Anthropic's September 2025 coding model, billed at launch as the best in the world for agents and computer use, retires from the Claude API on November 30. Anthropic announced the retirement on the model's first birthday. Opus 4.5 is next: on November 23 Anthropic set its retirement for January 22, 2027."
-  },
-  {
-    "name": "OpenAI Agent Builder, Evals & Reusable Prompts",
-    "dateAnnounced": "2026-06-03",
-    "dateShutdown": "2026-11-30",
-    "killedBy": "OpenAI",
-    "replacement": "Agents SDK; Workspace Agents in ChatGPT; prompts in your own code; Promptfoo for evals",
-    "link": "https://developers.openai.com/api/docs/deprecations",
-    "description": "The visual agent canvas OpenAI introduced at DevDay 2025 as the centrepiece of AgentKit dies on November 30, along with the Evals platform and the /v1/prompts API. Evals goes read-only on October 31. Agent Builder lasted eight months in beta before its death was announced."
   },
   {
     "name": "Reddit Public API (unregistered apps)",
@@ -243,24 +216,6 @@
     "replacement": "Google Antigravity",
     "link": "https://www.timesofai.com/news/google-jules-antigravity/",
     "description": "Google's asynchronous coding agent, which took a GitHub task, worked in a cloud VM and opened a pull request, entered beta in May 2025 and went GA that August. On October 29, 2026 Google said it is winding Jules down and folding the work into Antigravity. New tasks stop on November 11, when Jules turns read-only; it shuts down completely on December 31. Code already pushed to GitHub stays; session changes that were never pushed do not."
-  },
-  {
-    "name": "Mozilla Solo",
-    "dateAnnounced": "2026-10-01",
-    "dateShutdown": "2026-11-30",
-    "killedBy": "Mozilla",
-    "replacement": "None; export a ZIP of your site, domains move to Name.com",
-    "link": "https://www.theregister.com/software/2026/11/13/mozilla-leaves-solo-website-owners-to-go-it-alone-as-hosting-shuts-down/5309632",
-    "description": "Mozilla's AI website builder for sole traders, launched in December 2023 as a 'Mozilla Innovation Project': describe your business and an LLM wrote and hosted the site. About 54,000 people built pages with it. It 'will cease operations on Nov 30, 2026', and every site and its data are deleted that day. Users get a ZIP with an HTML export and a CSV of image links; the images have to be downloaded one by one. Mozilla gave no reason beyond 'Sometimes, that means making the decision to bring a product to an end.'"
-  },
-  {
-    "name": "Gemini 2.5 Pro & 2.5 Flash (Gemini API)",
-    "dateAnnounced": "2026-11-02",
-    "dateShutdown": "2026-12-01",
-    "killedBy": "Google",
-    "replacement": "gemini-3.8-flash for 2.5 Pro, gemini-3.5-flash-lite for 2.5 Flash (requests are rerouted automatically)",
-    "link": "https://aistudio.google.com/docs/deprecations",
-    "description": "Google's mid-2025 workhorses leave the Gemini API on December 1. Requests do not fail: calls to gemini-2.5-pro are rerouted to gemini-3.8-flash and calls to gemini-2.5-flash to gemini-3.5-flash-lite, so an app pinned to the old IDs keeps answering from a different model. Both went GA on June 17, 2025, and access had already been limited to existing users in September. Vertex AI retired the same models on October 20. gemini-2.5-flash-lite stays, with no shutdown date."
   },
   {
     "name": "Gemini Omni 1.1 Flash",

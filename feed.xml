@@ -5,8 +5,48 @@
     <link>https://killedbyai.net/</link>
     <description>A digital cemetery for discontinued AI models, apps, startups, and hardware.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://killedbyai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>OpenAI gpt-image-1-mini, gpt-image-1.5 &amp; chatgpt-image-latest: Killed by OpenAI (2026-12-01)</title>
+      <link>https://killedbyai.net/dead/openai-gpt-image-1-mini-1-5/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/openai-gpt-image-1-mini-1-5/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The image models that replaced DALL·E didn&#x27;t outlive it by much. OpenAI removed gpt-image-1-mini, gpt-image-1.5 and chatgpt-image-latest from the API on December 1, 2026. The oldest, gpt-image-1-mini, arrived at DevDay on October 6, 2025; gpt-image-1.5 shipped on December 16, 2025 and lasted about 350 days. Their successor, gpt-image-2, is itself scheduled to go on February 10, 2027.</description>
+      <category>model</category>
+    </item>
+    <item>
+      <title>Gemini 2.5 Pro &amp; 2.5 Flash (Gemini API): Killed by Google (2026-12-01)</title>
+      <link>https://killedbyai.net/dead/gemini-2-5-pro-flash-gemini-api/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/gemini-2-5-pro-flash-gemini-api/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google&#x27;s mid-2025 workhorses, generally available since June 17, 2025, left the Gemini API on December 1, 2026. Requests do not fail: calls to gemini-2.5-pro now go to gemini-3.8-flash and calls to gemini-2.5-flash to gemini-3.5-flash-lite, so an app pinned to the old IDs keeps answering from a different model, billed at the new model&#x27;s rates. Both were also removed from the model picker in Google AI Studio. Vertex AI had retired the same models on October 20; gemini-2.5-flash-lite stays.</description>
+      <category>model</category>
+    </item>
+    <item>
+      <title>Claude Sonnet 4.5 (Claude API): Killed by Anthropic (2026-11-30)</title>
+      <link>https://killedbyai.net/dead/claude-sonnet-4-5-claude-api/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/claude-sonnet-4-5-claude-api/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Anthropic&#x27;s September 2025 coding model, billed at launch as the best in the world for agents and computer use. Anthropic announced its retirement on September 30, 2026, the model&#x27;s first birthday, and retired it from the Claude API and its other Anthropic-run platforms on November 30. Amazon Bedrock still serves it as a deprecated model until April 8, 2027. Opus 4.5 follows on January 22, 2027.</description>
+      <category>model</category>
+    </item>
+    <item>
+      <title>OpenAI Agent Builder, Evals &amp; Reusable Prompts: Killed by OpenAI (2026-11-30)</title>
+      <link>https://killedbyai.net/dead/openai-agent-builder-evals-prompts/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/openai-agent-builder-evals-prompts/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The visual agent canvas OpenAI introduced at DevDay on October 6, 2025 as the centrepiece of AgentKit, shut down on November 30, 2026 together with the Evals platform (dashboard, API, datasets, prompt optimizer and graders) and the /v1/prompts API for reusable prompts. Agent Builder never left beta: its end was announced on June 3, 2026, eight months after launch. Evals went read-only on October 31.</description>
+      <category>service</category>
+    </item>
+    <item>
+      <title>Mozilla Solo: Killed by Mozilla (2026-11-30)</title>
+      <link>https://killedbyai.net/dead/mozilla-solo/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/mozilla-solo/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Mozilla&#x27;s AI website builder for sole traders, launched on December 12, 2023 as a &#x27;Mozilla Innovation Project&#x27;: describe your business and an LLM wrote and hosted the site, with a free custom domain. About 54,000 people built pages with it. Mozilla said it would &#x27;cease operations on Nov 30, 2026&#x27;, with every site and its data deleted that day. Mozilla gave no reason beyond &#x27;Sometimes, that means making the decision to bring a product to an end.&#x27; On December 2 soloist.ai still showed only the closing notice.</description>
+      <category>service</category>
+    </item>
     <item>
       <title>Vertex AI Extensions: Killed by Google Cloud (2026-11-26)</title>
       <link>https://killedbyai.net/dead/vertex-ai-extensions/</link>
@@ -205,46 +245,6 @@
       <guid isPermaLink="true">https://killedbyai.net/dead/perplexity-sonar-chat-completions-api/</guid>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <description>Perplexity&#x27;s search-grounded chat-completions API, launched January 21, 2025 with Sonar and Sonar Pro and later joined by sonar-reasoning-pro and sonar-deep-research. Support ended September 27, 2026, when the Agent API became the main surface. Synchronous and streaming calls are being silently rewritten as Agent API presets (sonar and sonar-pro become &#x27;fast&#x27;, reasoning-pro &#x27;low&#x27;, deep-research &#x27;high&#x27;); asynchronous requests are no longer supported. Some developers on migrated accounts reported HTTP 403 &#x27;agent_api_migration_required&#x27; errors from the old endpoint. The Sonar model lives on inside the Agent API and has outlived the API that carried its name.</description>
-      <category>service</category>
-    </item>
-    <item>
-      <title>Excel =COPILOT() Function: Killed by Microsoft (2026-09-14)</title>
-      <link>https://killedbyai.net/dead/excel-copilot-function/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/excel-copilot-function/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>A worksheet function that put an LLM inside a cell: =COPILOT(prompt, range) could summarize, classify or tag rows in place. It reached Beta Channel Insiders with a Microsoft 365 Copilot license on August 18, 2025, and Excel for the web through Frontier later, with Microsoft&#x27;s own warning, as Windows Central reported, not to use it for numerical calculations or anything with legal, regulatory or compliance implications. In a spreadsheet, that rules out a lot. It never left preview: message-center notice MC1454373 retired it on September 14, 2026, and the roadmap entry said only, &#x27;We have decided not to move forward with this feature.&#x27;</description>
-      <category>service</category>
-    </item>
-    <item>
-      <title>TruckSmarter Dispatch: Killed by Undisclosed Acquirer (2026-09-04)</title>
-      <link>https://killedbyai.net/dead/trucksmarter-dispatch/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/trucksmarter-dispatch/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>TruckSmarter ran a free load board used by more than 500,000 carriers. In September 2025, alongside a $16M round led by Socium Ventures, it launched Dispatch, an AI chat interface where drivers asked for freight in plain language and software agents handled the bidding and booking. On Tuesday, September 1, 2026 it told users it was being acquired, and on Friday, September 4 it switched the app off. Nobody will say who bought it; OTR Solutions, which had bought the factoring and banking arm in November 2025, says it wasn&#x27;t them.</description>
-      <category>app</category>
-    </item>
-    <item>
-      <title>Rilo: Killed by Adobe (2026-09-02)</title>
-      <link>https://killedbyai.net/dead/rilo/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/rilo/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>An Indian startup founded in 2025 by IIT Bombay alumni Dhruv Jaglan and Georgi Boby, selling AI agents for marketing work described in plain English: competitor intelligence, campaign research, social outreach, content repurposing and sales-call analysis. It raised $1M from Peak XV Partners, DeVC and Day Zero Ventures at a $10M valuation and, by Jaglan&#x27;s account, reached 10,000 users within months of launch. On September 2, 2026 Adobe acquired it in an undisclosed deal that licensed its technology and brought its six-person team into Adobe. The platform shut down after the deal; no switch-off date was published.</description>
-      <category>startup</category>
-    </item>
-    <item>
-      <title>Raptor mini (GitHub Copilot): Killed by GitHub / Microsoft (2026-09-01)</title>
-      <link>https://killedbyai.net/dead/raptor-mini-github-copilot/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/raptor-mini-github-copilot/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>GitHub&#x27;s own model, a fine-tuned GPT-5 mini pitched for fast, accurate inline suggestions and explanations. It entered public preview on November 10, 2025, only ever in VS Code&#x27;s Copilot Chat, and was listed as generally available by August 2026. On September 1 GitHub removed it from Copilot Chat, inline edits, ask and agent modes and code completions, in the same changelog that retired a batch of Claude and Gemini models. Unlike those, Raptor mini existed nowhere else: 295 days, start to finish. Its replacement is MAI-Code-1.1-Flash, whose predecessor was pulled from Copilot nine days later.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>Microsoft Edge Real-Time Video Translation: Killed by Microsoft (2026-08-27)</title>
-      <link>https://killedbyai.net/dead/microsoft-edge-real-time-video-translation/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/microsoft-edge-real-time-video-translation/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>On-device AI dubbing for the web. You hovered over a video, clicked Translate, and Edge downloaded a roughly 200 MB language model and replaced the audio track in real time. Shown off at Build 2024, it shipped in Edge 141 in October 2025, but only on Windows PCs with at least 12 GB of RAM and a four-core CPU, and only in select markets. Edge 152 began retiring it on August 27, 2026, less than eleven months later, in the same release that killed Edge Drop. Microsoft gave no reason.</description>
       <category>service</category>
     </item>
   </channel>

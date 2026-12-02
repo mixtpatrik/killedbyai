@@ -289,7 +289,7 @@
         "text": "Deadline for rival bids. A coalition of 42 state attorneys general, led by California, has by now asked the court to stop the sale of users' private chats and personal data. The auction is set for December 1 and the sale hearing for December 3 and 4."
       }
     ],
-    "aftermath": "If no buyer takes the app itself, Character.AI has said the platform will be wound down. The base bid at the December 1 auction comes from Smirks and Pangs Acquisition LLC, an anonymous Delaware company formed on November 13, and the assets include users' chat histories. A coalition of 42 state attorneys general, led by California, has asked the bankruptcy court to stop the sale of users' private chats and personal data. Disney's separate offer covers technology only, so it would not keep the service running.",
+    "aftermath": "If no buyer takes the app itself, Character.AI has said the platform will be wound down. The base bid for the platform comes from Smirks and Pangs Acquisition LLC, an anonymous Delaware company formed on November 13; on November 30 the court reportedly approved its $10 million offer as the floor, with a $350,000 break-up fee if someone else wins. The assets include users' chat histories, and no auction result had been published by December 2. A coalition of 42 state attorneys general, led by California, has asked the bankruptcy court to stop the sale of users' private chats and personal data. Disney's separate offer covers technology only, so it would not keep the service running.",
     "faq": [
       {
         "q": "Is Character.AI dead?",
@@ -2788,5 +2788,76 @@
     "deathType": "model-upgrade",
     "link": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
     "description": "AI21's hybrid Mamba-transformer models arrived on Amazon Bedrock on September 23, 2024, in us-east-1 only. AWS moved ai21.jamba-1-5-large-v1:0 and ai21.jamba-1-5-mini-v1:0 to Legacy on May 26, 2026, which cut off new customers, put them on paid public extended access from August 26, and reached end of life on November 26. AWS's policy is that requests to a model fail on or soon after that date. It named no replacement. Google Cloud had already shut both Jamba 1.5 models down on February 27, 2026."
+  },
+  {
+    "name": "Claude Sonnet 4.5 (Claude API)",
+    "slug": "claude-sonnet-4-5-claude-api",
+    "dateAdded": "2026-12-02",
+    "dateOpen": "2025-09-29",
+    "dateClose": "2026-11-30",
+    "type": "model",
+    "causeOfDeath": "Model Upgrade",
+    "killedBy": "Anthropic",
+    "deathType": "model-upgrade",
+    "link": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "description": "Anthropic's September 2025 coding model, billed at launch as the best in the world for agents and computer use. Anthropic announced its retirement on September 30, 2026, the model's first birthday, and retired it from the Claude API and its other Anthropic-run platforms on November 30. Amazon Bedrock still serves it as a deprecated model until April 8, 2027. Opus 4.5 follows on January 22, 2027.",
+    "replacement": "claude-sonnet-5-5, the replacement Anthropic names."
+  },
+  {
+    "name": "OpenAI Agent Builder, Evals & Reusable Prompts",
+    "slug": "openai-agent-builder-evals-prompts",
+    "dateAdded": "2026-12-02",
+    "dateOpen": "2025-10-06",
+    "dateClose": "2026-11-30",
+    "type": "service",
+    "causeOfDeath": "Product Cleanup",
+    "killedBy": "OpenAI",
+    "deathType": "feature-removed",
+    "link": "https://developers.openai.com/api/docs/deprecations",
+    "description": "The visual agent canvas OpenAI introduced at DevDay on October 6, 2025 as the centrepiece of AgentKit, shut down on November 30, 2026 together with the Evals platform (dashboard, API, datasets, prompt optimizer and graders) and the /v1/prompts API for reusable prompts. Agent Builder never left beta: its end was announced on June 3, 2026, eight months after launch. Evals went read-only on October 31.",
+    "replacement": "The Agents SDK or Workspace Agents in ChatGPT for agents, prompts kept in your own code, and Promptfoo for evals, as OpenAI recommends. ChatKit stays available."
+  },
+  {
+    "name": "Mozilla Solo",
+    "slug": "mozilla-solo",
+    "dateAdded": "2026-12-02",
+    "dateOpen": "2023-12-12",
+    "dateClose": "2026-11-30",
+    "type": "service",
+    "causeOfDeath": "Product Cleanup",
+    "killedBy": "Mozilla",
+    "deathType": "product-killed",
+    "link": "https://www.theregister.com/software/2026/11/13/mozilla-leaves-solo-website-owners-to-go-it-alone-as-hosting-shuts-down/5309632",
+    "description": "Mozilla's AI website builder for sole traders, launched on December 12, 2023 as a 'Mozilla Innovation Project': describe your business and an LLM wrote and hosted the site, with a free custom domain. About 54,000 people built pages with it. Mozilla said it would 'cease operations on Nov 30, 2026', with every site and its data deleted that day. Mozilla gave no reason beyond 'Sometimes, that means making the decision to bring a product to an end.' On December 2 soloist.ai still showed only the closing notice.",
+    "collateral": "Hosted sites and their data were deleted. The export was a ZIP with the HTML and a CSV of image links, so images had to be downloaded one by one.",
+    "replacement": "None. Mozilla pointed users to other website builders, and Solo domains could be moved to Name.com."
+  },
+  {
+    "name": "OpenAI gpt-image-1-mini, gpt-image-1.5 & chatgpt-image-latest",
+    "slug": "openai-gpt-image-1-mini-1-5",
+    "dateAdded": "2026-12-02",
+    "dateOpen": "2025-10-06",
+    "dateClose": "2026-12-01",
+    "type": "model",
+    "causeOfDeath": "Model Upgrade",
+    "killedBy": "OpenAI",
+    "deathType": "model-upgrade",
+    "link": "https://developers.openai.com/api/docs/deprecations",
+    "description": "The image models that replaced DALL·E didn't outlive it by much. OpenAI removed gpt-image-1-mini, gpt-image-1.5 and chatgpt-image-latest from the API on December 1, 2026. The oldest, gpt-image-1-mini, arrived at DevDay on October 6, 2025; gpt-image-1.5 shipped on December 16, 2025 and lasted about 350 days. Their successor, gpt-image-2, is itself scheduled to go on February 10, 2027.",
+    "replacement": "gpt-image-2.6-sunburst or gpt-image-2.6-flare."
+  },
+  {
+    "name": "Gemini 2.5 Pro & 2.5 Flash (Gemini API)",
+    "slug": "gemini-2-5-pro-flash-gemini-api",
+    "dateAdded": "2026-12-02",
+    "dateOpen": "2025-06-17",
+    "dateClose": "2026-12-01",
+    "type": "model",
+    "causeOfDeath": "Model Upgrade",
+    "killedBy": "Google",
+    "deathType": "model-upgrade",
+    "link": "https://aistudio.google.com/docs/deprecations",
+    "description": "Google's mid-2025 workhorses, generally available since June 17, 2025, left the Gemini API on December 1, 2026. Requests do not fail: calls to gemini-2.5-pro now go to gemini-3.8-flash and calls to gemini-2.5-flash to gemini-3.5-flash-lite, so an app pinned to the old IDs keeps answering from a different model, billed at the new model's rates. Both were also removed from the model picker in Google AI Studio. Vertex AI had retired the same models on October 20; gemini-2.5-flash-lite stays.",
+    "replacement": "gemini-3.8-flash for 2.5 Pro and gemini-3.5-flash-lite for 2.5 Flash, applied automatically."
   }
 ]
