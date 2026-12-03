@@ -29,7 +29,8 @@ NEWSLETTER_ENDPOINT = f"{NEWSLETTER_URL}/rest/v1/rpc/" if NEWSLETTER_URL and NEW
 NEWSLETTER_CONSENT = "One email a week. Unsubscribe any time."
 # Address published on /privacy/ for data requests. Empty = the LinkedIn contact from the about page is shown instead.
 PRIVACY_EMAIL = ""
-PRIVACY_UPDATED = "2026-12-02"   # change when the policy's substance changes
+KOFI_URL = "https://ko-fi.com/killedbyai"   # reader tips; empty hides every support link
+PRIVACY_UPDATED = "2026-12-03"   # change when the policy's substance changes
 
 
 def slugify(name):
@@ -228,13 +229,14 @@ def footer_links(active=None):
             ("Jobs", [("/layoffs/", "AI layoffs tracker"), ("/jobs/", "Jobs replaced by AI"), ("/will-ai-take-my-job/", "Will AI take my job?")]),
             ("Data", ([("/newsletter/", "Weekly newsletter")] if NEWSLETTER_ENDPOINT else [])
                      + [("/embed/", "Embed &amp; share"), ("/api/", "JSON API"), ("/feed.xml", "RSS"), ("/deprecations.ics", "Shutdown calendar (.ics)")]),
-            ("About", [("/about/", "About &amp; methodology"), ("/about/#corrections", "Submit a correction"), ("/privacy/", "Privacy policy")])]
+            ("About", [("/about/", "About &amp; methodology"), ("/about/#corrections", "Submit a correction"), ("/privacy/", "Privacy policy")] + ([(KOFI_URL, "Support on Ko-fi")] if KOFI_URL else []))]
     brand = ('<div class="footer-brand"><a class="footer-logo" href="/">Killed by <span>AI</span></a>'
              '<p>Every dead AI tool, model and startup, dated and sourced.</p></div>')
     form = "" if active == "/newsletter/" else newsletter_form("footer")   # the newsletter page has its own form
     out = [f'<div class="footer-top">{brand}{form}</div>' if form else brand, '<div class="footer-cols">']
     for title, links in cols:
-        items = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links)
+        ext = ' rel="noopener"'   # off-site links (Ko-fi)
+        items = "".join(f'<li><a href="{h}"{ext if h.startswith("http") else ""}>{t}</a></li>' for h, t in links)
         out.append(f'<nav class="footer-col" aria-label="{title}"><p class="footer-h">{title}</p><ul>{items}</ul></nav>')
     out.append("</div>")
     return "".join(out)
@@ -383,12 +385,12 @@ SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
         t.addEventListener("click",function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});var h=document.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}})}
     })})()</script>
     <script>addEventListener("submit",function(e){var f=e.target;if(!f.matches||!f.matches("form[data-nl]"))return;e.preventDefault();
-      var m=f.querySelector(".nl-msg"),b=f.querySelector("button"),v=f.email.value.trim(),un=f.dataset.nl==="unsubscribe";
+      var m=f.querySelector(".nl-msg"),b=f.querySelector("button"),v=f.email.value.trim(),un=f.dataset.nl==="unsubscribe",KF="__KOFI__";
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="Please enter a valid email address.";f.email.focus();return}
       b.disabled=true;m.textContent=un?"Removing\u2026":"Subscribing\u2026";
       fetch("__NL_ENDPOINT__"+(un?"newsletter_unsubscribe":"newsletter_subscribe"),{method:"POST",headers:{"Content-Type":"application/json",apikey:"__NL_KEY__"},body:JSON.stringify(un?{p_email:v}:{p_email:v,p_source:location.pathname,p_website:f.website.value})})
         .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||r.status);return j})})
-        .then(function(){m.textContent=un?"Done. That address is off the list.":"You are on the list. The first weekly issue is on its way soon.";f.email.value="";if(!un){try{localStorage.setItem("kbai-nl","subscribed")}catch(e){}if(window.gtag)gtag("event","newsletter_signup",{page_path:location.pathname,form:f.email.id})}})
+        .then(function(){m.textContent=un?"Done. That address is off the list.":"You are on the list. The first weekly issue is on its way soon.";if(!un&&KF){var a=document.createElement("a");a.href=KF;a.rel="noopener";a.target="_blank";a.textContent="Buy the graveyard a coffee";m.appendChild(document.createTextNode(" Like the site? "));m.appendChild(a);m.appendChild(document.createTextNode("."))}f.email.value="";if(!un){try{localStorage.setItem("kbai-nl","subscribed")}catch(e){}if(window.gtag)gtag("event","newsletter_signup",{page_path:location.pathname,form:f.email.id})}})
         .catch(function(){m.textContent="That did not go through. Please try again in a minute."})
         .finally(function(){b.disabled=false})})</script>
     <script>(function(){var H=__NL_POP__;if(!H)return;
@@ -403,7 +405,7 @@ SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
         panel=document.createElement("aside");panel.className="nl-pop";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Weekly newsletter");panel.innerHTML=H;document.body.appendChild(panel);
         document.documentElement.classList.add("nl-pop-open");
         panel.querySelector(".nl-pop-x").addEventListener("click",function(){close(true)});addEventListener("keydown",esc);
-        var m=panel.querySelector(".nl-msg");new MutationObserver(function(){if(/on the list/.test(m.textContent))setTimeout(function(){close(false)},4000)}).observe(m,{childList:true,characterData:true,subtree:true});
+        var m=panel.querySelector(".nl-msg");new MutationObserver(function(){if(/on the list/.test(m.textContent))setTimeout(function(){close(false)},9000)}).observe(m,{childList:true,characterData:true,subtree:true});
         if(byHand)panel.querySelector("input[type=email]").focus();
         if(window.gtag)gtag("event",byHand?"newsletter_open":"newsletter_prompt",{page_path:P})}
       function auto(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){t=setTimeout(auto,15e3);return}   // never while someone is typing
@@ -420,7 +422,7 @@ SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
         if(/^\/(newsletter|privacy|will-ai-take-my-job)\//.test(P)||v==="subscribed"||(v&&v.indexOf("closed:")===0&&Date.now()-(+v.slice(7))<2592e6))return;   // no automatic prompt here, after a signup, or for 30 days after a close
         t=setTimeout(auto,20e3);addEventListener("scroll",onScroll,{passive:true})})})()</script>
     <script>if(!CSS.supports("scroll-initial-target","nearest"))addEventListener("DOMContentLoaded",function(){var n=document.querySelector(".nav-scroll")||document.querySelector(".site-nav"),a=n&&n.querySelector(".active");if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
-    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?(.+)"}},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[download],[rel~=nofollow],[target=_blank],[aria-current=page]"}}]},"eagerness":"moderate"}]}</script>""".replace("__NL_ENDPOINT__", NEWSLETTER_ENDPOINT).replace("__NL_KEY__", NEWSLETTER_KEY).replace("__NL_POP__", json.dumps(newsletter_prompt()))
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?(.+)"}},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[download],[rel~=nofollow],[target=_blank],[aria-current=page]"}}]},"eagerness":"moderate"}]}</script>""".replace("__NL_ENDPOINT__", NEWSLETTER_ENDPOINT).replace("__NL_KEY__", NEWSLETTER_KEY).replace("__KOFI__", KOFI_URL).replace("__NL_POP__", json.dumps(newsletter_prompt()))
 
 
 def faq_section(items, title="Frequently asked questions"):
