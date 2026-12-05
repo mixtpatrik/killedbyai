@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://killedbyai.net/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/layoffs/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/funding/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/will-ai-take-my-job/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/api/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/about/</loc>
@@ -30,11 +30,11 @@
   </url>
   <url>
     <loc>https://killedbyai.net/embed/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/migrate/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/privacy/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/newsletter/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/</loc>
@@ -86,11 +86,11 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/microsoft-clippy/</loc>
@@ -725,6 +725,10 @@
     <lastmod>2026-10-08</lastmod>
   </url>
   <url>
+    <loc>https://killedbyai.net/dead/pico-css/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
     <loc>https://killedbyai.net/dead/gemini-api-antigravity-agent-05-2026-preview/</loc>
     <lastmod>2026-10-08</lastmod>
   </url>
@@ -863,6 +867,10 @@
   <url>
     <loc>https://killedbyai.net/killed-by/xai/</loc>
     <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://killedbyai.net/killed-by/ai-coding-agents/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/mistral/</loc>

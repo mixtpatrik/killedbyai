@@ -5,8 +5,16 @@
     <link>https://killedbyai.net/</link>
     <description>A digital cemetery for discontinued AI models, apps, startups, and hardware.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://killedbyai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Pico CSS: Killed by AI coding agents (2026-10-04)</title>
+      <link>https://killedbyai.net/dead/pico-css/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/pico-css/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The minimal CSS framework for semantic HTML: drop in one stylesheet and plain HTML looks finished, with no classes to learn. Its maintainers archived the GitHub repositories on October 4, 2026 and posted an end-of-maintenance notice that names AI as the reason: &quot;Today, AI can generate lightweight, standalone, accessible HTML with just the CSS it needs, so a Minimal CSS Framework for Semantic HTML matters less than it used to.&quot; Version 2.1.1, from March 2025, is the final release. A framework that spared developers from writing CSS, retired because AI writes the CSS for them.</description>
+      <category>service</category>
+    </item>
     <item>
       <title>OpenAI gpt-image-1-mini, gpt-image-1.5 &amp; chatgpt-image-latest: Killed by OpenAI (2026-12-01)</title>
       <link>https://killedbyai.net/dead/openai-gpt-image-1-mini-1-5/</link>
@@ -238,14 +246,6 @@
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <description>Google Labs&#x27; AI concepting board: an open canvas where Google&#x27;s Nano Banana image model generated, remixed and edited pictures into mood boards and presentations. It launched as a US-only public beta on September 23, 2025, spread to more than 180 countries that October, and was taken offline on September 28, 2026, a year and five days later. Google said it had &#x27;learned a lot from this experiment&#x27; and would apply the lessons to &#x27;future Google Labs explorations and creative tooling.&#x27; It follows Whisk and Doppl, two other Labs experiments Google shut down on April 30, 2026.</description>
       <category>app</category>
-    </item>
-    <item>
-      <title>Perplexity Sonar Chat Completions API: Killed by Perplexity (2026-09-27)</title>
-      <link>https://killedbyai.net/dead/perplexity-sonar-chat-completions-api/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/perplexity-sonar-chat-completions-api/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Perplexity&#x27;s search-grounded chat-completions API, launched January 21, 2025 with Sonar and Sonar Pro and later joined by sonar-reasoning-pro and sonar-deep-research. Support ended September 27, 2026, when the Agent API became the main surface. Synchronous and streaming calls are being silently rewritten as Agent API presets (sonar and sonar-pro become &#x27;fast&#x27;, reasoning-pro &#x27;low&#x27;, deep-research &#x27;high&#x27;); asynchronous requests are no longer supported. Some developers on migrated accounts reported HTTP 403 &#x27;agent_api_migration_required&#x27; errors from the old endpoint. The Sonar model lives on inside the Agent API and has outlived the API that carried its name.</description>
-      <category>service</category>
     </item>
   </channel>
 </rss>

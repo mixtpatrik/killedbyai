@@ -2859,5 +2859,18 @@
     "link": "https://aistudio.google.com/docs/deprecations",
     "description": "Google's mid-2025 workhorses, generally available since June 17, 2025, left the Gemini API on December 1, 2026. Requests do not fail: calls to gemini-2.5-pro now go to gemini-3.8-flash and calls to gemini-2.5-flash to gemini-3.5-flash-lite, so an app pinned to the old IDs keeps answering from a different model, billed at the new model's rates. Both were also removed from the model picker in Google AI Studio. Vertex AI had retired the same models on October 20; gemini-2.5-flash-lite stays.",
     "replacement": "gemini-3.8-flash for 2.5 Pro and gemini-3.5-flash-lite for 2.5 Flash, applied automatically."
+  },
+  {
+    "name": "Pico CSS",
+    "dateOpen": "2019-12-11",
+    "dateClose": "2026-10-04",
+    "type": "service",
+    "causeOfDeath": "Coding Agents",
+    "killedBy": "AI Coding Agents",
+    "deathType": "product-killed",
+    "link": "https://picocss.com/docs/maintenance",
+    "description": "The minimal CSS framework for semantic HTML: drop in one stylesheet and plain HTML looks finished, with no classes to learn. Its maintainers archived the GitHub repositories on October 4, 2026 and posted an end-of-maintenance notice that names AI as the reason: \"Today, AI can generate lightweight, standalone, accessible HTML with just the CSS it needs, so a Minimal CSS Framework for Semantic HTML matters less than it used to.\" Version 2.1.1, from March 2025, is the final release. A framework that spared developers from writing CSS, retired because AI writes the CSS for them.",
+    "dateAdded": "2026-12-05",
+    "slug": "pico-css"
   }
 ]
