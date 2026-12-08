@@ -9,7 +9,7 @@ X-WR-CALDESC:Confirmed shutdown and deprecation dates for AI products and
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:openai-models-in-cursor@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Shutdown: OpenAI Models in Cursor
@@ -18,54 +18,20 @@ DESCRIPTION:OpenAI is ending its contract to supply models to the AI code
  ed its $60B purchase of Cursor in August. 'It boils down to trust\,' sai
  d OpenAI's Thibault Sottiaux\, citing Elon Musk's history of breaking co
  ntracts. OpenAI proposed November 12\, 2026 as the cutoff\, but that dat
- e was never confirmed by both companies: on November 27 Cursor's model l
- ist still carried 17 GPT models\, pinned to the set it had in August. On
- ce the cutoff lands\, developers can still bring their own OpenAI API ke
- ys\, and Cursor says OpenAI models were only about 5% of its traffic. Re
- placement: Bring-your-own OpenAI API key or OpenAI's IDE extension\; Cla
- ude and other models in Cursor. Source: https://openai.com/index/our-dec
- ision-on-cursor-following-its-acquisition-by-spacex/
+ e was never confirmed by both companies: Cursor has since been renamed G
+ rok Build\, and on December 8 its model list still carried seven OpenAI 
+ models\, all from the GPT-6 family. Once the cutoff lands\, developers c
+ an still bring their own OpenAI API keys\, and Cursor says OpenAI models
+  were only about 5% of its traffic. Replacement: Bring-your-own OpenAI A
+ PI key or OpenAI's IDE extension\; Claude and other models in Cursor. So
+ urce: https://openai.com/index/our-decision-on-cursor-following-its-acqu
+ isition-by-spacex/
 URL:https://killedbyai.net/coming-soon/#openai-models-in-cursor
 CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
-UID:gemini-omni-1-1-flash@killedbyai.net
-DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:Shutdown: Gemini Omni 1.1 Flash
-DESCRIPTION:Released on August 27\, 2026 and rerouted 98 days later. From
-  December 3\, Gemini API requests to gemini-omni-1.1-flash are answered 
- by gemini-omni-1.2-flash at the newer model's pricing. Google gave 28 da
- ys' notice\, in a changelog entry dated November 5. Replacement: gemini-
- omni-1.2-flash (requests are rerouted automatically\, at its pricing). S
- ource: https://aistudio.google.com/docs/deprecations
-URL:https://killedbyai.net/coming-soon/#gemini-omni-1-1-flash
-CATEGORIES:AI shutdown
-END:VEVENT
-BEGIN:VEVENT
-UID:azure-openai-gpt-4o-2024-05-13@killedbyai.net
-DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-SUMMARY:Shutdown: Azure OpenAI GPT-4o (2024-05-13)
-DESCRIPTION:The original May 2024 GPT-4o snapshot retires from Azure on D
- ecember 9\, and Microsoft uses it as the worked example in its lifecycle
-  docs. Global Standard\, Data Zone Standard and Standard deployments are
-  force-upgraded to gpt-5.6-sol. Provisioned deployments get no upgrade a
- nd must migrate by hand\, and deployments set to NoAutoUpgrade start ret
- urning 410 Gone. It outlives OpenAI's own gpt-4o-2024-05-13\, which goes
-  on October 23\, by seven weeks. The later 2024-08-06 and 2024-11-20 ver
- sions last until April 14\, 2027. Replacement: gpt-5.6-sol (auto-upgrade
-  on Standard deployments\; Provisioned must migrate manually). Source: h
- ttps://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-ret
- irement-schedule
-URL:https://killedbyai.net/coming-soon/#azure-openai-gpt-4o-2024-05-13
-CATEGORIES:AI shutdown
-END:VEVENT
-BEGIN:VEVENT
 UID:openai-gpt-5-original-snapshots-o3-o3-pro@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Shutdown: OpenAI GPT-5 (original snapshots)\, o3 & o3-pro
@@ -81,7 +47,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:chatgpt-custom-gpts@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Shutdown: ChatGPT Custom GPTs
@@ -99,8 +65,28 @@ URL:https://killedbyai.net/coming-soon/#chatgpt-custom-gpts
 CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
+UID:anything-ai-app-builder@killedbyai.net
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Shutdown: Anything (AI App Builder)
+DESCRIPTION:The San Francisco vibe-coding startup is closing its AI app b
+ uilder a little over a year after raising $11 million at a $100 million 
+ valuation. The editor is turned off on December 11\, so existing apps ca
+ n no longer be updated. Hosting ends on January 4\, 2027 and takes every
+  published app offline\, and anything not exported by March 4 is permane
+ ntly deleted. Users were told by email\, and the only reason given was o
+ ne line: "We've made the hard decision to take Anything in a new directi
+ on. It will no longer be an AI app builder." Skydive\, the AI agent plat
+ form the company launched in August 2026\, winds down on January 4 too. 
+ Replacement: Replit (the company's recommended migration path) or a ZIP 
+ export of each project. Source: https://www.anything.com/docs/closure
+URL:https://killedbyai.net/coming-soon/#anything-ai-app-builder
+CATEGORIES:AI shutdown
+END:VEVENT
+BEGIN:VEVENT
 UID:openai-self-serve-fine-tuning@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shutdown: OpenAI Self-Serve Fine-tuning
@@ -120,7 +106,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:azure-openai-whisper-tts@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shutdown: Azure OpenAI Whisper & TTS
@@ -137,8 +123,27 @@ URL:https://killedbyai.net/coming-soon/#azure-openai-whisper-tts
 CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
+UID:gemini-4-argon@killedbyai.net
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Shutdown: Gemini 4 Argon
+DESCRIPTION:Generally available on October 13\, 2026 and due to be rerout
+ ed 63 days later. Google launched Gemini 4 Argon as "our most capable mo
+ del built for complex coding\, agentic\, math\, and science tasks". From
+  December 15 it can no longer be selected in Google AI Studio\, and API 
+ requests to gemini-4-argon are answered by gemini-4-carbon at Carbon's r
+ ates. Google gave 14 days' notice\, in a changelog entry dated December 
+ 1\, the day after introductory pricing on both models ended. Google desc
+ ribes its shutdown dates as the earliest possible ones. Replacement: gem
+ ini-4-carbon (requests are rerouted automatically\, at Gemini 4 Carbon r
+ ates). Source: https://aistudio.google.com/docs/deprecations
+URL:https://killedbyai.net/coming-soon/#gemini-4-argon
+CATEGORIES:AI shutdown
+END:VEVENT
+BEGIN:VEVENT
 UID:gemini-tts-preview-models@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Shutdown: Gemini TTS Preview Models
@@ -159,7 +164,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:tencent-qclaw@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Shutdown: Tencent QClaw
@@ -178,7 +183,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:google-jules@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Shutdown: Google Jules
@@ -194,8 +199,30 @@ URL:https://killedbyai.net/coming-soon/#google-jules
 CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
+UID:rocket-rocket-new@killedbyai.net
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Shutdown: Rocket (rocket.new)
+DESCRIPTION:The Gujarat-based vibe-coding platform\, founded in 2021 as D
+ hiWise and relaunched as Rocket in a June 2025 beta\, shuts down on Dece
+ mber 31. Co-founder and CEO Vishal Virani had a serious medical event in
+  late September\, and investors then cancelled a planned funding round. 
+ A spokesperson said the company had "only a couple of months of runway l
+ eft" and could not launch the next version of its platform without him. 
+ Rocket has stopped selling plans and told users by email to download the
+ ir code and data before the shutdown date. It had raised $25.2 million\,
+  including a $15 million seed round led by Salesforce Ventures\, and say
+ s more than 1.5 million people have used the platform. Replacement: None
+  named\; users are told to download their code and data before December 
+ 31. Source: https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-
+ lovable-and-replit-is-shutting-down/
+URL:https://killedbyai.net/coming-soon/#rocket-rocket-new
+CATEGORIES:AI shutdown
+END:VEVENT
+BEGIN:VEVENT
 UID:openai-tts-1-tts-1-hd-gpt-4o-mini-tts@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Shutdown: OpenAI TTS-1\, TTS-1-HD & GPT-4o mini TTS
@@ -213,7 +240,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:claude-opus-4-1-on-amazon-bedrock@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Shutdown: Claude Opus 4.1 on Amazon Bedrock
@@ -230,7 +257,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:reddit-public-api-unregistered-apps@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Shutdown: Reddit Public API (unregistered apps)
@@ -250,8 +277,27 @@ URL:https://killedbyai.net/coming-soon/#reddit-public-api-unregistered-ap
 CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
+UID:azure-openai-gpt-4o-2024-05-13@killedbyai.net
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Shutdown: Azure OpenAI GPT-4o (2024-05-13)
+DESCRIPTION:The original May 2024 GPT-4o snapshot now retires from Azure 
+ on January 14\, 2027. Microsoft's retirement schedule\, last updated on 
+ November 24\, says every remaining base-model inference offer for versio
+ n 2024-05-13 in the Azure public cloud ends that day\, in all regions\; 
+ earlier versions of the schedule gave December 9. Regional Standard depl
+ oyments were already retired on March 31\, 2026. The new date is the sam
+ e day OpenAI retires GPT-4o from its own API\, where the 2024-05-13 snap
+ shot was shut down on October 23. Replacement: gpt-5.1 (2025-11-13)\, pe
+ r Microsoft's retirement table. Source: https://learn.microsoft.com/en-u
+ s/azure/foundry/openai/concepts/model-retirement-schedule
+URL:https://killedbyai.net/coming-soon/#azure-openai-gpt-4o-2024-05-13
+CATEGORIES:AI shutdown
+END:VEVENT
+BEGIN:VEVENT
 UID:openai-gpt-4o-gpt-4o-mini-gpt-4-1-4-1-mini-api@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shutdown: OpenAI GPT-4o\, GPT-4o mini\, GPT-4.1 & 4.1 mini (API)
@@ -269,7 +315,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-realtime-audio-model-family@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Shutdown: OpenAI Realtime & Audio Model Family
@@ -287,7 +333,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:claude-opus-4-5-claude-api@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Shutdown: Claude Opus 4.5 (Claude API)
@@ -303,7 +349,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:gemini-3-7-flash-vertex-ai@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Shutdown: Gemini 3.7 Flash (Vertex AI)
@@ -319,7 +365,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-gpt-5-5-cyber-preview@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Shutdown: OpenAI GPT-5.5-Cyber Preview
@@ -334,7 +380,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-gpt-image-2@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Shutdown: OpenAI gpt-image-2
@@ -350,7 +396,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-whisper-1-gpt-4o-transcribe@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Shutdown: OpenAI Whisper-1 & GPT-4o Transcribe
@@ -368,7 +414,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:google-gemini-2-5-flash-image-nano-banana@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:Shutdown: Google Gemini 2.5 Flash Image ("Nano Banana")
@@ -387,7 +433,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:firebase-studio@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
 SUMMARY:Shutdown: Firebase Studio
@@ -405,7 +451,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:pipedream-workflows-string@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Shutdown: Pipedream Workflows & String
@@ -424,7 +470,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:microsoft-foundry-agent-service-classic@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Shutdown: Microsoft Foundry Agent Service (classic)
@@ -443,7 +489,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-gpt-5-3-codex-gpt-5-1-gpt-5-4-nano@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:Shutdown: OpenAI GPT-5.3-Codex\, GPT-5.1 & GPT-5.4-nano
@@ -462,7 +508,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:vertex-ai-legacy-embedding-models@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:Shutdown: Vertex AI Legacy Embedding Models
@@ -481,7 +527,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:azure-openai-gpt-4-1-4-1-mini-4-1-nano@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:Shutdown: Azure OpenAI GPT-4.1\, 4.1 mini & 4.1 nano
@@ -500,7 +546,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:amazon-q-developer-ide-plugins-subscriptions@killedbyai.net
-DTSTAMP:20261202T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Shutdown: Amazon Q Developer (IDE plugins & subscriptions)

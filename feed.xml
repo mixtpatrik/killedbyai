@@ -5,8 +5,16 @@
     <link>https://killedbyai.net/</link>
     <description>A digital cemetery for discontinued AI models, apps, startups, and hardware.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://killedbyai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Gemini Omni 1.1 Flash: Killed by Google (2026-12-03)</title>
+      <link>https://killedbyai.net/dead/gemini-omni-1-1-flash/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/gemini-omni-1-1-flash/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google&#x27;s generally available Omni video model lasted 98 days on the Gemini API. It was released on August 27, 2026 as &quot;the GA version of our fast, conversational video generation and editing model&quot;, and it was the replacement Google named when the Veo 3.1 and Omni previews were retired in October. Since December 3, requests to gemini-omni-1.1-flash are answered by gemini-omni-1.2-flash at the newer model&#x27;s pricing, so an app pinned to the old ID keeps working on a different model. Google gave 28 days&#x27; notice, in a changelog entry dated November 5.</description>
+      <category>model</category>
+    </item>
     <item>
       <title>Pico CSS: Killed by AI coding agents (2026-10-04)</title>
       <link>https://killedbyai.net/dead/pico-css/</link>
@@ -238,14 +246,6 @@
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <description>Microsoft&#x27;s experimental sandbox for consumer Copilot, launched October 1, 2024 with Think Deeper, with Copilot Vision following soon after. Its biggest graduates had long since moved into the main app. On September 29, 2026 Labs was retired as part of the unified Copilot app, and Microsoft pointed early-access users to &#x27;Frontier in Copilot&#x27; and the MAI Playground. What remained, experiments such as 3D and audio generation, died with it.</description>
       <category>service</category>
-    </item>
-    <item>
-      <title>Google Mixboard: Killed by Google (2026-09-28)</title>
-      <link>https://killedbyai.net/dead/google-mixboard/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/google-mixboard/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Google Labs&#x27; AI concepting board: an open canvas where Google&#x27;s Nano Banana image model generated, remixed and edited pictures into mood boards and presentations. It launched as a US-only public beta on September 23, 2025, spread to more than 180 countries that October, and was taken offline on September 28, 2026, a year and five days later. Google said it had &#x27;learned a lot from this experiment&#x27; and would apply the lessons to &#x27;future Google Labs explorations and creative tooling.&#x27; It follows Whisk and Doppl, two other Labs experiments Google shut down on April 30, 2026.</description>
-      <category>app</category>
     </item>
   </channel>
 </rss>

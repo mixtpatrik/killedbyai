@@ -248,7 +248,7 @@
     "name": "Character.AI (Independent)",
     "dateOpen": "2022-09-16",
     "dateClose": "2024-08-02",
-    "description": "The viral AI chatbot platform where users created and talked to AI 'characters.' After safety controversies and intense competition, Google effectively acqui-hired the founders and key staff in August 2024, leaving the company a shell of its former self. The shell did not last: on October 12, 2026 Character.AI filed for Chapter 11, citing lawsuits, regulatory pressure and the cost of serving heavy users. The app is still online while a court-supervised sale runs. Disney has offered $20 million for a technology license that leaves out the app and user data; the platform itself, including chat histories from more than 21 million US accounts, goes to auction on December 1, and 42 state attorneys general have objected to selling those chats. CEO Colin Adams: 'If such a bid is unavailable, however, the platform will be wound down.'",
+    "description": "The viral AI chatbot platform where users created and talked to AI 'characters.' After safety controversies and intense competition, Google effectively acqui-hired the founders and key staff in August 2024, leaving the company a shell of its former self. The shell did not last: on October 12, 2026 Character.AI filed for Chapter 11, citing lawsuits, regulatory pressure and the cost of serving heavy users. The app is still online while a court-supervised sale runs. Disney has offered $20 million for a technology license that leaves out the app and user data; the platform itself, including chat histories from more than 21 million US accounts, was won at auction on December 2 by Smirks and Pangs Acquisition LLC for $24.7 million in cash. 42 state attorneys general have objected to selling those chats, and the sale still needs the bankruptcy court's approval.",
     "type": "startup",
     "causeOfDeath": "Acqui-hire",
     "killedBy": "Google",
@@ -260,7 +260,7 @@
     "slug": "character-ai-independent",
     "seo": {
       "title": "Is Character.AI Dead? Chapter 11 Bankruptcy and What Happens Next",
-      "description": "Character.AI filed for Chapter 11 on October 12, 2026. The app is still online, bids are due November 24, and without a buyer it will be wound down. Timeline and what users should do.",
+      "description": "Character.AI filed for Chapter 11 on October 12, 2026. The app is still online, and a new company won the December auction for $24.7 million, chats included.",
       "h1": "Is Character.AI dead?"
     },
     "timeline": [
@@ -286,18 +286,22 @@
       },
       {
         "date": "2026-11-24",
-        "text": "Deadline for rival bids. A coalition of 42 state attorneys general, led by California, has by now asked the court to stop the sale of users' private chats and personal data. The auction is set for December 1 and the sale hearing for December 3 and 4."
+        "text": "Deadline for rival bids. A coalition of 42 state attorneys general, led by California, has by now asked the court to stop the sale of users' private chats and personal data."
+      },
+      {
+        "date": "2026-12-02",
+        "text": "After an auction that began on December 1 and ran past midnight, Character.AI names Smirks and Pangs Acquisition LLC the winning bidder for the platform: $24.7 million in cash, which the company puts at more than $32 million with other consideration. The assets include the app, the AI models, and users' accounts and chats. The buyer was formed on November 13, and its backer is named in court as Octave Fund I LLC. Disney wins the separate technology license."
       }
     ],
-    "aftermath": "If no buyer takes the app itself, Character.AI has said the platform will be wound down. The base bid for the platform comes from Smirks and Pangs Acquisition LLC, an anonymous Delaware company formed on November 13; on November 30 the court reportedly approved its $10 million offer as the floor, with a $350,000 break-up fee if someone else wins. The assets include users' chat histories, and no auction result had been published by December 2. A coalition of 42 state attorneys general, led by California, has asked the bankruptcy court to stop the sale of users' private chats and personal data. Disney's separate offer covers technology only, so it would not keep the service running.",
+    "aftermath": "The app has a buyer, pending court approval. Smirks and Pangs Acquisition LLC, a Delaware company formed on November 13 and backed by Octave Fund I LLC, won the December auction with $24.7 million in cash for the platform, including users' accounts and chats. It had opened as the base bidder at $10 million. Disney won a separate technology license that excludes the app and user data. A banker's sworn declaration lists safeguards the bidders accepted, among them to follow Character.AI's existing privacy policies and \"not further sell user data\". 42 states and the District of Columbia have asked the court to keep chats out of the sale unless users consent, and the US Trustee has objected too. The hearing where the judge rules on the sale was first set for December 3 and 4 and has been pushed back, with Law360 reporting a further one-week delay. No sale order had been published by December 8. The buyer's agreement runs out on December 31, and the company expects both sales to close around that date.",
     "faq": [
       {
         "q": "Is Character.AI dead?",
-        "a": "Not yet. The app is still online, but the company has been in Chapter 11 bankruptcy since October 12, 2026. The platform goes to auction on December 1 and the sale hearing is on December 3 and 4. The company has said that without a suitable buyer, the platform will be wound down."
+        "a": "Not yet. The app is still online, but the company has been in Chapter 11 bankruptcy since October 12, 2026. On December 2 it named Smirks and Pangs Acquisition LLC the winning bidder for the platform, at $24.7 million in cash. The sale still needs the bankruptcy court's approval, and the company expects it to close around December 31."
       },
       {
         "q": "Is Character.AI shutting down?",
-        "a": "It depends on the bankruptcy sale. Disney has offered $20 million, but only for a technology license that excludes the consumer app and user data. Unless another bidder buys the app, the company's own statement is that the platform 'will be wound down.' No shutdown date has been set."
+        "a": "No shutdown date has been set, and the app now has a buyer. Smirks and Pangs Acquisition LLC won the December auction for the platform, while Disney won a separate technology license that excludes the consumer app and user data. The company had said that without a buyer for the app, the platform would be wound down. That remains the outcome if the court rejects the sale."
       },
       {
         "q": "Why did Character.AI go bankrupt?",
@@ -305,7 +309,7 @@
       },
       {
         "q": "What happens to my Character.AI chats and characters?",
-        "a": "Nothing has been deleted so far, but users' chat histories are among the assets offered at the December 1 auction. 42 state attorneys general have asked the court to stop the sale of private chats and personal data, and the court has not ruled yet. If your chats matter to you, save copies now."
+        "a": "Nothing has been deleted so far, but users' accounts and chats are part of what Smirks and Pangs Acquisition LLC bought at the December auction. The bidders agreed on the record to follow Character.AI's existing privacy policies and not to sell user data on. 42 states and the District of Columbia have asked the court to keep chats out of the sale unless users consent, and the court had not ruled by December 8. If your chats matter to you, save copies now."
       },
       {
         "q": "Why is Character.AI listed here with a 2024 death date?",
@@ -539,7 +543,7 @@
     "deathType": "product-killed",
     "dateAdded": "2026-03-26",
     "seo": {
-      "title": "Sora Is Fully Shut Down: App, API and Azure (2026 Timeline)",
+      "title": "Sora Shutdown: What Ended April 26, Sept 24 and Oct 15, 2026",
       "description": "OpenAI shut the Sora app on April 26, 2026 and the API on September 24. Sora 2 on Azure OpenAI, the last place it ran, retired October 15. Why Sora died and what replaced it.",
       "h1": "Sora AI Shutdown"
     },
@@ -2872,5 +2876,22 @@
     "description": "The minimal CSS framework for semantic HTML: drop in one stylesheet and plain HTML looks finished, with no classes to learn. Its maintainers archived the GitHub repositories on October 4, 2026 and posted an end-of-maintenance notice that names AI as the reason: \"Today, AI can generate lightweight, standalone, accessible HTML with just the CSS it needs, so a Minimal CSS Framework for Semantic HTML matters less than it used to.\" Version 2.1.1, from March 2025, is the final release. A framework that spared developers from writing CSS, retired because AI writes the CSS for them.",
     "dateAdded": "2026-12-05",
     "slug": "pico-css"
+  },
+  {
+    "name": "Gemini Omni 1.1 Flash",
+    "slug": "gemini-omni-1-1-flash",
+    "dateAdded": "2026-12-08",
+    "dateOpen": "2026-08-27",
+    "dateClose": "2026-12-03",
+    "type": "model",
+    "causeOfDeath": "Model Upgrade",
+    "killedBy": "Google",
+    "deathType": "model-upgrade",
+    "link": "https://aistudio.google.com/docs/deprecations",
+    "aliases": [
+      "gemini-omni-1.1-flash"
+    ],
+    "description": "Google's generally available Omni video model lasted 98 days on the Gemini API. It was released on August 27, 2026 as \"the GA version of our fast, conversational video generation and editing model\", and it was the replacement Google named when the Veo 3.1 and Omni previews were retired in October. Since December 3, requests to gemini-omni-1.1-flash are answered by gemini-omni-1.2-flash at the newer model's pricing, so an app pinned to the old ID keeps working on a different model. Google gave 28 days' notice, in a changelog entry dated November 5.",
+    "replacement": "gemini-omni-1.2-flash, applied automatically at its pricing."
   }
 ]
