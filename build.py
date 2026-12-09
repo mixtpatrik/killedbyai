@@ -30,7 +30,8 @@ NEWSLETTER_CONSENT = "One email a week. Unsubscribe any time."
 # Address published on /privacy/ for data requests. Empty = the LinkedIn contact from the about page is shown instead.
 PRIVACY_EMAIL = ""
 KOFI_URL = "https://ko-fi.com/killedbyai"   # reader tips; empty hides every support link
-PRIVACY_UPDATED = "2026-12-03"   # change when the policy's substance changes
+ADSENSE_CLIENT = "ca-pub-1543513895823182"   # Google AdSense publisher id; empty removes the ad script and ads.txt
+PRIVACY_UPDATED = "2026-12-09"   # change when the policy's substance changes
 
 
 def slugify(name):
@@ -274,6 +275,7 @@ SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "zmpdib89a2");
     </script>
+    __ADSENSE__
     <style>
         :root{color-scheme:dark;--bg:#09090b;--bg-card:#111113;--border:#26262a;--line:#3f3f46;--mark:#3f3f46;--mark-hover:#71717a;--text:#f4f4f5;--text-muted:#a1a1aa;--text-dim:#8f8f99;--red:#ef4444;--red-text:#f87171;--radius:6px;--gutter:1.5rem;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;--orange:#f97316;--amber:#f59e0b;--yellow:#eab308;--green:#22c55e;--warn:#fb923c;--good:#4ade80;--hover-line:#7f1d1d;--on-acc:#09090b}
         :root[data-theme="light"]{color-scheme:light;--bg:#fafaf9;--bg-card:#f4f4f5;--border:#e4e4e7;--line:#a1a1aa;--mark:#d4d4d8;--mark-hover:#a1a1aa;--text:#18181b;--text-muted:#52525b;--text-dim:#6b6b74;--red:#dc2626;--red-text:#b91c1c;--orange:#c2410c;--amber:#b45309;--yellow:#a16207;--green:#15803d;--warn:#c2410c;--good:#15803d;--hover-line:#fca5a5;--on-acc:#fff}
@@ -422,7 +424,7 @@ SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
         if(/^\/(newsletter|privacy|will-ai-take-my-job)\//.test(P)||v==="subscribed"||(v&&v.indexOf("closed:")===0&&Date.now()-(+v.slice(7))<2592e6))return;   // no automatic prompt here, after a signup, or for 30 days after a close
         t=setTimeout(auto,20e3);addEventListener("scroll",onScroll,{passive:true})})})()</script>
     <script>if(!CSS.supports("scroll-initial-target","nearest"))addEventListener("DOMContentLoaded",function(){var n=document.querySelector(".nav-scroll")||document.querySelector(".site-nav"),a=n&&n.querySelector(".active");if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
-    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?(.+)"}},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[download],[rel~=nofollow],[target=_blank],[aria-current=page]"}}]},"eagerness":"moderate"}]}</script>""".replace("__NL_ENDPOINT__", NEWSLETTER_ENDPOINT).replace("__NL_KEY__", NEWSLETTER_KEY).replace("__KOFI__", KOFI_URL).replace("__NL_POP__", json.dumps(newsletter_prompt()))
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?(.+)"}},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[download],[rel~=nofollow],[target=_blank],[aria-current=page]"}}]},"eagerness":"moderate"}]}</script>""".replace("__NL_ENDPOINT__", NEWSLETTER_ENDPOINT).replace("__NL_KEY__", NEWSLETTER_KEY).replace("__KOFI__", KOFI_URL).replace("__ADSENSE__", f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>' if ADSENSE_CLIENT else "").replace("__NL_POP__", json.dumps(newsletter_prompt()))
 
 
 def faq_section(items, title="Frequently asked questions"):
@@ -2012,6 +2014,8 @@ def main():
         (d / "index.html").write_text(REDIRECT_STUB.format(target=f"{SITE_URL}coming-soon/#{slugify(cs_name)}"))
     print(f"Built {len(ordered)} product pages and {len(killer_pages)} killer pages")
     (ROOT / "robots.txt").write_text(build_robots())
+    if ADSENSE_CLIENT:   # ads.txt tells ad buyers that Google is authorised to sell this site's ad space
+        (ROOT / "ads.txt").write_text(f"google.com, {ADSENSE_CLIENT[3:]}, DIRECT, f08c47fec0942fa0\n")
     (ROOT / "feed.xml").write_text(build_rss(data))
 
     # Build Employee Graveyard
@@ -2419,7 +2423,7 @@ def main():
     # Build /privacy/
     pv_url = SITE_URL + "privacy/"
     pv_title = "Privacy Policy | Killed by AI"
-    pv_desc = "What killedbyai.net collects and why: the newsletter list, Google Analytics cookies, what stays on your device, who hosts it, and your rights."
+    pv_desc = "What killedbyai.net collects and why: the newsletter list, analytics and advertising cookies, what stays on your device, who hosts it, and your rights."
     li = '<a href="https://www.linkedin.com/in/patrik-rojan/" target="_blank" rel="noopener">LinkedIn</a>'
     mail = f'<a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>' if PRIVACY_EMAIL else ""
     contact = (f"For anything about your data, write to {mail}." if mail else f"For anything about your data, message him on {li}.")
