@@ -275,7 +275,7 @@ def build_embeds(root, site, data, ldata, cs_data, publish, site_nav, footer_lin
     write_widget("tombstone", "AI product tombstone",
                  '<div class="w tomb" id="t"><div class="sub">Pick a product on killedbyai.net/embed/</div></div>'
                  f'<script>var D={compact_js};'
-                 "var s=new URLSearchParams(location.search).get('slug'),e=D[s],t=document.getElementById('t');"
+                 "var s=new URLSearchParams(location.search).get('slug'),e=Object.prototype.hasOwnProperty.call(D,s)?D[s]:null,t=document.getElementById('t');"
                  "function m(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})}"
                  "function x(v){var n=document.createElement('div');n.textContent=v;return n.innerHTML}"
                  f"if(e){{t.innerHTML='<div class=\"sub\">Rest in peace</div><h1>'+x(e[0])+'</h1><div class=\"dates\">'+m(e[1])+' to '+m(e[2])+"

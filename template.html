@@ -168,7 +168,7 @@
         .card-age { white-space: nowrap; }
         .card-collateral { margin-top: .5rem; font-size: .8125rem; line-height: 1.5; color: var(--text-dim); }
         .card-collateral b { font-weight: 600; color: var(--text-muted); }
-        .card-link { flex: none; display: inline-flex; align-items: center; gap: .3rem; color: var(--text-muted); }
+        .card-link { flex: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 24px; color: var(--text-muted); }
         .card-link svg { width: 11px; height: 11px; }
 
         .grid.list-view { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--border); }
@@ -419,8 +419,9 @@
         const killerLabel = k => { const c = cards.find(x => x.dataset.killer === k); const t = c && c.querySelector('.tag-killer'); return t ? t.textContent.replace(/^Killed by:?\s*/, '') : k; };
         // Search: every word must match; case, accents, spaces, hyphens and dots are ignored ('gpt 4o' = 'gpt4o' = 'GPT-4o')
         const fold = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '');
-        const rawText = new Map(cards.map(c => { const d = c.dataset; return [c, [d.name, d.desc, d.killer, d.cause].join('|')]; }));
-        const foldText = new Map(cards.map(c => { const d = c.dataset; return [c, [d.name, d.desc, d.killer, d.cause, d.type, pillBase[d.type] || ''].map(fold).join('|')]; }));
+        const descOf = c => { const p = c.querySelector('.card-description'); return p ? p.textContent.toLowerCase() : ''; };   // read from the card itself, not a duplicated attribute
+        const rawText = new Map(cards.map(c => { const d = c.dataset; return [c, [d.name, descOf(c), d.killer, d.cause].join('|')]; }));
+        const foldText = new Map(cards.map(c => { const d = c.dataset; return [c, [d.name, descOf(c), d.killer, d.cause, d.type, pillBase[d.type] || ''].map(fold).join('|')]; }));
         let qRaw = '', qToks = [];
         function readQuery() { qRaw = searchInput.value.toLowerCase().trim(); qToks = qRaw.split(/\s+/).map(fold).filter(Boolean); }
         const textMatch = card => !qRaw || (qToks.length ? qToks.every(t => foldText.get(card).includes(t)) : rawText.get(card).includes(qRaw));
@@ -620,7 +621,7 @@
         const params = new URLSearchParams(location.search);
         if (params.get('q')) searchInput.value = params.get('q');
         if (params.get('type') && pillBase[params.get('type')]) { activeFilter = params.get('type'); filtersEl.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.dataset.filter === activeFilter)); }
-        if (params.get('year')) { activeYear = params.get('year'); const bar = timelineEl.querySelector('[data-year="' + activeYear + '"]'); if (bar) bar.classList.add('active'); yearClearBtn.classList.add('visible'); }
+        if (/^\d{4}$/.test(params.get('year') || '')) { activeYear = params.get('year'); const bar = timelineEl.querySelector('[data-year="' + activeYear + '"]'); if (bar) bar.classList.add('active'); yearClearBtn.classList.add('visible'); }
         if (params.get('killer')) activeKiller = params.get('killer').toLowerCase();
         if (params.get('sort') && [...sortSelect.options].some(o => o.value === params.get('sort'))) sortSelect.value = params.get('sort');
         if (params.get('real')) hideUpgradesToggle.checked = true;
@@ -632,7 +633,7 @@
         apply();
         // Deep links: cards ship pre-sorted newest-first so the default sort is a no-op; scroll once layout settles
         if (location.hash) {
-            const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            let el = null; try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
             if (el && el.classList.contains('card')) {
                 const vis = cards.filter(c => !c.classList.contains('hidden')); const i = vis.indexOf(el);
                 if (i >= limit) { limit = Math.ceil((i + 1) / pageSize()) * pageSize(); apply(); }

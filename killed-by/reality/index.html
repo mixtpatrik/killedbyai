@@ -140,8 +140,10 @@
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}
+            function idle(){(c.requestIdleCallback||function(f){setTimeout(f,1500)})(go,{timeout:4000})}
+            if(l.readyState==="complete")idle();else c.addEventListener("load",idle);
         })(window, document, "clarity", "script", "zmpdib89a2");
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543513895823182" crossorigin="anonymous"></script>
@@ -269,8 +271,8 @@
     <main class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Killed by AI</a></li><li><a href="/killed-by/">By killer</a></li><li><a href="/killed-by/reality/" aria-current="page">Killed by reality</a></li></ol></nav>
         <h1>Killed by reality</h1>
-        <p class="intro">2 AI products tracked here were killed by reality (2 hardware devices). By year: 2025: 1, 2026: 1. The first was Humane AI Pin (May 1, 2025); the most recent is Rabbit R1 (September 22, 2026). Each tombstone links its source.</p>
-        <div class="list"><a class="row" href="https://killedbyai.net/dead/rabbit-r1/"><span><b>Rabbit R1</b><small>Market rejection · Hardware</small></span><span class="when"><time datetime="2026-09-22">Sep 22, 2026</time></span></a><a class="row" href="https://killedbyai.net/dead/humane-ai-pin/"><span><b>Humane AI Pin</b><small>Market rejection · Hardware</small></span><span class="when"><time datetime="2025-05-01">May 1, 2025</time></span></a></div>
+        <p class="intro">2 AI products tracked here were killed by reality (2 hardware devices). By year: 2025: 1, 2026: 1. The first was Humane AI Pin (February 28, 2025); the most recent is Rabbit R1 (September 22, 2026). Each tombstone links its source.</p>
+        <div class="list"><a class="row" href="https://killedbyai.net/dead/rabbit-r1/"><span><b>Rabbit R1</b><small>Market rejection · Hardware</small></span><span class="when"><time datetime="2026-09-22">Sep 22, 2026</time></span></a><a class="row" href="https://killedbyai.net/dead/humane-ai-pin/"><span><b>Humane AI Pin</b><small>Market rejection · Hardware</small></span><span class="when"><time datetime="2025-02-28">Feb 28, 2025</time></span></a></div>
         
     </main>
     <footer class="site-footer">

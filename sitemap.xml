@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://killedbyai.net/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/layoffs/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/coming-soon/</loc>
@@ -14,11 +14,11 @@
   </url>
   <url>
     <loc>https://killedbyai.net/funding/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/will-ai-take-my-job/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/api/</loc>
@@ -30,11 +30,11 @@
   </url>
   <url>
     <loc>https://killedbyai.net/embed/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/migrate/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/privacy/</loc>
@@ -42,55 +42,55 @@
   </url>
   <url>
     <loc>https://killedbyai.net/newsletter/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/customer-support/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/engineering/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/product/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/operations/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/sales/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/middle-management/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/marketing/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/admin/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/jobs/finance/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/microsoft-clippy/</loc>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/ibm-watson-marketing/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/argo-ai/</loc>
@@ -114,11 +114,15 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/meta-galactica/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://killedbyai.net/dead/google-duplex-on-the-web/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/replika-romantic-mode/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/embark-trucks/</loc>
@@ -133,12 +137,12 @@
     <lastmod>2026-09-29</lastmod>
   </url>
   <url>
-    <loc>https://killedbyai.net/dead/neeva/</loc>
+    <loc>https://killedbyai.net/dead/meta-blenderbot-3/</loc>
     <lastmod>2026-10-08</lastmod>
   </url>
   <url>
-    <loc>https://killedbyai.net/dead/meta-blenderbot-3/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>https://killedbyai.net/dead/neeva/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/openai-ai-text-classifier/</loc>
@@ -150,7 +154,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/bing-chat/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/google-ai-test-kitchen/</loc>
@@ -185,12 +189,8 @@
     <lastmod>2026-09-29</lastmod>
   </url>
   <url>
-    <loc>https://killedbyai.net/dead/google-duplex-on-the-web/</loc>
-    <lastmod>2026-10-08</lastmod>
-  </url>
-  <url>
     <loc>https://killedbyai.net/dead/inflection-ai-pi/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/ghost-autonomy/</loc>
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/chatgpt-plugins/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/chatpdf-pdf-chat-wrappers/</loc>
@@ -214,7 +214,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/samsung-gauss/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/adept-ai-independent/</loc>
@@ -222,7 +222,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/copilot-gpt-builder/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/mcdonald-s-ai-drive-thru-ibm/</loc>
@@ -234,11 +234,11 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/google-palm-api/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/amazon-alexa-original-ai/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/claude-1/</loc>
@@ -278,7 +278,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/google-assistant-classic/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/dall-e-2/</loc>
@@ -293,12 +293,12 @@
     <lastmod>2026-09-29</lastmod>
   </url>
   <url>
-    <loc>https://killedbyai.net/dead/openai-gpt-store/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>https://killedbyai.net/dead/humane-ai-pin/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
-    <loc>https://killedbyai.net/dead/humane-ai-pin/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <loc>https://killedbyai.net/dead/openai-gpt-store/</loc>
+    <lastmod>2026-10-08</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/builder-ai/</loc>
@@ -329,10 +329,6 @@
     <lastmod>2026-10-08</lastmod>
   </url>
   <url>
-    <loc>https://killedbyai.net/dead/sourcegraph-cody-free-pro/</loc>
-    <lastmod>2026-10-08</lastmod>
-  </url>
-  <url>
     <loc>https://killedbyai.net/dead/gpt-4-5-preview/</loc>
     <lastmod>2026-10-08</lastmod>
   </url>
@@ -343,6 +339,10 @@
   <url>
     <loc>https://killedbyai.net/dead/claude-3-sonnet/</loc>
     <lastmod>2026-09-29</lastmod>
+  </url>
+  <url>
+    <loc>https://killedbyai.net/dead/sourcegraph-cody-free-pro/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/openai-o1-preview/</loc>
@@ -522,7 +522,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/meta-llama-api/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/meta-ai-instagram-mention-images/</loc>
@@ -734,7 +734,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/dead/amazon-lookout-for-equipment/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/dead/gemini-flash-pro-for-free-users/</loc>
@@ -838,11 +838,11 @@
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/google/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/openai/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/anthropic/</loc>
@@ -854,11 +854,11 @@
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/aws/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/microsoft/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/github-microsoft/</loc>
@@ -882,15 +882,15 @@
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/amazon/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/reality/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/google-gemini/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/adobe/</loc>
@@ -910,7 +910,7 @@
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/meta/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://killedbyai.net/killed-by/fda/</loc>

@@ -124,9 +124,9 @@
     "company": "Paycom",
     "jobs": 500,
     "date": "2025-10-01",
-    "description": "Cut staff after automating payroll and back-office functions with AI. One of the clearest cases of AI directly replacing human jobs.",
+    "description": "Laid off 500 employees in non-client-facing roles. In a statement to The Oklahoman, Paycom said the restructuring was triggered by efficiencies in advanced automation and AI-driven technologies in back-office positions.",
     "roles": "Payroll processing, back-office",
-    "source": "https://programs.com/resources/ai-layoffs/",
+    "source": "https://www.yahoo.com/news/articles/warn-notice-wake-paycom-layoff-181306323.html",
     "roleTags": [
       "finance",
       "admin"
@@ -169,24 +169,12 @@
     ]
   },
   {
-    "company": "Dropbox",
-    "jobs": 528,
-    "date": "2024-10-01",
-    "description": "Cut staff as it refocused the entire business around AI search and document intelligence.",
-    "roles": "Engineering, product, various",
-    "source": "https://programs.com/resources/ai-layoffs/",
-    "roleTags": [
-      "engineering",
-      "product"
-    ]
-  },
-  {
     "company": "PayPal",
     "jobs": 2500,
     "date": "2024-01-30",
-    "description": "Reduced 9% of staff as automation expanded across fraud detection, risk management, and customer support pipelines.",
+    "description": "Cut about 2,500 jobs, 9% of staff. CEO Alex Chriss's letter to employees said PayPal needed to 'deploy automation, and consolidate our technology to reduce complexity and duplication.' The letter names automation and does not mention AI.",
     "roles": "Fraud analysts, risk management, support",
-    "source": "https://programs.com/resources/ai-layoffs/",
+    "source": "https://newsroom.paypal-corp.com/2024-01-30-Preparing-for-the-Future",
     "roleTags": [
       "risk-fraud",
       "customer-support"

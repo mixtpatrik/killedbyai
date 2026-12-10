@@ -1,0 +1,26 @@
+# Killed by AI
+
+> Killed by AI (killedbyai.net) is a graveyard of dead AI products: 186 models, apps, services, startups and devices that were shut down, deprecated or abandoned. Every entry has a launch date, a death date, a cause and a link to its source. The site also tracks layoffs that companies attributed to AI, funding raised by failed AI startups, and AI products with an announced shutdown date.
+
+The data is free to reuse under CC BY 4.0. Credit "Killed by AI" and link to https://killedbyai.net/.
+
+## Main pages
+
+- [The AI graveyard](https://killedbyai.net/): every dead AI product, searchable by name, type, year and killer
+- [All tombstones A-Z](https://killedbyai.net/dead/): one page per dead product
+- [Upcoming AI shutdowns](https://killedbyai.net/coming-soon/): announced shutdown and deprecation dates that have not passed yet
+- [What to migrate to](https://killedbyai.net/migrate/): the replacement each vendor named for a retired product
+- [AI layoffs tracker](https://killedbyai.net/layoffs/): job cuts that a company, its CEO or a filing attributed to AI
+- [Failed AI startups](https://killedbyai.net/funding/): startups that shut down, ranked by money raised
+- [Killers](https://killedbyai.net/killed-by/): dead products grouped by the company that ended them
+- [Jobs replaced by AI](https://killedbyai.net/jobs/): the layoffs grouped by role
+- [About and methodology](https://killedbyai.net/about/): what counts as a death, how dates are chosen, how entries are verified
+
+## Data
+
+- [graveyard.json](https://killedbyai.net/graveyard.json): all dead products
+- [coming-soon.json](https://killedbyai.net/coming-soon.json): upcoming shutdowns
+- [layoffs.json](https://killedbyai.net/layoffs.json): AI-attributed layoffs
+- [API notes](https://killedbyai.net/api/): field definitions, no key and no rate limit
+- [RSS feed](https://killedbyai.net/feed.xml): newest tombstones
+- [Shutdown calendar](https://killedbyai.net/deprecations.ics): upcoming shutdowns as an .ics file

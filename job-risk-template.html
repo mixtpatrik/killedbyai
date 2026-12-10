@@ -309,7 +309,7 @@
   var OCC = {{OCC_JSON}};           // [soc, title, score, percentile, roleTag, aliases]
   var ROLES = {{ROLE_JSON}};
   var POPULAR = {{POPULAR_JSON}};
-  var BY = {}; OCC.forEach(function (o) { BY[o[0]] = o; });
+  var BY = Object.create(null); OCC.forEach(function (o) { BY[o[0]] = o; });
   var POP = {}; POPULAR.forEach(function (x) { POP[x[0]] = 1; });
   var MAXS = Math.max.apply(null, OCC.map(function (o) { return o[2]; }));
   var RANKED = OCC.slice().sort(function (a, b) { return b[2] - a[2]; });

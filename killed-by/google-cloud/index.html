@@ -146,8 +146,10 @@
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}
+            function idle(){(c.requestIdleCallback||function(f){setTimeout(f,1500)})(go,{timeout:4000})}
+            if(l.readyState==="complete")idle();else c.addEventListener("load",idle);
         })(window, document, "clarity", "script", "zmpdib89a2");
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543513895823182" crossorigin="anonymous"></script>

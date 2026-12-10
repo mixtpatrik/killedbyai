@@ -261,8 +261,10 @@ SITE_HEAD = r"""<meta name="color-scheme" content="dark light">
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}
+            function idle(){(c.requestIdleCallback||function(f){setTimeout(f,1500)})(go,{timeout:4000})}
+            if(l.readyState==="complete")idle();else c.addEventListener("load",idle);
         })(window, document, "clarity", "script", "zmpdib89a2");
     </script>
     __ADSENSE__
@@ -1235,7 +1237,7 @@ def render_card(item, killer_counts=None):
     slug = item.get("slug") or slugify(item["name"])
     death_type = item.get("deathType", "product-killed")
     new_badge = '<span class="badge-new" title="Added in the last two weeks">New</span>' if is_new(item) else ""
-    return f'''<article class="card{" is-new" if new_badge else ""}" id="{slug}" data-type="{esc(item["type"])}" data-death-type="{death_type}" data-name="{esc(item["name"].lower())}" data-desc="{esc(item["description"].lower())}" data-killer="{esc(item["killedBy"].lower())}" data-cause="{esc(item["causeOfDeath"].lower())}" data-date-close="{esc(item["dateClose"])}" data-date-open="{esc(item["dateOpen"])}" data-added="{esc(item.get("dateAdded", ""))}" data-days="{days}">
+    return f'''<article class="card{" is-new" if new_badge else ""}" id="{slug}" data-type="{esc(item["type"])}" data-death-type="{death_type}" data-name="{esc(item["name"].lower())}" data-killer="{esc(item["killedBy"].lower())}" data-cause="{esc(item["causeOfDeath"].lower())}" data-date-close="{esc(item["dateClose"])}" data-date-open="{esc(item["dateOpen"])}" data-added="{esc(item.get("dateAdded", ""))}" data-days="{days}">
   <header class="card-header">
     <h3 class="card-name"><a href="/dead/{slug}/">{esc(item["name"])}</a>{new_badge}</h3>
     <span class="card-lifespan">{y_open if y_open == y_close else f"{y_open}-{y_close}"}</span>
@@ -1346,6 +1348,44 @@ def build_jsonld(items):
         ],
     }
 
+
+
+def security_expiry():
+    """First day of the month seven months ahead, so the file only changes once a month."""
+    now = datetime.utcnow(); m = now.month + 7
+    return f"{now.year + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}-01T00:00:00Z"
+
+
+def build_llms_txt():
+    """llms.txt: a short plain-text map of the site for AI assistants and crawlers."""
+    n = len(json.loads((ROOT / "graveyard.json").read_text()))
+    return f"""# Killed by AI
+
+> Killed by AI (killedbyai.net) is a graveyard of dead AI products: {n} models, apps, services, startups and devices that were shut down, deprecated or abandoned. Every entry has a launch date, a death date, a cause and a link to its source. The site also tracks layoffs that companies attributed to AI, funding raised by failed AI startups, and AI products with an announced shutdown date.
+
+The data is free to reuse under CC BY 4.0. Credit "Killed by AI" and link to {SITE_URL}.
+
+## Main pages
+
+- [The AI graveyard]({SITE_URL}): every dead AI product, searchable by name, type, year and killer
+- [All tombstones A-Z]({SITE_URL}dead/): one page per dead product
+- [Upcoming AI shutdowns]({SITE_URL}coming-soon/): announced shutdown and deprecation dates that have not passed yet
+- [What to migrate to]({SITE_URL}migrate/): the replacement each vendor named for a retired product
+- [AI layoffs tracker]({SITE_URL}layoffs/): job cuts that a company, its CEO or a filing attributed to AI
+- [Failed AI startups]({SITE_URL}funding/): startups that shut down, ranked by money raised
+- [Killers]({SITE_URL}killed-by/): dead products grouped by the company that ended them
+- [Jobs replaced by AI]({SITE_URL}jobs/): the layoffs grouped by role
+- [About and methodology]({SITE_URL}about/): what counts as a death, how dates are chosen, how entries are verified
+
+## Data
+
+- [graveyard.json]({SITE_URL}graveyard.json): all dead products
+- [coming-soon.json]({SITE_URL}coming-soon.json): upcoming shutdowns
+- [layoffs.json]({SITE_URL}layoffs.json): AI-attributed layoffs
+- [API notes]({SITE_URL}api/): field definitions, no key and no rate limit
+- [RSS feed]({SITE_URL}feed.xml): newest tombstones
+- [Shutdown calendar]({SITE_URL}deprecations.ics): upcoming shutdowns as an .ics file
+"""
 
 
 def build_robots():
@@ -1971,6 +2011,14 @@ def main():
         (d / "index.html").write_text(REDIRECT_STUB.format(target=f"{SITE_URL}coming-soon/#{slugify(cs_name)}"))
     print(f"Built {len(ordered)} product pages and {len(killer_pages)} killer pages")
     (ROOT / "robots.txt").write_text(build_robots())
+    # security.txt (RFC 9116): where to report a security problem. Expires is rolled forward by the daily build.
+    wk = ROOT / ".well-known"; wk.mkdir(exist_ok=True)
+    (wk / "security.txt").write_text(
+        "Contact: https://www.linkedin.com/in/patrik-rojan/\n"
+        f"Expires: {security_expiry()}\n"
+        "Preferred-Languages: en\n"
+        f"Canonical: {SITE_URL}.well-known/security.txt\n")
+    (ROOT / "llms.txt").write_text(build_llms_txt())
     if ADSENSE_CLIENT:   # ads.txt tells ad buyers that Google is authorised to sell this site's ad space
         (ROOT / "ads.txt").write_text(f"google.com, {ADSENSE_CLIENT[3:]}, DIRECT, f08c47fec0942fa0\n")
     (ROOT / "feed.xml").write_text(build_rss(data))
