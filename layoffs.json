@@ -169,18 +169,6 @@
     ]
   },
   {
-    "company": "PayPal",
-    "jobs": 2500,
-    "date": "2024-01-30",
-    "description": "Cut about 2,500 jobs, 9% of staff. CEO Alex Chriss's letter to employees said PayPal needed to 'deploy automation, and consolidate our technology to reduce complexity and duplication.' The letter names automation and does not mention AI.",
-    "roles": "Fraud analysts, risk management, support",
-    "source": "https://newsroom.paypal-corp.com/2024-01-30-Preparing-for-the-Future",
-    "roleTags": [
-      "risk-fraud",
-      "customer-support"
-    ]
-  },
-  {
     "company": "Klarna",
     "jobs": 700,
     "date": "2024-06-01",
