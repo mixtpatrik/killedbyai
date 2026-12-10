@@ -20,7 +20,7 @@ from urllib.parse import quote_plus
 ROOT = Path(__file__).parent
 SITE_URL = "https://killedbyai.net/"
 DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
-# Newsletter signups go to two database functions on Supabase (docs/newsletter/setup.sql). The key is the project's
+# Newsletter signups go to two database functions on Supabase (setup.sql in the private killedbyai-private repo). The key is the project's
 # publishable key: it is meant to be public and can only call those two functions. With either value empty, no form
 # and no /newsletter/ page are built. The KBAI_ variables override them for local previews.
 NEWSLETTER_URL = os.environ.get("KBAI_NEWSLETTER_URL", "https://iiciaugvnmqkaqerglpw.supabase.co")
