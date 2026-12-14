@@ -5,8 +5,40 @@
     <link>https://killedbyai.net/</link>
     <description>A digital cemetery for discontinued AI models, apps, startups, and hardware.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://killedbyai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>OpenAI GPT-5, o3 &amp; o3-pro (API): Killed by OpenAI (2026-12-11)</title>
+      <link>https://killedbyai.net/dead/openai-gpt-5-o3-o3-pro-api/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/openai-gpt-5-o3-o3-pro-api/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The original GPT-5 launch snapshots (gpt-5-2025-08-07 and its mini, nano and pro siblings) were shut down in the OpenAI API on December 11, 2026, along with o3 and o3-pro. GPT-5 launched on August 7, 2025 and was sold as a &#x27;PhD-level expert&#x27;. Its launch snapshot lasted 16 months. o3, the reasoning model that came before it, went the same day, three weeks after Microsoft had already pulled it from Azure.</description>
+      <category>model</category>
+    </item>
+    <item>
+      <title>ChatGPT Custom GPTs: Killed by OpenAI (2026-12-11)</title>
+      <link>https://killedbyai.net/dead/chatgpt-custom-gpts/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/chatgpt-custom-gpts/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Custom GPTs were announced at OpenAI&#x27;s first DevDay on November 6, 2023 and replaced ChatGPT Plugins. On December 11, 2026 they were themselves replaced by plugins. OpenAI said timing &#x27;can vary by account and workspace&#x27;: some Enterprise workspaces lost GPT creation on October 26, and approved deferrals run to February 11, 2027. Each GPT&#x27;s instructions became a skill and its knowledge files carried over.</description>
+      <category>app</category>
+    </item>
+    <item>
+      <title>ChatGPT Standard &amp; Advanced Voice: Killed by OpenAI (2026-12-11)</title>
+      <link>https://killedbyai.net/dead/chatgpt-standard-advanced-voice/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/chatgpt-standard-advanced-voice/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>ChatGPT&#x27;s voice conversations began with Standard voice in September 2023. Advanced Voice, the GPT-4o mode first shown in May 2024 that could be interrupted mid-sentence, followed later that year. OpenAI retired both on December 11, 2026 and moved every spoken chat to its new Live voice (GPT-Live). Read Aloud stayed, and live video on iOS and Android kept using Advanced Voice until Live supports cameras and screen sharing.</description>
+      <category>app</category>
+    </item>
+    <item>
+      <title>Anything (AI App Builder): Killed by Anything (2026-12-11)</title>
+      <link>https://killedbyai.net/dead/anything-ai-app-builder/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/anything-ai-app-builder/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The San Francisco vibe-coding startup, formerly Create.xyz, relaunched as Anything on August 8, 2025. It claimed a $2 million revenue run rate within two weeks and 1.5 million builders, and in September 2025 raised $11 million at a $100 million valuation, for $19.5 million in total funding. On December 6, 2026 it emailed users that it would &#x27;no longer be an AI app builder&#x27;, and the editor was switched off on December 11. The only reason it gave: &#x27;We&#x27;ve made the hard decision to take Anything in a new direction.&#x27;</description>
+      <category>startup</category>
+    </item>
     <item>
       <title>Gemini Omni 1.1 Flash: Killed by Google (2026-12-03)</title>
       <link>https://killedbyai.net/dead/gemini-omni-1-1-flash/</link>
@@ -214,38 +246,6 @@
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <description>antigravity-preview-05-2026 was the first version of Google&#x27;s managed Antigravity agent in the Gemini API, launched May 19, 2026 alongside Managed Agents. On September 17 Google shipped antigravity-preview-09-2026, which swapped the old file tools for new ones (write_file became write_to_file and replace_file_content, read_file became view_file, list_files became list_dir), moved tool parameters to PascalCase, replaced full-file rewrites with line-range edits, and set the old agent&#x27;s shutdown for October 5. It lived 139 days. Apps that only read its output changed one string; anyone running its tools locally or parsing its function calls had to rewrite code. The Antigravity IDE is unaffected.</description>
       <category>model</category>
-    </item>
-    <item>
-      <title>Kimi K2.7 Code (GitHub Copilot &amp; Microsoft Foundry): Killed by GitHub / Microsoft (2026-10-02)</title>
-      <link>https://killedbyai.net/dead/kimi-k2-7-code-github-copilot-microsoft-foundry/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/kimi-k2-7-code-github-copilot-microsoft-foundry/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Moonshot&#x27;s open-weight coding model went generally available in GitHub Copilot on July 1, 2026 and was removed from every Copilot surface on October 2, 93 days later, with Kimi K3 named as its replacement. The next day Microsoft Foundry&#x27;s preview deployment (version 2026-06-12) hit its October 3 retirement date with no replacement listed. The same Copilot changelog also cleared out Gemini 3.5 Flash, Gemini 3.6 Flash and Claude Opus 4.7. Moonshot&#x27;s own API still lists kimi-k2.7-code as active; only Microsoft let go.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>Mistral OCR 4.0: Killed by Mistral (2026-09-30)</title>
-      <link>https://killedbyai.net/dead/mistral-ocr-4-0/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/mistral-ocr-4-0/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Mistral released OCR 4 (mistral-ocr-4-0) on June 23, 2026, supporting 170 languages and claiming independent annotators preferred it over every leading OCR and document-AI system tested, with a 72% average win rate. OCR 4.1 took over the mistral-ocr-4 and mistral-ocr-latest aliases on July 16 and went GA on August 31. The changelog marked 4.0 deprecated on September 29 and retired it on September 30, at the same price as its replacement: one day&#x27;s formal notice. It lived 99 days and died the same day as Leanstral 1.5.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>Appsmith AI: Killed by Appsmith (2026-09-30)</title>
-      <link>https://killedbyai.net/dead/appsmith-ai/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/appsmith-ai/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The low-code platform&#x27;s managed AI datasource, merged in January 2024, which ran on model credentials Appsmith paid for. A pull request opened July 17, 2026 spelled out the problem: &#x27;Appsmith pays for LLM tokens behind the managed Appsmith AI plugin.&#x27; From release 2.3 on August 13, new Appsmith AI datasources and queries were blocked with errors AE-DTS-4031 and AE-DTS-4032, and on September 30, 2026 every existing one stopped working, whether or not the instance had been upgraded. Free AI, it turns out, has a meter.</description>
-      <category>service</category>
-    </item>
-    <item>
-      <title>Microsoft Copilot Labs: Killed by Microsoft (2026-09-29)</title>
-      <link>https://killedbyai.net/dead/microsoft-copilot-labs/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/microsoft-copilot-labs/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Microsoft&#x27;s experimental sandbox for consumer Copilot, launched October 1, 2024 with Think Deeper, with Copilot Vision following soon after. Its biggest graduates had long since moved into the main app. On September 29, 2026 Labs was retired as part of the unified Copilot app, and Microsoft pointed early-access users to &#x27;Frontier in Copilot&#x27; and the MAI Playground. What remained, experiments such as 3D and audio generation, died with it.</description>
-      <category>service</category>
     </item>
   </channel>
 </rss>

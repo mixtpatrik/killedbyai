@@ -9,15 +9,6 @@
     "link": "https://developers.openai.com/api/docs/deprecations"
   },
   {
-    "name": "OpenAI GPT-5 (original snapshots), o3 & o3-pro",
-    "dateAnnounced": "2026-06-11",
-    "dateShutdown": "2026-12-11",
-    "description": "The original GPT-5 launch snapshots (gpt-5-2025-08-07 and its mini, nano and pro siblings) shut down December 11, along with o3 and o3-pro. GPT-5 launched in August 2025 as the 'PhD-level expert' model. Its launch snapshot gets 16 months before it starts returning errors.",
-    "replacement": "gpt-5.6-sol / gpt-5.6-terra / gpt-5.6-luna",
-    "killedBy": "OpenAI",
-    "link": "https://developers.openai.com/api/docs/deprecations"
-  },
-  {
     "name": "OpenAI Realtime & Audio Model Family",
     "dateAnnounced": "2026-07-20",
     "dateShutdown": "2027-01-20",
@@ -80,15 +71,6 @@
     "link": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
     "description": "OpenAI is ending its contract to supply models to the AI code editor Cursor, using a change-of-ownership clause after SpaceX completed its $60B purchase of Cursor in August. 'It boils down to trust,' said OpenAI's Thibault Sottiaux, citing Elon Musk's history of breaking contracts. OpenAI proposed November 12, 2026 as the cutoff, but that date was never confirmed by both companies: Cursor has since been renamed Grok Build, and on December 8 its model list still carried seven OpenAI models, all from the GPT-6 family. Once the cutoff lands, developers can still bring their own OpenAI API keys, and Cursor says OpenAI models were only about 5% of its traffic.",
     "aliveAsOf": "2026-12-08"
-  },
-  {
-    "name": "ChatGPT Custom GPTs",
-    "dateAnnounced": "2026-09-11",
-    "dateShutdown": "2026-12-11",
-    "killedBy": "OpenAI",
-    "replacement": "Plugins (ChatGPT + Codex); GPT instructions become a skill",
-    "link": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
-    "description": "Custom GPTs launched at DevDay in November 2023 and replaced ChatGPT Plugins. Now they are being replaced by plugins. OpenAI says they retire on December 11, 2026, though timing 'can vary by account and workspace'. Affected Enterprise workspaces lose GPT creation on October 26, and approved deferrals run to February 11, 2027. Instructions become a skill and knowledge files carry over; conversations, the chosen model, sharing settings and Custom Actions do not."
   },
   {
     "name": "Gemini TTS Preview Models",
@@ -254,15 +236,6 @@
     "description": "Generally available on October 13, 2026 and due to be rerouted 63 days later. Google launched Gemini 4 Argon as \"our most capable model built for complex coding, agentic, math, and science tasks\". From December 15 it can no longer be selected in Google AI Studio, and API requests to gemini-4-argon are answered by gemini-4-carbon at Carbon's rates. Google gave 14 days' notice, in a changelog entry dated December 1, the day after introductory pricing on both models ended. Google describes its shutdown dates as the earliest possible ones."
   },
   {
-    "name": "Anything (AI App Builder)",
-    "dateAnnounced": "2026-12-06",
-    "dateShutdown": "2026-12-11",
-    "killedBy": "Anything",
-    "replacement": "Replit (the company's recommended migration path) or a ZIP export of each project",
-    "link": "https://www.anything.com/docs/closure",
-    "description": "The San Francisco vibe-coding startup is closing its AI app builder a little over a year after raising $11 million at a $100 million valuation. The editor is turned off on December 11, so existing apps can no longer be updated. Hosting ends on January 4, 2027 and takes every published app offline, and anything not exported by March 4 is permanently deleted. Users were told by email, and the only reason given was one line: \"We've made the hard decision to take Anything in a new direction. It will no longer be an AI app builder.\" Skydive, the AI agent platform the company launched in August 2026, winds down on January 4 too."
-  },
-  {
     "name": "Rocket (rocket.new)",
     "dateAnnounced": "2026-11-29",
     "dateShutdown": "2026-12-31",
@@ -270,5 +243,14 @@
     "replacement": "None named; users are told to download their code and data before December 31",
     "link": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
     "description": "The Gujarat-based vibe-coding platform, founded in 2021 as DhiWise and relaunched as Rocket in a June 2025 beta, shuts down on December 31. Co-founder and CEO Vishal Virani had a serious medical event in late September, and investors then cancelled a planned funding round. A spokesperson said the company had \"only a couple of months of runway left\" and could not launch the next version of its platform without him. Rocket has stopped selling plans and told users by email to download their code and data before the shutdown date. It had raised $25.2 million, including a $15 million seed round led by Salesforce Ventures, and says more than 1.5 million people have used the platform."
+  },
+  {
+    "name": "Chroma Cloud",
+    "dateAnnounced": "2026-10-23",
+    "dateShutdown": "2026-12-22",
+    "killedBy": "Chroma",
+    "replacement": "Self-hosted open-source ChromaDB (Apache 2.0)",
+    "link": "https://www.trychroma.com/cloud-wind-down",
+    "description": "Chroma is winding down its hosted vector database, a common memory layer for RAG apps and AI agents. Writes were switched off on December 7, 2026, leaving databases read-only, and reads stop on December 22. Chroma gave no reason. The open-source ChromaDB keeps going, so the database survives and only the hosted service dies."
   }
 ]
