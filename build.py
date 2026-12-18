@@ -104,6 +104,8 @@ def esc(s):
     return html.escape(s or "", quote=True)
 
 
+GUIDES_PUBLISHED = "2026-12-18"
+KILLER_INDEX_MIN = 3   # killer pages with fewer tombstones are noindexed and left out of the sitemap
 TYPE_LABEL = {"app": "App", "model": "Model", "service": "Service", "startup": "Startup", "hardware": "Hardware"}
 DEATH_LABEL = {"model-upgrade": "Model deprecation", "product-killed": "Product killed", "startup-failed": "Startup failed",
                "acqui-hired": "Acqui-hired", "feature-removed": "Feature removed", "hardware-failed": "Hardware discontinued"}
@@ -216,7 +218,7 @@ def footer_links(active=None):
     """The site footer's body: wordmark, one line about the site, and the links grouped in four columns."""
     n = len(json.loads((ROOT / "graveyard.json").read_text()))
     cols = [("Graveyard", [("/", "The AI graveyard"), ("/dead/", f"All {n} tombstones A-Z"), ("/killed-by/", "By killer"),
-                           ("/coming-soon/", "Upcoming AI shutdowns"), ("/migrate/", "What to migrate to"), ("/funding/", "Failed AI startups")]),
+                           ("/coming-soon/", "Upcoming AI shutdowns"), ("/migrate/", "What to migrate to"), ("/funding/", "Failed AI startups"), ("/guides/", "Guides &amp; analysis")]),
             ("Jobs", [("/layoffs/", "AI layoffs tracker"), ("/jobs/", "Jobs replaced by AI"), ("/will-ai-take-my-job/", "Will AI take my job?")]),
             ("Data", ([("/newsletter/", "Weekly newsletter")] if NEWSLETTER_ENDPOINT else [])
                      + [("/embed/", "Embed &amp; share"), ("/api/", "JSON API"), ("/feed.xml", "RSS"), ("/deprecations.ics", "Shutdown calendar (.ics)")]),
@@ -502,6 +504,68 @@ def product_title(item):
     return name[:59].rsplit(" ", 1)[0].rstrip(" ,&-:(") + "…"
 
 
+TYPE_PLURAL = {"app": "apps", "model": "models", "service": "services", "startup": "startups", "hardware": "hardware devices"}
+
+
+def _ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def context_section(item, ordered, killer_counts):
+    """'X in context': where this death sits in the whole graveyard (lifespan rank, its type, its cause, its killer,
+    what else died that month). Every figure is computed from the data, so each tombstone gets its own numbers."""
+    import statistics
+    life = lambda o: days_between(o["dateOpen"], o["dateClose"])
+    name, days, n = item["name"], life(item), len(ordered)
+    med = lambda xs: int(statistics.median(xs))
+    paras = []
+    shorter = sum(1 for o in ordered if o is not item and life(o) < days)
+    pct = round(100 * shorter / max(n - 1, 1))
+    verb = "was online for" if is_revived(item) else "lived"
+    paras.append(f"{esc(name)} {verb} {format_lifespan_long(days)}. The median tombstone in this graveyard lasted "
+                 f"{format_lifespan_long(med([life(o) for o in ordered]))}, so {esc(name)} outlived {pct}% of the {n} AI products recorded here.")
+    same_type = [o for o in ordered if o["type"] == item["type"]]
+    if len(same_type) >= 3:
+        rank = 1 + sum(1 for o in same_type if life(o) > days)
+        plural = TYPE_PLURAL.get(item["type"], item["type"] + "s")
+        paras.append(f"Among the {len(same_type)} {plural} in the graveyard, the median lifespan is {format_lifespan_long(med([life(o) for o in same_type]))}. "
+                     f"Ranked by how long they lasted, {esc(name)} comes {_ordinal(rank)} of {len(same_type)}.")
+    cause = item["causeOfDeath"]
+    same_cause = [o for o in ordered if o["causeOfDeath"] == cause]
+    if len(same_cause) >= 2:
+        causes = {}
+        for o in ordered:
+            causes[o["causeOfDeath"]] = causes.get(o["causeOfDeath"], 0) + 1
+        crank = 1 + sum(1 for c, k in causes.items() if k > len(same_cause))
+        where = "the most common cause of death on the site" if crank == 1 else f"the {_ordinal(crank)} most common cause of death on the site"
+        others = sorted((o for o in same_cause if o is not item), key=lambda o: o["dateClose"], reverse=True)[:3]
+        links = ", ".join(f'<a href="{product_url(o)}">{esc(o["name"])}</a>' for o in others)
+        paras.append(f"{esc(sc_label(cause))} accounts for {len(same_cause)} deaths, {where}. Products that died this way lasted "
+                     f"{format_lifespan_long(med([life(o) for o in same_cause]))} on median. Others that went the same way: {links}.")
+    killer = item["killedBy"]
+    kills = sorted((o for o in ordered if o["killedBy"] == killer), key=lambda o: (o["dateClose"], o["name"]))
+    if len(kills) >= 3:
+        k_idx = 1 + kills.index(item)
+        who = esc(killer_label(killer)) if killer in KILLER_PROSE else esc(killer)
+        lead = (f"{who} accounts for {len(kills)} tombstones" if killer in KILLER_PROSE
+                else f"{esc(killer)} is behind {len(kills)} of the deaths recorded here")
+        paras.append(f"{lead}. By shutdown date {esc(name)} was the {_ordinal(k_idx)}, and the median product on that list lasted "
+                     f"{format_lifespan_long(med([life(o) for o in kills]))}.")
+    month = item["dateClose"][:7]
+    same_month = [o for o in ordered if o is not item and o["dateClose"][:7] == month]
+    if same_month:
+        shown = sorted(same_month, key=lambda o: o["dateClose"])[:5]
+        links = ", ".join(f'<a href="{product_url(o)}">{esc(o["name"])}</a>' for o in shown)
+        extra = f" and {len(same_month) - len(shown)} more" if len(same_month) > len(shown) else ""
+        paras.append(f"Also shut down in {datetime.strptime(item['dateClose'], '%Y-%m-%d').strftime('%B %Y')}: {links}{extra}.")
+    else:
+        paras.append(f"No other AI product in the graveyard died in {datetime.strptime(item['dateClose'], '%Y-%m-%d').strftime('%B %Y')}.")
+    body = "".join(f"<p>{p}</p>" for p in paras)
+    return (f'<section class="sec ctx"><h2>{esc(name)} in context</h2>{body}'
+            f'<p class="ctx-note">Figures are computed from all {n} tombstones and update as entries are added. '
+            f'See <a href="/guides/why-ai-products-die/">why AI products die</a> for the patterns across the whole graveyard.</p></section>')
+
+
 def render_product(item, ordered, idx, tpl, total, killer_counts):
     name = item["name"]; slug = item.get("slug") or slugify(name); url = product_url(item)
     days = days_between(item["dateOpen"], item["dateClose"]); lifespan = format_lifespan(days)
@@ -548,6 +612,7 @@ def render_product(item, ordered, idx, tpl, total, killer_counts):
         sections.append(f'<section class="sec"><h2>What replaced {esc(name)}</h2><p>{esc(item["replacement"])}</p></section>')
     if item.get("aftermath"):
         sections.append(f'<section class="sec"><h2>Aftermath</h2><p>{esc(item["aftermath"])}</p></section>')
+    sections.append(context_section(item, ordered, killer_counts))
     faq_items = [{"q": f"Is {name} dead?", "a": answer}] if not item.get("faq") else list(item["faq"])
     faq_html = "".join(f'<details class="faq-item"><summary><h3>{esc(q["q"])}</h3></summary><div class="faq-answer"><p>{esc(q["a"])}</p></div></details>' for q in faq_items)
     related = [o for o in ordered if o is not item and o["killedBy"] == item["killedBy"]]
@@ -597,6 +662,22 @@ def render_product(item, ordered, idx, tpl, total, killer_counts):
     return out
 
 
+def _killer_stats(items):
+    """One or two sentences of figures for a killer page: median lifespan of its kills and the commonest cause."""
+    import statistics
+    from collections import Counter as _C
+    lives = [days_between(i["dateOpen"], i["dateClose"]) for i in items]
+    longest = max(items, key=lambda i: days_between(i["dateOpen"], i["dateClose"]))
+    shortest = min(items, key=lambda i: days_between(i["dateOpen"], i["dateClose"]))
+    out = (f"The median product on this list lasted {format_lifespan_long(int(statistics.median(lives)))}; "
+           f"the longest-lived was {longest['name']} ({format_lifespan_long(days_between(longest['dateOpen'], longest['dateClose']))}) "
+           f"and the shortest-lived {shortest['name']} ({format_lifespan_long(days_between(shortest['dateOpen'], shortest['dateClose']))}). ")
+    cause, k = _C(i["causeOfDeath"] for i in items).most_common(1)[0]
+    if k >= 2:
+        out += f"The most common cause of death is {lc_label(cause)} ({k} of {len(items)}). "
+    return out
+
+
 def render_killer_page(killer, items, tpl, total):
     slug = killer_slug(killer); url = f"{SITE_URL}killed-by/{slug}/"
     items = sorted(items, key=lambda i: i["dateClose"], reverse=True)
@@ -632,6 +713,7 @@ def render_killer_page(killer, items, tpl, total):
              + ", ".join(f"{v} {type_noun.get(k, (k, k + 's'))[v != 1]}" for k, v in by_type.most_common()) + "). "
              + "By year: " + ", ".join(f"{y}: {v}" for y, v in sorted(by_year.items())) + ". "
              + f"The first was {oldest['name']} ({fmt_date(oldest['dateClose'])}); the most recent is {newest['name']} ({fmt_date(newest['dateClose'])}). "
+             + _killer_stats(items)
              + f"Each tombstone links its source.")
     short = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d, %Y")
     rows = "".join(f'<a class="row" href="{product_url(i)}"><span><b>{esc(i["name"])}</b><small>{esc(sc_label(i["causeOfDeath"]))} · {TYPE_LABEL.get(i["type"], i["type"])}</small></span><span class="when"><time datetime="{i["dateClose"]}">{short(i["dateClose"])}</time></span></a>' for i in items)
@@ -643,6 +725,8 @@ def render_killer_page(killer, items, tpl, total):
         {"@type": "ItemList", "name": f"AI products {label[0].lower() + label[1:]}", "numberOfItems": n,
          "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": i["name"], "url": product_url(i)} for k, i in enumerate(items)]}]}
     out = tpl
+    if n < KILLER_INDEX_MIN:   # a two-entry list adds little over the tombstones themselves: keep it for readers, out of search
+        out = out.replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', '<meta name="robots" content="noindex, follow">', 1)
     for k, v in {"{{TITLE}}": esc(title), "{{META_DESC}}": esc(meta), "{{URL}}": url, "{{CRUMB}}": crumb_items(url, label, ("By killer", "/killed-by/")),
                  "{{H1}}": esc(label), "{{INTRO}}": esc(intro), "{{NAV}}": site_nav("/"), "{{AFTER}}": "",
                  "{{ACC}}": "var(--red)", "{{ACC_TEXT}}": "var(--red-text)", "{{ROWS}}": rows, "{{FOOTER_LINKS}}": footer_links(), "{{JSONLD}}": json.dumps(jsonld, indent=2, ensure_ascii=False)}.items():
@@ -1905,6 +1989,245 @@ def still_alive(item):
     return bool(checked) and checked >= cutoff and checked > item.get("dateShutdown", "")
 
 
+# ---------- /guides/: long-form analysis and how-to pages built from the data ----------
+GUIDES = [
+    ("why-ai-products-die", "Why AI products die",
+     "What {n} dated AI shutdowns show about how long AI products last, what kills them, and who does the killing."),
+    ("model-deprecation-checklist", "How to survive an AI model deprecation",
+     "A checklist for teams that build on AI model APIs, with real notice periods from {cs} announced shutdowns."),
+    ("when-an-ai-app-shuts-down", "What to do when an AI tool you use shuts down",
+     "Practical steps for users of a dying AI app or service: what to save, how much time you usually get, and where to go next."),
+]
+
+
+def _tbl(head, rows, num_cols=()):
+    cls = lambda k: ' class="num"' if k in num_cols else ""
+    th = "".join(f'<th scope="col"{cls(k)}>{h}</th>' for k, h in enumerate(head))
+    trs = "".join("<tr>" + "".join(f"<td{cls(k)}>{c}</td>" for k, c in enumerate(r)) + "</tr>" for r in rows)
+    return f'<div class="scroll"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+
+
+def _guide_why(data, cs_data, killer_counts):
+    import statistics
+    from collections import Counter, defaultdict
+    life = lambda o: days_between(o["dateOpen"], o["dateClose"])
+    L = lambda xs: format_lifespan_long(int(statistics.median(xs)))
+    link = lambda o: f'<a href="{product_url(o)}">{esc(o["name"])}</a>'
+    n = len(data); lives = [life(o) for o in data]
+    under1 = sum(1 for x in lives if x < 365); under6 = sum(1 for x in lives if x < 183)
+    pct = lambda k: round(100 * k / n)
+    by_type = defaultdict(list); by_cause = defaultdict(list); by_dt = defaultdict(list)
+    for o in data:
+        by_type[o["type"]].append(o); by_cause[o["causeOfDeath"]].append(o); by_dt[o.get("deathType", "")].append(o)
+    years = Counter(o["dateClose"][:4] for o in data)
+    this_year = max(years)
+    models = by_type.get("model", []); startups = by_type.get("startup", [])
+    killers = [(k, c) for k, c in killer_counts.most_common() if k not in KILLER_PROSE][:8]
+    top_causes = sorted(by_cause.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:10]
+    shortest = sorted(data, key=life)[:5]; longest = sorted(data, key=life, reverse=True)[:5]
+    funded = [o for o in data if o.get("fundingM")]
+    big3 = [k for k in ("OpenAI", "Google", "Microsoft", "Anthropic") if k in killer_counts]
+    big3_n = sum(killer_counts[k] for k in big3)
+    buckets = [("Under 6 months", 0, 183), ("6 to 12 months", 183, 365), ("1 to 2 years", 365, 730), ("2 to 5 years", 730, 1826), ("5 years or more", 1826, 10**6)]
+    bucket_rows = [(b, sum(1 for x in lives if lo <= x < hi), f"{round(100 * sum(1 for x in lives if lo <= x < hi) / n)}%") for b, lo, hi in buckets]
+    type_rows = [(TYPE_LABEL.get(t, t), len(v), L([life(o) for o in v])) for t, v in sorted(by_type.items(), key=lambda kv: -len(kv[1]))]
+    cause_rows = [(esc(sc_label(c)), len(v), L([life(o) for o in v])) for c, v in top_causes]
+    killer_rows = [(f'<a href="/killed-by/{killer_slug(k)}/">{esc(k)}</a>' if c >= 2 else esc(k), c, L([life(o) for o in data if o["killedBy"] == k])) for k, c in killers]
+    year_rows = [(y, years[y]) for y in sorted(years) if int(y) >= 2022]
+    model_share = round(100 * len(models) / n)
+    deprec = len(by_dt.get("model-upgrade", []))
+    body = f"""
+<p class="lede">Killed by AI records {n} AI products that were launched and then shut down, retired, sold for parts or bricked. Each one has a launch date, a death date, a cause and a source. Put together, they say a lot about how this industry treats the things it ships.</p>
+<ul class="short">
+<li>The median AI product in the graveyard lived {L(lives)}. {pct(under1)}% were gone within a year, {pct(under6)}% within six months.</li>
+<li>Models are the most common casualty ({len(models)} of {n}) and the shortest-lived, at {L([life(o) for o in models])} on median.</li>
+<li>{len(by_dt.get('model-upgrade', []))} deaths were models retired for a successor. Routine for the vendor, a forced migration for everyone who built on them.</li>
+<li>{', '.join(big3[:-1])} and {big3[-1]} account for {big3_n} of the {n} deaths between them.</li>
+<li>{years[this_year]} deaths are dated {this_year}, more than in any earlier year recorded here.</li>
+</ul>
+
+<h2 id="lifespan">How long AI products live</h2>
+<p>Measured from public launch to shutdown, the median tombstone lasted {L(lives)}. The average is longer, {format_lifespan_long(int(statistics.mean(lives)))}, because a handful of old products that were killed to make room for AI pull it up. The median is the better guide to what happens to a typical AI launch.</p>
+{_tbl(["Lifespan", "Products", "Share"], bucket_rows, (1, 2))}
+<p>The shortest lives were measured in days: {', '.join(f'{link(o)} ({format_lifespan_long(life(o))}, {lc_label(o["causeOfDeath"])})' for o in shortest[:3])}. At the other end, the longest-lived entries are products that predate the generative-AI boom and were retired as their owners turned to AI, such as {', '.join(link(o) for o in longest[:3])}.</p>
+
+<h2 id="types">Models die young, startups last longest</h2>
+{_tbl(["Type", "Products", "Median lifespan"], type_rows, (1,))}
+<p>Models make up {model_share}% of the graveyard and have the shortest median life. That is not because they fail. A model is usually retired because a better one replaced it, and vendors now ship new versions every few months. The cost of that pace lands on developers, who have to re-test prompts, re-run evaluations and re-check outputs every time a version they depend on is withdrawn. The <a href="/guides/model-deprecation-checklist/">model deprecation checklist</a> covers how to plan for it.</p>
+<p>Startups show the opposite pattern. Their median life of {L([life(o) for o in startups])} counts the company from launch to closure, and many of them had raised serious money first: {len(funded)} entries in the graveyard disclosed funding, ${sum(o['fundingM'] for o in funded) / 1000:.1f}B in total. The <a href="/funding/">failed AI startups page</a> breaks that down.</p>
+
+<h2 id="causes">What kills AI products</h2>
+<p>Every tombstone records one cause of death. The ten most common:</p>
+{_tbl(["Cause of death", "Deaths", "Median lifespan"], cause_rows, (1,))}
+<p>Three patterns stand out. First, deprecations and upgrades dominate: the industry kills its own products faster than the market does. Second, feature absorption is real. When a platform adds a capability natively, the standalone tools built around that gap lose their reason to exist. Third, public backlash kills fastest of all. Products withdrawn after an outcry lasted a median of {L([life(o) for o in by_cause.get('Public Backlash', [])] or [0])}, because the decision is made under pressure rather than on a schedule.</p>
+
+<h2 id="killers">Who does the killing</h2>
+{_tbl(["Killer", "Deaths", "Median lifespan"], killer_rows, (1,))}
+<p>The largest AI vendors are also the largest source of AI shutdowns. That follows from how many products they launch, and it does not mean they are careless. It does mean that building on a big vendor's product is not the same as building on something permanent. The <a href="/killed-by/">full list by killer</a> includes the market, regulators and the companies' own founders.</p>
+
+<h2 id="years">Deaths by year</h2>
+{_tbl(["Year", "Deaths recorded"], year_rows, (1,))}
+<p>The graveyard started in March 2026, and earlier years are recorded less completely than the current one, so the jump in {this_year} is partly a matter of coverage. Even so, the pace of model releases, and with it the pace of retirements, has clearly picked up. Shutdowns that are announced but have not happened yet are tracked on <a href="/coming-soon/">Dying soon</a>: there are {len(cs_data)} on the list today.</p>
+
+<h2 id="method">How these figures are made</h2>
+<p>Every number on this page is computed from the graveyard data each time the site is rebuilt, so it stays current as entries are added. Lifespan runs from the public launch date to the date the product stopped working for its users. What counts as a death, and how each entry is sourced and corrected, is set out on the <a href="/about/">about page</a>. The full dataset is free to reuse under CC BY 4.0 through the <a href="/api/">JSON API</a>.</p>
+"""
+    return body
+
+
+def _guide_deprecation(data, cs_data, killer_counts):
+    import statistics
+    from collections import Counter
+    life = lambda o: days_between(o["dateOpen"], o["dateClose"])
+    notice = [(c, days_between(c["dateAnnounced"], c["dateShutdown"])) for c in cs_data if c.get("dateAnnounced") and c.get("dateShutdown")]
+    nd = sorted(d for _, d in notice)
+    models = [o for o in data if o.get("deathType") == "model-upgrade"]
+    under = lambda k: sum(1 for d in nd if d < k)
+    vend = Counter(c["killedBy"] for c, _ in notice).most_common(6)
+    shortest = sorted(notice, key=lambda x: x[1])[:3]
+    with_repl = sum(1 for c, _ in notice if c.get("replacement"))
+    notice_block = ""
+    if nd:
+        notice_block = f"""
+<h2 id="notice">How much notice you get</h2>
+<p>The <a href="/coming-soon/">Dying soon</a> page tracks {len(cs_data)} announced shutdowns that have not happened yet. For the {len(nd)} with both an announcement date and a shutdown date, the median notice period is {format_lifespan_long(int(statistics.median(nd)))}. {under(90)} of them gave less than 90 days, and the shortest gave {nd[0]} days.</p>
+{_tbl(["Vendor", "Announced shutdowns"], [(esc(k), v) for k, v in vend], (1,))}
+<p>The tightest deadlines on the list right now: {', '.join(f'{esc(c["name"])} ({d} days from announcement to shutdown)' for c, d in shortest)}. Three months is roughly what a small team needs to swap a model, re-run its evaluations and ship. Anything shorter turns a routine change into an emergency, which is why the steps below are about being ready before the notice arrives.</p>
+<p>{'All ' + str(len(notice)) if with_repl == len(notice) else str(with_repl) + ' of the ' + str(len(notice))} announcements name a replacement. The vendor's suggested successor is the cheapest path, but it is not automatically the right one: it may cost more, behave differently or be on its own short schedule.</p>"""
+    body = f"""
+<p class="lede">If your product calls an AI model through an API, that model will be retired. The graveyard holds {len(models)} models that were withdrawn in favour of a successor, and they lasted {format_lifespan_long(int(statistics.median([life(o) for o in models])))} on median. This guide is a checklist for making the next retirement a planned task instead of an outage.</p>
+{notice_block}
+
+<h2 id="before">Before a deprecation is announced</h2>
+<ol>
+<li><b>List every model you call.</b> Search your code, configuration and prompt files for model identifiers, including ones used only in batch jobs, evaluations and internal tools. The model nobody remembers is the one that breaks.</li>
+<li><b>Pin dated versions in production.</b> Most vendors offer both a moving alias, which silently points at newer versions, and dated snapshots, which stay fixed until they are retired. A pinned version will not change under you, but it does have an end date, so record it.</li>
+<li><b>Keep the model name in one place.</b> Read it from configuration rather than hard-coding it across the codebase, and wrap calls to the vendor in a thin layer of your own. Swapping a model then becomes a config change plus a test run.</li>
+<li><b>Build an evaluation set.</b> Fifty to a few hundred real inputs with the outputs you consider correct is enough to tell whether a replacement model is better, worse or just different. Without one, every migration is a guess.</li>
+<li><b>Subscribe to the deprecation pages.</b> The major vendors publish model deprecation schedules in their documentation, and send notices to account owners by email. Make sure that email reaches someone who will act on it. The <a href="/deprecations.ics">shutdown calendar</a> and <a href="/feed.xml">RSS feed</a> on this site collect announced dates in one place.</li>
+<li><b>Know your fallback.</b> Decide in advance which model, ideally from a different vendor, you would move to if your current one disappeared at short notice. Test it once so you know what changes.</li>
+</ol>
+
+<h2 id="after">When the notice arrives</h2>
+<ol>
+<li><b>Put the date in the calendar with a buffer.</b> Plan to finish at least two weeks before the shutdown, so there is time to roll back if the new model misbehaves in production.</li>
+<li><b>Run your evaluation set against the suggested replacement and one alternative.</b> Compare quality, latency and cost per request, not just quality. A successor model is often priced differently.</li>
+<li><b>Re-tune prompts rather than copying them.</b> Prompts written for one model often over- or under-steer the next. Check output format, refusals and length in particular, since those are what downstream code depends on.</li>
+<li><b>Check everything that stores model output.</b> If you saved embeddings, they usually cannot be mixed with embeddings from a new model. Plan to re-embed, and budget for it.</li>
+<li><b>Roll out gradually.</b> Send a share of traffic to the new model, compare, then switch. Keep the old one available until the vendor turns it off, so you can roll back.</li>
+<li><b>Tell your users if behaviour changes.</b> A model swap can change tone, accuracy or speed in ways users notice. A short note avoids support tickets.</li>
+</ol>
+
+<h2 id="contracts">For teams buying AI products, not just models</h2>
+<p>The same risk applies one level up. When you depend on an AI app or platform rather than a raw model, ask the vendor how much notice they give before retiring a feature or a plan, whether you can export your data in a usable format, and what happens to your data after shutdown. Of the announced shutdowns tracked here, {under(90)} give less than 90 days of notice. <a href="/guides/when-an-ai-app-shuts-down/">What to do when an AI tool you use shuts down</a> covers the user side.</p>
+
+<h2 id="track">Keep track</h2>
+<p>Every announced AI shutdown with a date goes on <a href="/coming-soon/">Dying soon</a>, and <a href="/migrate/">What to migrate to</a> lists the replacement each vendor named. When a date passes, the entry moves to the <a href="/">graveyard</a>.</p>
+"""
+    return body
+
+
+def _guide_user(data, cs_data, killer_counts):
+    import statistics
+    life = lambda o: days_between(o["dateOpen"], o["dateClose"])
+    apps = [o for o in data if o["type"] in ("app", "service", "hardware")]
+    coll = [o for o in data if o.get("collateral")]
+    repl = [o for o in data if o.get("replacement")]
+    hw = [o for o in data if o["type"] == "hardware"]
+    link = lambda o: f'<a href="{product_url(o)}">{esc(o["name"])}</a>'
+    ex = sorted(coll, key=lambda o: o["dateClose"], reverse=True)[:4]
+    hw_para = (f"<p>Hardware is a special case. The graveyard holds {len(hw)} AI devices, and a device that depends on its maker&#8217;s "
+               "servers can stop working entirely when those servers are switched off. Before buying AI hardware, check whether it does "
+               "anything useful offline.</p>") if hw else ""
+    body = f"""
+<p class="lede">AI apps and services close often. The graveyard records {len(apps)} apps, services and devices that were shut down, and on median they lasted {format_lifespan_long(int(statistics.median([life(o) for o in apps])))}. If one you rely on announces its end, this is what to do, roughly in order.</p>
+
+<h2 id="first">In the first week</h2>
+<ol>
+<li><b>Find the exact date and what stops working.</b> Shutdowns often happen in stages: new signups close first, then features are removed, then the service goes read-only, then it is deleted. Read the announcement and the help page for each stage's date.</li>
+<li><b>Export everything you want to keep.</b> Look for an export or download option in the settings: chat history, generated images, documents, custom instructions, prompts you saved. Download it now rather than on the last day, in case the export tool is switched off before the product is.</li>
+<li><b>Check that the export is usable.</b> Open the files. A JSON dump of your chats is complete but hard to read; copy anything you need regularly into a normal document.</li>
+<li><b>Cancel or check your subscription.</b> Many services stop billing automatically, but not all do, and annual plans are not always refunded pro rata. Note the date your access ends against the date you were last charged.</li>
+</ol>
+
+<h2 id="collateral">What usually gets lost</h2>
+<p>{len(coll)} tombstones record collateral damage: something users lost that the shutdown did not have to take with it. Recent examples include {', '.join(link(o) for o in ex)}. The common losses are conversation history that was not migrated to the successor product, custom bots or agents that could not be exported, integrations that stopped without warning, and paid credits that expired.</p>
+{hw_para}
+
+<h2 id="next">Choosing what to move to</h2>
+<ul>
+<li><b>Start with the vendor's own suggestion.</b> {len(repl)} tombstones name a replacement the vendor pointed users to, and <a href="/migrate/">What to migrate to</a> collects them with the deadline for each. It is often the easiest move, sometimes with an import tool.</li>
+<li><b>Check the replacement's own health.</b> Look the product up in the <a href="/">graveyard</a> and on <a href="/coming-soon/">Dying soon</a>. A replacement that is itself scheduled for retirement buys you very little.</li>
+<li><b>Prefer tools that let you leave.</b> A product with a real export feature, open file formats or a documented API is less risky than one that keeps your work inside it.</li>
+<li><b>Do not move everything at once.</b> Try the alternative on a small part of your work first, and keep your export until you are sure nothing is missing.</li>
+</ul>
+
+<h2 id="warning">Signs a tool might not last</h2>
+<p>None of these is proof, but each shows up again and again in the graveyard's histories: long gaps between updates, a feature that a much larger platform has just added for free, pricing that changes several times in a year, a founding team that has been hired away by a bigger company, and a vendor that is shipping a newer product doing the same job. The causes behind the graveyard's deaths are broken down in <a href="/guides/why-ai-products-die/#causes">Why AI products die</a>.</p>
+
+<h2 id="alerts">Get warned early</h2>
+<p>The <a href="/coming-soon/">Dying soon</a> page lists every announced AI shutdown with its date, and the <a href="/deprecations.ics">shutdown calendar</a> puts those dates into your own calendar app. The weekly <a href="/newsletter/">newsletter</a> sends new deaths and announcements by email.</p>
+"""
+    return body
+
+
+def build_guides(data, cs_data, killer_counts):
+    """Write /guides/ and its articles. Returns [(url, lastmod)] for the sitemap."""
+    tpl = read_template("guide-template.html")
+    modified = max(lm(["graveyard.json"]), lm(["coming-soon.json"]), lm(["guide-template.html"]))
+    byline = (f'<p class="byline">By <a href="/about/">Patrik Rojan</a> · Updated <time datetime="{modified}">{fmt_date(modified)}</time> · '
+              f'Figures computed from {len(data)} tombstones</p>')
+    makers = {"why-ai-products-die": _guide_why, "model-deprecation-checklist": _guide_deprecation, "when-an-ai-app-shuts-down": _guide_user}
+    hub_url = SITE_URL + "guides/"
+    out_urls = []
+    cards = []
+    for slug, title, desc in GUIDES:
+        desc = desc.format(n=len(data), cs=len(cs_data))
+        url = f"{hub_url}{slug}/"
+        body = makers[slug](data, cs_data, killer_counts)
+        others = [(s, t) for s, t, _ in GUIDES if s != slug]
+        body += ('<p class="next">More guides: ' + " · ".join(f'<a href="/guides/{s}/">{esc(t)}</a>' for s, t in others) + "</p>")
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Killed by AI", "item": SITE_URL},
+                {"@type": "ListItem", "position": 2, "name": "Guides", "item": hub_url},
+                {"@type": "ListItem", "position": 3, "name": title, "item": url}]},
+            {"@type": "Article", "@id": url + "#article", "headline": title, "description": desc, "url": url,
+             "mainEntityOfPage": url, "datePublished": GUIDES_PUBLISHED, "dateModified": modified, "author": PERSON_REF,
+             "publisher": {"@type": "Organization", "name": "Killed by AI", "url": SITE_URL},
+             "image": SITE_URL + "og-image.png", "inLanguage": "en"}]}
+        page = tpl
+        for k, v in {"{{TITLE}}": esc(f"{title} | Killed by AI"), "{{META_DESC}}": esc(desc), "{{URL}}": url, "{{OG_TYPE}}": "article",
+                     "{{NAV}}": site_nav(None), "{{CRUMB}}": crumb_items(url, title, ("Guides", "/guides/")), "{{H1}}": esc(title),
+                     "{{BYLINE}}": byline, "{{BODY}}": body, "{{FOOTER_LINKS}}": footer_links(),
+                     "{{JSONLD}}": json.dumps(ld, indent=2, ensure_ascii=False)}.items():
+            page = page.replace(k, v)
+        d = ROOT / "guides" / slug; d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page)
+        out_urls.append((url, modified))
+        cards.append(f'<a class="card" href="/guides/{slug}/"><b>{esc(title)}</b><span>{esc(desc)}</span></a>')
+    hub_title = "Guides and analysis"
+    hub_desc = f"Long-form analysis of {len(data)} AI shutdowns and practical guides for developers and users of AI products that get retired."
+    hub_body = (f'<p class="lede">The graveyard records what died. These guides explain the patterns behind those deaths and what to do '
+                f'when a model or tool you depend on is next. Every figure in them is computed from the site&#8217;s data '
+                f'and updates when it does.</p>'
+                f'<div class="cards">{"".join(cards)}</div>')
+    hub_ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Killed by AI", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": "Guides", "item": hub_url}]},
+        webpage_node(hub_url, hub_title, hub_desc, modified)]}
+    page = tpl
+    for k, v in {"{{TITLE}}": esc(f"{hub_title} | Killed by AI"), "{{META_DESC}}": esc(hub_desc), "{{URL}}": hub_url, "{{OG_TYPE}}": "website",
+                 "{{NAV}}": site_nav(None), "{{CRUMB}}": crumb_items(hub_url, "Guides"), "{{H1}}": hub_title, "{{BYLINE}}": "",
+                 "{{BODY}}": hub_body, "{{FOOTER_LINKS}}": footer_links(), "{{JSONLD}}": json.dumps(hub_ld, indent=2, ensure_ascii=False)}.items():
+        page = page.replace(k, v)
+    (ROOT / "guides").mkdir(exist_ok=True)
+    (ROOT / "guides" / "index.html").write_text(page)
+    print(f"Built guides/ with {len(GUIDES)} guides")
+    return [(hub_url, modified)] + out_urls
+
+
 def main():
     data = json.loads((ROOT / "graveyard.json").read_text())
     data.sort(key=lambda i: (i["dateClose"], i.get("dateAdded", "")), reverse=True)
@@ -2536,6 +2859,8 @@ def main():
     ] + ([(SITE_URL + "newsletter/", "0.5", "weekly", datetime.utcnow().strftime("%Y-%m-%d"))] if NEWSLETTER_ENDPOINT else []) + [
     ]
     mods = entry_lastmod_map()
+    for g_url, g_mod in build_guides(data, cs_data, killer_counts):
+        pages.append((g_url, "", "", g_mod))
     pages.append((SITE_URL + "jobs/", "", "", lm(["layoffs.json"])))
     for r in job_pages:
         pages.append((f"{SITE_URL}jobs/{r}/", "", "", lm(["layoffs.json"])))
@@ -2543,7 +2868,7 @@ def main():
     pages.append((SITE_URL + "killed-by/", "", "", lm(["graveyard.json"])))
     for item in ordered:
         pages.append((product_url(item), "", "", mods.get(item["name"]) or item.get("dateAdded") or item["dateClose"]))
-    for killer in killer_pages:
+    for killer in (k for k in killer_pages if killer_counts[k] >= KILLER_INDEX_MIN):
         pages.append((f"{SITE_URL}killed-by/{killer_slug(killer)}/", "", "", max(mods.get(i["name"], "") for i in data if i["killedBy"] == killer) or lm(["graveyard.json"])))
     sitemap_urls = "\n".join(
         f"  <url>\n    <loc>{esc(url)}</loc>\n    <lastmod>{mod}</lastmod>\n  </url>"

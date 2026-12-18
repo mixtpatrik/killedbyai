@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MC3PM7NKRX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MC3PM7NKRX');</script>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why AI products die | Killed by AI</title>
+    <meta name="description" content="What 190 dated AI shutdowns show about how long AI products last, what kills them, and who does the killing.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://killedbyai.net/guides/why-ai-products-die/">
+    <meta property="og:type" content="article"><meta property="og:url" content="https://killedbyai.net/guides/why-ai-products-die/"><meta property="og:title" content="Why AI products die | Killed by AI"><meta property="og:description" content="What 190 dated AI shutdowns show about how long AI products last, what kills them, and who does the killing.">
+    <meta property="og:image" content="https://killedbyai.net/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Killed by AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why AI products die | Killed by AI">
+    <meta name="twitter:description" content="What 190 dated AI shutdowns show about how long AI products last, what kills them, and who does the killing."><meta name="twitter:image" content="https://killedbyai.net/og-image.png">
+    <link rel="alternate" type="application/rss+xml" title="Killed by AI RSS Feed" href="https://killedbyai.net/feed.xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#09090b">
+    <style>
+        /* Colors, type, the site menu and the footer come from the shared head block (SITE_HEAD in build.py). */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--wrap:760px;--acc:var(--red)}
+        html{-webkit-text-size-adjust:100%}
+        body{background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:inherit}
+        .wrap,.site-footer{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+        .wrap{padding-top:1.25rem}
+        .crumbs ol{display:flex;flex-wrap:wrap;gap:.375rem;list-style:none;font-size:.875rem;color:var(--text-dim)}
+        .crumbs li+li::before{content:"\203A" / "";margin-right:.375rem}
+        .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--text)}
+        h1{margin-top:1.5rem;font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.015em;line-height:1.1}
+        .updated{margin-top:.5rem;color:var(--text-dim);font-size:.875rem}
+        .short{margin-top:1.5rem;padding:1rem 0;border-block:1px solid var(--border);list-style:none}
+        .short li{padding:.25rem 0;color:var(--text)}
+        h2{margin:2.5rem 0 .5rem;font-family:var(--serif);font-size:1.375rem;font-weight:700;line-height:1.25;scroll-margin-top:1rem}
+        h3{margin:1.5rem 0 .25rem;font-size:1rem;font-weight:600}
+        .prose p,.prose li{color:var(--text-muted);line-height:1.65}
+        .prose p{margin-top:.625rem}
+        .prose ul{margin:.5rem 0 0 1.25rem}
+        .prose li{margin-top:.25rem}
+        .prose b{color:var(--text);font-weight:600}
+        .prose a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px}
+        .prose a:hover{text-decoration-color:var(--red)}
+        .prose code{font-family:var(--mono);font-size:.875em;color:var(--text)}
+        table{width:100%;margin-top:.75rem;border-collapse:collapse;font-size:.9375rem}
+        th,td{padding:.5rem .875rem .5rem 0;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-muted)}
+        th{border-bottom-color:var(--line);font-size:.8125rem;font-weight:600}
+        td:first-child{color:var(--text);white-space:nowrap}
+        .scroll{overflow-x:auto}
+        .prose .short{margin-left:0}
+        .prose .short li{margin-top:0;color:var(--text)}
+        .prose .crumbs a{color:inherit;text-decoration:none}
+        .byline{margin-top:.5rem;color:var(--text-dim);font-size:.875rem}
+        .byline a{color:inherit}
+        .lede{margin-top:1rem;font-size:1.125rem;line-height:1.6;color:var(--text)}
+        .prose ol{margin:.5rem 0 0 1.25rem}
+        .prose .crumbs ol{margin:0}
+        td.num,th.num{text-align:right;white-space:nowrap}
+        .callout{margin-top:1.25rem;padding:1rem 1.125rem;border:1px solid var(--border);border-radius:var(--radius)}
+        .callout p:first-child{margin-top:0}
+        .cards{display:grid;gap:1rem;margin-top:1.5rem}
+        .card{display:block;padding:1.125rem;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none!important}
+        .card:hover{border-color:var(--red)}
+        .card b{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--text)}
+        .card span{display:block;margin-top:.375rem;color:var(--text-muted);line-height:1.55}
+        .card small{display:block;margin-top:.5rem;color:var(--text-dim)}
+        .next{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    </style>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Killed by AI",
+          "item": "https://killedbyai.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://killedbyai.net/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why AI products die",
+          "item": "https://killedbyai.net/guides/why-ai-products-die/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://killedbyai.net/guides/why-ai-products-die/#article",
+      "headline": "Why AI products die",
+      "description": "What 190 dated AI shutdowns show about how long AI products last, what kills them, and who does the killing.",
+      "url": "https://killedbyai.net/guides/why-ai-products-die/",
+      "mainEntityOfPage": "https://killedbyai.net/guides/why-ai-products-die/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "@id": "https://killedbyai.net/about/#patrik-rojan",
+        "name": "Patrik Rojan",
+        "url": "https://killedbyai.net/about/",
+        "sameAs": [
+          "https://www.linkedin.com/in/patrik-rojan/"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Killed by AI",
+        "url": "https://killedbyai.net/"
+      },
+      "image": "https://killedbyai.net/og-image.png",
+      "inLanguage": "en"
+    }
+  ]
+}</script>
+    <meta name="color-scheme" content="dark light">
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}
+            function idle(){(c.requestIdleCallback||function(f){setTimeout(f,1500)})(go,{timeout:4000})}
+            if(l.readyState==="complete")idle();else c.addEventListener("load",idle);
+        })(window, document, "clarity", "script", "zmpdib89a2");
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1543513895823182" crossorigin="anonymous"></script>
+    <style>
+        :root{color-scheme:dark;--bg:#09090b;--bg-card:#111113;--border:#26262a;--line:#3f3f46;--mark:#3f3f46;--mark-hover:#71717a;--text:#f4f4f5;--text-muted:#a1a1aa;--text-dim:#8f8f99;--red:#ef4444;--red-text:#f87171;--radius:6px;--gutter:1.5rem;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;--orange:#f97316;--amber:#f59e0b;--yellow:#eab308;--green:#22c55e;--warn:#fb923c;--good:#4ade80;--hover-line:#7f1d1d;--on-acc:#09090b}
+        :root[data-theme="light"]{color-scheme:light;--bg:#fafaf9;--bg-card:#f4f4f5;--border:#e4e4e7;--line:#a1a1aa;--mark:#d4d4d8;--mark-hover:#a1a1aa;--text:#18181b;--text-muted:#52525b;--text-dim:#6b6b74;--red:#dc2626;--red-text:#b91c1c;--orange:#c2410c;--amber:#b45309;--yellow:#a16207;--green:#15803d;--warn:#c2410c;--good:#15803d;--hover-line:#fca5a5;--on-acc:#fff}
+        @media(max-width:600px){:root{--gutter:1rem}}
+        body{font-family:var(--sans);line-height:1.55;font-variant-numeric:tabular-nums}
+        input,select,button,textarea{font-family:inherit}
+        h1,h2,h3{text-wrap:balance}
+        p{text-wrap:pretty}
+        :focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
+        .site-nav{display:flex;justify-content:flex-start;gap:0 1.5rem;width:calc(100% - 2*var(--gutter));max-width:calc(var(--wrap,1120px) - 2*var(--gutter));margin:0 auto;padding:0;background:none;border:0;box-shadow:inset 0 -1px 0 var(--border);overflow-x:auto;scrollbar-width:none}
+        .site-nav::-webkit-scrollbar{display:none}
+        .site-nav-item{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0;background:none;border-radius:0;color:var(--text-muted);font-size:.9375rem;font-weight:400;text-decoration:none;white-space:nowrap}
+        .site-nav-item:hover{color:var(--text);background:none}
+        .site-nav-item.active{color:var(--text);background:none;text-decoration:none;box-shadow:inset 0 -2px 0 var(--acc,var(--red))}
+        .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+        .skip-link{position:absolute;left:.5rem;top:.5rem;z-index:100;transform:translateY(-200%);padding:.5rem .875rem;background:var(--text);color:var(--bg);border-radius:var(--radius);font-weight:600;text-decoration:none}
+        .skip-link:focus{transform:none}
+        .faq-section{margin-top:3.5rem}
+        .faq-title{margin-bottom:.875rem;font-family:var(--serif);font-size:1.375rem;font-weight:700;line-height:1.25}
+        .faq-item{max-width:48rem;border-top:1px solid var(--border)}
+        .faq-item:last-of-type{border-bottom:1px solid var(--border)}
+        .faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;padding:.625rem 0;font-weight:600;cursor:pointer;list-style:none}
+        .faq-item summary::-webkit-details-marker{display:none}
+        .faq-item summary h3{display:inline;margin:0;font:inherit}
+        .faq-item summary::after{content:"+" / "";flex:none;font-size:1.25rem;font-weight:400;color:var(--text-dim)}
+        .faq-item[open] summary::after{content:"\2212" / "";color:var(--acc,var(--red-text))}
+        .faq-answer{padding-bottom:1rem}
+        .faq-answer p{margin:0;color:var(--text-muted);font-size:.9375rem;line-height:1.65}
+        .faq-answer a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px}
+        .faq-answer a:hover{text-decoration-color:var(--acc,var(--red))}
+        .nl-form{max-width:30rem;min-width:0}
+        .nl-label{display:block;margin-bottom:.375rem;font-size:.875rem;font-weight:600;color:var(--text)}
+        .nl-row{display:flex;gap:.5rem}
+        .nl-row input[type=email]{flex:1;width:0;min-width:0;min-height:44px;padding:0 .75rem;background:transparent;border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font:inherit;font-size:1rem}
+        .nl-row input[type=email]:hover{border-color:var(--line)}
+        .nl-row input[type=email]::placeholder{color:var(--text-dim)}
+        .nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+        .nl-btn{flex:none;min-height:44px;padding:0 1rem;background:var(--acc,var(--red));border:1px solid var(--acc,var(--red));border-radius:var(--radius);color:var(--on-acc);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+        .nl-btn:hover{filter:brightness(1.08)}
+        .nl-btn[disabled]{opacity:.6;cursor:default}
+        .nl-form[data-nl="unsubscribe"] .nl-btn{background:none;border-color:var(--border);color:var(--text)}
+        .nl-note{margin-top:.375rem;font-size:.8125rem;color:var(--text-dim)}
+        .nl-note a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+        .nl-msg{margin-top:.375rem;font-size:.875rem;color:var(--text)}
+        .nl-msg:empty{display:none}
+        .nl-top{margin-top:1.25rem}
+        .site-nav.has-scroll{overflow:visible;gap:0}
+        .nav-scroll{flex:1;min-width:0;display:flex;gap:0 1.5rem;overflow-x:auto;scrollbar-width:none}
+        .nav-scroll::-webkit-scrollbar{display:none}
+        .site-nav .nav-sub{position:relative;margin-left:auto;padding:0 .625rem 0 .875rem;background:var(--bg);color:var(--red-text);font-weight:600;box-shadow:inset 0 -1px 0 var(--border),-10px 0 8px -4px var(--bg)}
+        .site-nav .nav-sub:hover{color:var(--text);background:var(--bg)}
+        .site-nav .nav-sub[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
+        .nav-sub + .theme-toggle{margin-left:0;box-shadow:inset 0 -1px 0 var(--border)}
+        .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1.25rem 2.5rem;margin-bottom:1.75rem}
+        .footer-top .footer-brand{flex:1 1 16rem;margin-bottom:0}
+        .footer-top .nl-form{flex:1 1 18rem;min-width:0}
+        .site-footer{margin-top:3rem;padding-bottom:2.5rem;font-size:.875rem;line-height:1.6;color:var(--text-dim)}
+        .site-footer::before{content:"";display:block;margin-bottom:2rem;border-top:1px solid var(--border)}
+        .footer-brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.25rem;margin-bottom:1.75rem}
+        .site-footer .footer-logo{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--text);text-decoration:none}
+        .footer-logo span{color:var(--red)}
+        .footer-cols{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.15fr;gap:1.5rem}
+        @media(max-width:600px){.footer-cols{grid-template-columns:1fr 1fr}}
+        .footer-h{margin:0 0 .375rem;font-size:.8125rem;font-weight:600;color:var(--text)}
+        .footer-col ul{list-style:none;margin:0;padding:0}
+        .footer-col li{margin:0;padding:0}
+        .footer-col a{display:inline-block;padding:.25rem 0;color:var(--text-muted);text-decoration:none}
+        .footer-col a:hover{color:var(--text);text-decoration:underline;text-decoration-color:var(--acc,var(--red));text-underline-offset:3px}
+        .site-footer .footer-note{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+        @media(pointer:coarse){.footer-col a{padding:.5rem 0}}
+        @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+        @media(max-width:600px){
+            .site-nav,.nav-scroll{scroll-padding-inline:35vw}
+            .site-nav-item.active{scroll-initial-target:nearest}
+        }
+        .theme-toggle{position:sticky;right:0;flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:48px;margin-left:auto;padding:0;background:var(--bg);border:0;box-shadow:inset 0 -1px 0 var(--border),-10px 0 8px -4px var(--bg);color:var(--text-muted);cursor:pointer}
+        .theme-toggle:hover{color:var(--text)}
+        .theme-toggle:focus-visible{outline-offset:-3px}
+        .theme-toggle svg{width:18px;height:18px}
+        .back-to-top{position:fixed;right:1rem;bottom:1rem;z-index:50;display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-muted);font:inherit;font-size:1.125rem;line-height:1;cursor:pointer}
+        .back-to-top.visible{display:flex}
+        .back-to-top:hover{border-color:var(--acc,var(--red));color:var(--text)}
+    </style>
+    <script>(function(){var d=document.documentElement,K="kbai-theme";try{if(localStorage.getItem(K)==="light")d.dataset.theme="light"}catch(e){}
+    function light(){return d.dataset.theme==="light"}
+    function meta(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=light()?"#fafaf9":"#09090b"}
+    addEventListener("DOMContentLoaded",function(){meta();
+      var n=document.querySelector(".site-nav");
+      if(n){var sc=document.createElement("div");sc.className="nav-scroll";while(n.firstChild)sc.appendChild(n.firstChild);n.appendChild(sc);n.classList.add("has-scroll");
+        var b=document.createElement("button");b.type="button";b.className="theme-toggle";
+        b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>';
+        var lab=function(){var t=light()?"Switch to dark theme":"Switch to light theme";b.setAttribute("aria-label",t);b.title=t};lab();
+        b.addEventListener("click",function(){var l=light();if(l)delete d.dataset.theme;else d.dataset.theme="light";try{localStorage.setItem(K,l?"dark":"light")}catch(e){}lab();meta()});
+        n.appendChild(b)}
+      if(!document.getElementById("back-to-top")){var t=document.createElement("button");t.type="button";t.id="back-to-top";t.className="back-to-top";t.setAttribute("aria-label","Back to top");t.title="Back to top";t.textContent="\u2191";
+        document.body.appendChild(t);
+        addEventListener("scroll",function(){t.classList.toggle("visible",scrollY>600)},{passive:true});
+        t.addEventListener("click",function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});var h=document.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}})}
+    })})()</script>
+    <script>addEventListener("submit",function(e){var f=e.target;if(!f.matches||!f.matches("form[data-nl]"))return;e.preventDefault();
+      var m=f.querySelector(".nl-msg"),b=f.querySelector("button"),v=f.email.value.trim(),un=f.dataset.nl==="unsubscribe",KF="https://ko-fi.com/killedbyai";
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="Please enter a valid email address.";f.email.focus();return}
+      b.disabled=true;m.textContent=un?"Removing\u2026":"Subscribing\u2026";
+      fetch("https://iiciaugvnmqkaqerglpw.supabase.co/rest/v1/rpc/"+(un?"newsletter_unsubscribe":"newsletter_subscribe"),{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_cd7mYc4sRLle7dmaZffWmw_NGbgPcUD"},body:JSON.stringify(un?{p_email:v}:{p_email:v,p_source:location.pathname,p_website:f.website.value})})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||r.status);return j})})
+        .then(function(){m.textContent=un?"Done. That address is off the list.":"You are on the list. The first weekly issue is on its way soon.";if(!un&&KF){var a=document.createElement("a");a.href=KF;a.rel="noopener";a.target="_blank";a.textContent="Buy the graveyard a coffee";m.appendChild(document.createTextNode(" Like the site? "));m.appendChild(a);m.appendChild(document.createTextNode("."))}f.email.value="";if(!un){if(window.gtag)gtag("event","newsletter_signup",{page_path:location.pathname,form:f.email.id})}})
+        .catch(function(){m.textContent="That did not go through. Please try again in a minute."})
+        .finally(function(){b.disabled=false})})</script>
+    <script>if("https://iiciaugvnmqkaqerglpw.supabase.co/rest/v1/rpc/")addEventListener("DOMContentLoaded",function(){
+      // Subscribe item in the menu: a plain link to the newsletter page
+      var n=document.querySelector(".site-nav");if(!n)return;
+      var a=document.createElement("a");a.href="/newsletter/";a.className="site-nav-item nav-sub";a.textContent="Subscribe";
+      if(location.pathname==="/newsletter/")a.setAttribute("aria-current","page");
+      n.insertBefore(a,n.querySelector(".theme-toggle"))})</script>
+    <script>if(!CSS.supports("scroll-initial-target","nearest"))addEventListener("DOMContentLoaded",function(){var n=document.querySelector(".nav-scroll")||document.querySelector(".site-nav"),a=n&&n.querySelector(".active");if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?(.+)"}},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[download],[rel~=nofollow],[target=_blank],[aria-current=page]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Site"><a href="/" class="site-nav-item">Graveyard</a><a href="/layoffs/" class="site-nav-item">AI layoffs</a><a href="/funding/" class="site-nav-item">Funding</a><a href="/coming-soon/" class="site-nav-item">Dying soon</a><a href="/will-ai-take-my-job/" class="site-nav-item">Will AI take my job?</a><a href="/embed/" class="site-nav-item">Embed &amp; share</a></nav>
+    <main class="wrap prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Killed by AI</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/why-ai-products-die/" aria-current="page">Why AI products die</a></li></ol></nav>
+        <article>
+        <h1>Why AI products die</h1>
+        <p class="byline">By <a href="/about/">Patrik Rojan</a> · Updated <time datetime="2026-12-18">December 18, 2026</time> · Figures computed from 190 tombstones</p>
+        
+<p class="lede">Killed by AI records 190 AI products that were launched and then shut down, retired, sold for parts or bricked. Each one has a launch date, a death date, a cause and a source. Put together, they say a lot about how this industry treats the things it ships.</p>
+<ul class="short">
+<li>The median AI product in the graveyard lived 1 year, 7 months. 25% were gone within a year, 14% within six months.</li>
+<li>Models are the most common casualty (71 of 190) and the shortest-lived, at 1 year, 1 month on median.</li>
+<li>69 deaths were models retired for a successor. Routine for the vendor, a forced migration for everyone who built on them.</li>
+<li>OpenAI, Google, Microsoft and Anthropic account for 92 of the 190 deaths between them.</li>
+<li>118 deaths are dated 2026, more than in any earlier year recorded here.</li>
+</ul>
+
+<h2 id="lifespan">How long AI products live</h2>
+<p>Measured from public launch to shutdown, the median tombstone lasted 1 year, 7 months. The average is longer, 3 years, because a handful of old products that were killed to make room for AI pull it up. The median is the better guide to what happens to a typical AI launch.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Lifespan</th><th scope="col" class="num">Products</th><th scope="col" class="num">Share</th></tr></thead><tbody><tr><td>Under 6 months</td><td class="num">26</td><td class="num">14%</td></tr><tr><td>6 to 12 months</td><td class="num">21</td><td class="num">11%</td></tr><tr><td>1 to 2 years</td><td class="num">62</td><td class="num">33%</td></tr><tr><td>2 to 5 years</td><td class="num">46</td><td class="num">24%</td></tr><tr><td>5 years or more</td><td class="num">35</td><td class="num">18%</td></tr></tbody></table></div>
+<p>The shortest lives were measured in days: <a href="https://killedbyai.net/dead/google-earth-ai-image-generation/">Google Earth AI Image Generation</a> (1 day, public backlash), <a href="https://killedbyai.net/dead/microsoft-tay/">Microsoft Tay</a> (1 day, public backlash), <a href="https://killedbyai.net/dead/meta-galactica/">Meta Galactica</a> (2 days, public backlash). At the other end, the longest-lived entries are products that predate the generative-AI boom and were retired as their owners turned to AI, such as <a href="https://killedbyai.net/dead/adobe-animate/">Adobe Animate</a>, <a href="https://killedbyai.net/dead/amazon-mechanical-turk/">Amazon Mechanical Turk</a>, <a href="https://killedbyai.net/dead/tv-time/">TV Time</a>.</p>
+
+<h2 id="types">Models die young, startups last longest</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Type</th><th scope="col" class="num">Products</th><th scope="col">Median lifespan</th></tr></thead><tbody><tr><td>Model</td><td class="num">71</td><td>1 year, 1 month</td></tr><tr><td>Service</td><td class="num">48</td><td>1 year, 9 months</td></tr><tr><td>Startup</td><td class="num">37</td><td>5 years</td></tr><tr><td>App</td><td class="num">29</td><td>1 year, 7 months</td></tr><tr><td>Hardware</td><td class="num">5</td><td>2 years, 5 months</td></tr></tbody></table></div>
+<p>Models make up 37% of the graveyard and have the shortest median life. That is not because they fail. A model is usually retired because a better one replaced it, and vendors now ship new versions every few months. The cost of that pace lands on developers, who have to re-test prompts, re-run evaluations and re-check outputs every time a version they depend on is withdrawn. The <a href="/guides/model-deprecation-checklist/">model deprecation checklist</a> covers how to plan for it.</p>
+<p>Startups show the opposite pattern. Their median life of 5 years counts the company from launch to closure, and many of them had raised serious money first: 40 entries in the graveyard disclosed funding, $19.8B in total. The <a href="/funding/">failed AI startups page</a> breaks that down.</p>
+
+<h2 id="causes">What kills AI products</h2>
+<p>Every tombstone records one cause of death. The ten most common:</p>
+<div class="scroll"><table><thead><tr><th scope="col">Cause of death</th><th scope="col" class="num">Deaths</th><th scope="col">Median lifespan</th></tr></thead><tbody><tr><td>Model deprecation</td><td class="num">31</td><td>1 year, 5 months</td></tr><tr><td>Model upgrade</td><td class="num">21</td><td>6 months</td></tr><tr><td>Acqui-hire</td><td class="num">10</td><td>3 years, 7 months</td></tr><tr><td>Feature absorption</td><td class="num">10</td><td>1 year, 4 months</td></tr><tr><td>Product cleanup</td><td class="num">7</td><td>1 year, 4 months</td></tr><tr><td>Funding collapse</td><td class="num">6</td><td>5 years, 6 months</td></tr><tr><td>Model consolidation</td><td class="num">6</td><td>1 year, 9 months</td></tr><tr><td>Replaced by AI</td><td class="num">6</td><td>10 years</td></tr><tr><td>Public backlash</td><td class="num">5</td><td>2 days</td></tr><tr><td>API consolidation</td><td class="num">4</td><td>1 year, 10 months</td></tr></tbody></table></div>
+<p>Three patterns stand out. First, deprecations and upgrades dominate: the industry kills its own products faster than the market does. Second, feature absorption is real. When a platform adds a capability natively, the standalone tools built around that gap lose their reason to exist. Third, public backlash kills fastest of all. Products withdrawn after an outcry lasted a median of 2 days, because the decision is made under pressure rather than on a schedule.</p>
+
+<h2 id="killers">Who does the killing</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Killer</th><th scope="col" class="num">Deaths</th><th scope="col">Median lifespan</th></tr></thead><tbody><tr><td><a href="/killed-by/openai/">OpenAI</a></td><td class="num">36</td><td>1 year, 6 months</td></tr><tr><td><a href="/killed-by/google/">Google</a></td><td class="num">32</td><td>1 year, 2 months</td></tr><tr><td><a href="/killed-by/anthropic/">Anthropic</a></td><td class="num">12</td><td>1 year, 6 months</td></tr><tr><td><a href="/killed-by/microsoft/">Microsoft</a></td><td class="num">12</td><td>10 months, 25 days</td></tr><tr><td><a href="/killed-by/meta/">Meta</a></td><td class="num">7</td><td>10 months</td></tr><tr><td><a href="/killed-by/amazon/">Amazon</a></td><td class="num">5</td><td>2 years, 5 months</td></tr><tr><td><a href="/killed-by/aws/">AWS</a></td><td class="num">4</td><td>2 years, 5 months</td></tr><tr><td><a href="/killed-by/github-microsoft/">GitHub / Microsoft</a></td><td class="num">4</td><td>3 months, 25 days</td></tr></tbody></table></div>
+<p>The largest AI vendors are also the largest source of AI shutdowns. That follows from how many products they launch, and it does not mean they are careless. It does mean that building on a big vendor's product is not the same as building on something permanent. The <a href="/killed-by/">full list by killer</a> includes the market, regulators and the companies' own founders.</p>
+
+<h2 id="years">Deaths by year</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Year</th><th scope="col" class="num">Deaths recorded</th></tr></thead><tbody><tr><td>2022</td><td class="num">4</td></tr><tr><td>2023</td><td class="num">11</td></tr><tr><td>2024</td><td class="num">27</td></tr><tr><td>2025</td><td class="num">27</td></tr><tr><td>2026</td><td class="num">118</td></tr></tbody></table></div>
+<p>The graveyard started in March 2026, and earlier years are recorded less completely than the current one, so the jump in 2026 is partly a matter of coverage. Even so, the pace of model releases, and with it the pace of retirements, has clearly picked up. Shutdowns that are announced but have not happened yet are tracked on <a href="/coming-soon/">Dying soon</a>: there are 28 on the list today.</p>
+
+<h2 id="method">How these figures are made</h2>
+<p>Every number on this page is computed from the graveyard data each time the site is rebuilt, so it stays current as entries are added. Lifespan runs from the public launch date to the date the product stopped working for its users. What counts as a death, and how each entry is sourced and corrected, is set out on the <a href="/about/">about page</a>. The full dataset is free to reuse under CC BY 4.0 through the <a href="/api/">JSON API</a>.</p>
+<p class="next">More guides: <a href="/guides/model-deprecation-checklist/">How to survive an AI model deprecation</a> · <a href="/guides/when-an-ai-app-shuts-down/">What to do when an AI tool you use shuts down</a></p>
+        </article>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-top"><div class="footer-brand"><a class="footer-logo" href="/">Killed by <span>AI</span></a><p>Every dead AI tool, model and startup, dated and sourced.</p></div><form class="nl-form" data-nl="subscribe" data-clarity-mask="True" novalidate><label class="nl-label" for="nl-footer">Get the weekly summary by email</label><div class="nl-row"><input type="email" id="nl-footer" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="nl-btn">Subscribe</button></div><p class="nl-note">One email a week. Unsubscribe any time. <a href="/privacy/">Privacy</a>.</p><p class="nl-msg" role="status"></p></form></div><div class="footer-cols"><nav class="footer-col" aria-label="Graveyard"><p class="footer-h">Graveyard</p><ul><li><a href="/">The AI graveyard</a></li><li><a href="/dead/">All 190 tombstones A-Z</a></li><li><a href="/killed-by/">By killer</a></li><li><a href="/coming-soon/">Upcoming AI shutdowns</a></li><li><a href="/migrate/">What to migrate to</a></li><li><a href="/funding/">Failed AI startups</a></li><li><a href="/guides/">Guides &amp; analysis</a></li></ul></nav><nav class="footer-col" aria-label="Jobs"><p class="footer-h">Jobs</p><ul><li><a href="/layoffs/">AI layoffs tracker</a></li><li><a href="/jobs/">Jobs replaced by AI</a></li><li><a href="/will-ai-take-my-job/">Will AI take my job?</a></li></ul></nav><nav class="footer-col" aria-label="Data"><p class="footer-h">Data</p><ul><li><a href="/newsletter/">Weekly newsletter</a></li><li><a href="/embed/">Embed &amp; share</a></li><li><a href="/api/">JSON API</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="/deprecations.ics">Shutdown calendar (.ics)</a></li></ul></nav><nav class="footer-col" aria-label="About"><p class="footer-h">About</p><ul><li><a href="/about/">About &amp; methodology</a></li><li><a href="/about/#corrections">Submit a correction</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="https://ko-fi.com/killedbyai" rel="noopener">Support on Ko-fi</a></li></ul></nav></div>
+        <p class="footer-note">Data is <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: reuse it and link back.</p>
+    </footer>
+</body>
+</html>
