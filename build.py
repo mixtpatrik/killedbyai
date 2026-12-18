@@ -2037,7 +2037,7 @@ def _guide_why(data, cs_data, killer_counts):
     model_share = round(100 * len(models) / n)
     deprec = len(by_dt.get("model-upgrade", []))
     body = f"""
-<p class="lede">Killed by AI records {n} AI products that were launched and then shut down, retired, sold for parts or bricked. Each one has a launch date, a death date, a cause and a source. Put together, they say a lot about how this industry treats the things it ships.</p>
+<p class="lede">Killed by AI records {n} AI products that were launched and then shut down, retired, sold for parts or bricked. Each one has a launch date, a death date, a cause and a source. Taken together, they show how long the industry keeps the things it ships, and why it stops.</p>
 <ul class="short">
 <li>The median AI product in the graveyard lived {L(lives)}. {pct(under1)}% were gone within a year, {pct(under6)}% within six months.</li>
 <li>Models are the most common casualty ({len(models)} of {n}) and the shortest-lived, at {L([life(o) for o in models])} on median.</li>
@@ -2059,7 +2059,7 @@ def _guide_why(data, cs_data, killer_counts):
 <h2 id="causes">What kills AI products</h2>
 <p>Every tombstone records one cause of death. The ten most common:</p>
 {_tbl(["Cause of death", "Deaths", "Median lifespan"], cause_rows, (1,))}
-<p>Three patterns stand out. First, deprecations and upgrades dominate: the industry kills its own products faster than the market does. Second, feature absorption is real. When a platform adds a capability natively, the standalone tools built around that gap lose their reason to exist. Third, public backlash kills fastest of all. Products withdrawn after an outcry lasted a median of {L([life(o) for o in by_cause.get('Public Backlash', [])] or [0])}, because the decision is made under pressure rather than on a schedule.</p>
+<p>Three patterns stand out. First, deprecations and upgrades dominate: the industry kills its own products faster than the market does. Second, platforms absorb their add-ons: {len(by_cause.get('Feature Absorption', []))} tools died when a larger product added the same capability for free, and the standalone version had nothing left to sell. Third, public backlash kills fastest of all. Products withdrawn after an outcry lasted a median of {L([life(o) for o in by_cause.get('Public Backlash', [])] or [0])}, because the decision is made under pressure rather than on a schedule.</p>
 
 <h2 id="killers">Who does the killing</h2>
 {_tbl(["Killer", "Deaths", "Median lifespan"], killer_rows, (1,))}
@@ -2067,7 +2067,7 @@ def _guide_why(data, cs_data, killer_counts):
 
 <h2 id="years">Deaths by year</h2>
 {_tbl(["Year", "Deaths recorded"], year_rows, (1,))}
-<p>The graveyard started in March 2026, and earlier years are recorded less completely than the current one, so the jump in {this_year} is partly a matter of coverage. Even so, the pace of model releases, and with it the pace of retirements, has clearly picked up. Shutdowns that are announced but have not happened yet are tracked on <a href="/coming-soon/">Dying soon</a>: there are {len(cs_data)} on the list today.</p>
+<p>The graveyard started in March 2026, and earlier years are recorded less completely than the current one, so the jump in {this_year} is partly a matter of coverage. Even so, vendors now release models faster than before, and each release retires an older one. Shutdowns that are announced but have not happened yet are tracked on <a href="/coming-soon/">Dying soon</a>: there are {len(cs_data)} on the list today.</p>
 
 <h2 id="method">How these figures are made</h2>
 <p>Every number on this page is computed from the graveyard data each time the site is rebuilt, so it stays current as entries are added. Lifespan runs from the public launch date to the date the product stopped working for its users. What counts as a death, and how each entry is sourced and corrected, is set out on the <a href="/about/">about page</a>. The full dataset is free to reuse under CC BY 4.0 through the <a href="/api/">JSON API</a>.</p>
@@ -2092,10 +2092,10 @@ def _guide_deprecation(data, cs_data, killer_counts):
 <h2 id="notice">How much notice you get</h2>
 <p>The <a href="/coming-soon/">Dying soon</a> page tracks {len(cs_data)} announced shutdowns that have not happened yet. For the {len(nd)} with both an announcement date and a shutdown date, the median notice period is {format_lifespan_long(int(statistics.median(nd)))}. {under(90)} of them gave less than 90 days, and the shortest gave {nd[0]} days.</p>
 {_tbl(["Vendor", "Announced shutdowns"], [(esc(k), v) for k, v in vend], (1,))}
-<p>The tightest deadlines on the list right now: {', '.join(f'{esc(c["name"])} ({d} days from announcement to shutdown)' for c, d in shortest)}. Three months is roughly what a small team needs to swap a model, re-run its evaluations and ship. Anything shorter turns a routine change into an emergency, which is why the steps below are about being ready before the notice arrives.</p>
+<p>The shortest deadlines on the list today belong to {', '.join(f'{esc(c["name"])} ({d} days from announcement to shutdown)' for c, d in shortest)}. Three months is roughly what a small team needs to swap a model, re-run its evaluations and ship. Anything shorter turns a routine change into an emergency, which is why the steps below are about being ready before the notice arrives.</p>
 <p>{'All ' + str(len(notice)) if with_repl == len(notice) else str(with_repl) + ' of the ' + str(len(notice))} announcements name a replacement. The vendor's suggested successor is the cheapest path, but it is not automatically the right one: it may cost more, behave differently or be on its own short schedule.</p>"""
     body = f"""
-<p class="lede">If your product calls an AI model through an API, that model will be retired. The graveyard holds {len(models)} models that were withdrawn in favour of a successor, and they lasted {format_lifespan_long(int(statistics.median([life(o) for o in models])))} on median. This guide is a checklist for making the next retirement a planned task instead of an outage.</p>
+<p class="lede">If your product calls an AI model through an API, that model will be retired. The graveyard lists {len(models)} models that were withdrawn in favour of a successor, and they lasted {format_lifespan_long(int(statistics.median([life(o) for o in models])))} on median. This guide is a checklist for making the next retirement a planned task instead of an outage.</p>
 {notice_block}
 
 <h2 id="before">Before a deprecation is announced</h2>
@@ -2111,14 +2111,14 @@ def _guide_deprecation(data, cs_data, killer_counts):
 <h2 id="after">When the notice arrives</h2>
 <ol>
 <li><b>Put the date in the calendar with a buffer.</b> Plan to finish at least two weeks before the shutdown, so there is time to roll back if the new model misbehaves in production.</li>
-<li><b>Run your evaluation set against the suggested replacement and one alternative.</b> Compare quality, latency and cost per request, not just quality. A successor model is often priced differently.</li>
+<li><b>Run your evaluation set against the suggested replacement and one alternative.</b> Compare latency and cost per request as well as quality, because a successor model is often priced differently.</li>
 <li><b>Re-tune prompts rather than copying them.</b> Prompts written for one model often over- or under-steer the next. Check output format, refusals and length in particular, since those are what downstream code depends on.</li>
 <li><b>Check everything that stores model output.</b> If you saved embeddings, they usually cannot be mixed with embeddings from a new model. Plan to re-embed, and budget for it.</li>
 <li><b>Roll out gradually.</b> Send a share of traffic to the new model, compare, then switch. Keep the old one available until the vendor turns it off, so you can roll back.</li>
 <li><b>Tell your users if behaviour changes.</b> A model swap can change tone, accuracy or speed in ways users notice. A short note avoids support tickets.</li>
 </ol>
 
-<h2 id="contracts">For teams buying AI products, not just models</h2>
+<h2 id="contracts">For teams that buy AI products</h2>
 <p>The same risk applies one level up. When you depend on an AI app or platform rather than a raw model, ask the vendor how much notice they give before retiring a feature or a plan, whether you can export your data in a usable format, and what happens to your data after shutdown. Of the announced shutdowns tracked here, {under(90)} give less than 90 days of notice. <a href="/guides/when-an-ai-app-shuts-down/">What to do when an AI tool you use shuts down</a> covers the user side.</p>
 
 <h2 id="track">Keep track</h2>
@@ -2136,7 +2136,7 @@ def _guide_user(data, cs_data, killer_counts):
     hw = [o for o in data if o["type"] == "hardware"]
     link = lambda o: f'<a href="{product_url(o)}">{esc(o["name"])}</a>'
     ex = sorted(coll, key=lambda o: o["dateClose"], reverse=True)[:4]
-    hw_para = (f"<p>Hardware is a special case. The graveyard holds {len(hw)} AI devices, and a device that depends on its maker&#8217;s "
+    hw_para = (f"<p>Hardware is a special case. The graveyard lists {len(hw)} AI devices, and a device that depends on its maker's "
                "servers can stop working entirely when those servers are switched off. Before buying AI hardware, check whether it does "
                "anything useful offline.</p>") if hw else ""
     body = f"""
@@ -2157,13 +2157,13 @@ def _guide_user(data, cs_data, killer_counts):
 <h2 id="next">Choosing what to move to</h2>
 <ul>
 <li><b>Start with the vendor's own suggestion.</b> {len(repl)} tombstones name a replacement the vendor pointed users to, and <a href="/migrate/">What to migrate to</a> collects them with the deadline for each. It is often the easiest move, sometimes with an import tool.</li>
-<li><b>Check the replacement's own health.</b> Look the product up in the <a href="/">graveyard</a> and on <a href="/coming-soon/">Dying soon</a>. A replacement that is itself scheduled for retirement buys you very little.</li>
+<li><b>Check the replacement's own health.</b> Look the product up in the <a href="/">graveyard</a> and on <a href="/coming-soon/">Dying soon</a>. A replacement that is itself scheduled for retirement only moves the problem a few months down the line.</li>
 <li><b>Prefer tools that let you leave.</b> A product with a real export feature, open file formats or a documented API is less risky than one that keeps your work inside it.</li>
 <li><b>Do not move everything at once.</b> Try the alternative on a small part of your work first, and keep your export until you are sure nothing is missing.</li>
 </ul>
 
 <h2 id="warning">Signs a tool might not last</h2>
-<p>None of these is proof, but each shows up again and again in the graveyard's histories: long gaps between updates, a feature that a much larger platform has just added for free, pricing that changes several times in a year, a founding team that has been hired away by a bigger company, and a vendor that is shipping a newer product doing the same job. The causes behind the graveyard's deaths are broken down in <a href="/guides/why-ai-products-die/#causes">Why AI products die</a>.</p>
+<p>None of these is proof, but each shows up again and again in the graveyard's histories: months without an update, a feature that a much larger platform has just added for free, pricing that changes several times in a year, a founding team that has been hired away by a bigger company, and a vendor that is shipping a newer product doing the same job. The causes behind the graveyard's deaths are broken down in <a href="/guides/why-ai-products-die/#causes">Why AI products die</a>.</p>
 
 <h2 id="alerts">Get warned early</h2>
 <p>The <a href="/coming-soon/">Dying soon</a> page lists every announced AI shutdown with its date, and the <a href="/deprecations.ics">shutdown calendar</a> puts those dates into your own calendar app. The weekly <a href="/newsletter/">newsletter</a> sends new deaths and announcements by email.</p>
@@ -2209,7 +2209,7 @@ def build_guides(data, cs_data, killer_counts):
     hub_title = "Guides and analysis"
     hub_desc = f"Long-form analysis of {len(data)} AI shutdowns and practical guides for developers and users of AI products that get retired."
     hub_body = (f'<p class="lede">The graveyard records what died. These guides explain the patterns behind those deaths and what to do '
-                f'when a model or tool you depend on is next. Every figure in them is computed from the site&#8217;s data '
+                f"when a model or tool you depend on is next. Every figure in them is computed from the site's data "
                 f'and updates when it does.</p>'
                 f'<div class="cards">{"".join(cards)}</div>')
     hub_ld = {"@context": "https://schema.org", "@graph": [
