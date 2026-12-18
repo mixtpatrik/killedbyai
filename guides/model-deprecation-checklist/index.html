@@ -261,12 +261,12 @@
         <h1>How to survive an AI model deprecation</h1>
         <p class="byline">By <a href="/about/">Patrik Rojan</a> · Updated <time datetime="2026-12-18">December 18, 2026</time> · Figures computed from 190 tombstones</p>
         
-<p class="lede">If your product calls an AI model through an API, that model will be retired. The graveyard holds 69 models that were withdrawn in favour of a successor, and they lasted 1 year, 3 months on median. This guide is a checklist for making the next retirement a planned task instead of an outage.</p>
+<p class="lede">If your product calls an AI model through an API, that model will be retired. The graveyard lists 69 models that were withdrawn in favour of a successor, and they lasted 1 year, 3 months on median. This guide is a checklist for making the next retirement a planned task instead of an outage.</p>
 
 <h2 id="notice">How much notice you get</h2>
 <p>The <a href="/coming-soon/">Dying soon</a> page tracks 28 announced shutdowns that have not happened yet. For the 28 with both an announcement date and a shutdown date, the median notice period is 5 months, 11 days. 8 of them gave less than 90 days, and the shortest gave 14 days.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Vendor</th><th scope="col" class="num">Announced shutdowns</th></tr></thead><tbody><tr><td>OpenAI</td><td class="num">9</td></tr><tr><td>Google</td><td class="num">6</td></tr><tr><td>Microsoft Azure</td><td class="num">3</td></tr><tr><td>AWS</td><td class="num">2</td></tr><tr><td>Reddit</td><td class="num">1</td></tr><tr><td>Tencent</td><td class="num">1</td></tr></tbody></table></div>
-<p>The tightest deadlines on the list right now: Gemini 4 Argon (14 days from announcement to shutdown), Rocket (rocket.new) (32 days from announcement to shutdown), Claude Opus 4.5 (Claude API) (60 days from announcement to shutdown). Three months is roughly what a small team needs to swap a model, re-run its evaluations and ship. Anything shorter turns a routine change into an emergency, which is why the steps below are about being ready before the notice arrives.</p>
+<p>The shortest deadlines on the list today belong to Gemini 4 Argon (14 days from announcement to shutdown), Rocket (rocket.new) (32 days from announcement to shutdown), Claude Opus 4.5 (Claude API) (60 days from announcement to shutdown). Three months is roughly what a small team needs to swap a model, re-run its evaluations and ship. Anything shorter turns a routine change into an emergency, which is why the steps below are about being ready before the notice arrives.</p>
 <p>All 28 announcements name a replacement. The vendor's suggested successor is the cheapest path, but it is not automatically the right one: it may cost more, behave differently or be on its own short schedule.</p>
 
 <h2 id="before">Before a deprecation is announced</h2>
@@ -282,14 +282,14 @@
 <h2 id="after">When the notice arrives</h2>
 <ol>
 <li><b>Put the date in the calendar with a buffer.</b> Plan to finish at least two weeks before the shutdown, so there is time to roll back if the new model misbehaves in production.</li>
-<li><b>Run your evaluation set against the suggested replacement and one alternative.</b> Compare quality, latency and cost per request, not just quality. A successor model is often priced differently.</li>
+<li><b>Run your evaluation set against the suggested replacement and one alternative.</b> Compare latency and cost per request as well as quality, because a successor model is often priced differently.</li>
 <li><b>Re-tune prompts rather than copying them.</b> Prompts written for one model often over- or under-steer the next. Check output format, refusals and length in particular, since those are what downstream code depends on.</li>
 <li><b>Check everything that stores model output.</b> If you saved embeddings, they usually cannot be mixed with embeddings from a new model. Plan to re-embed, and budget for it.</li>
 <li><b>Roll out gradually.</b> Send a share of traffic to the new model, compare, then switch. Keep the old one available until the vendor turns it off, so you can roll back.</li>
 <li><b>Tell your users if behaviour changes.</b> A model swap can change tone, accuracy or speed in ways users notice. A short note avoids support tickets.</li>
 </ol>
 
-<h2 id="contracts">For teams buying AI products, not just models</h2>
+<h2 id="contracts">For teams that buy AI products</h2>
 <p>The same risk applies one level up. When you depend on an AI app or platform rather than a raw model, ask the vendor how much notice they give before retiring a feature or a plan, whether you can export your data in a usable format, and what happens to your data after shutdown. Of the announced shutdowns tracked here, 8 give less than 90 days of notice. <a href="/guides/when-an-ai-app-shuts-down/">What to do when an AI tool you use shuts down</a> covers the user side.</p>
 
 <h2 id="track">Keep track</h2>
