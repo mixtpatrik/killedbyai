@@ -7,13 +7,14 @@ Reads graveyard.json and generates index.html with:
 - JSON-LD structured data
 """
 import calendar
+import hashlib
 import json
 import os
 import shutil
 import html
 import re
 import subprocess
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote_plus
 
@@ -31,7 +32,7 @@ NEWSLETTER_CONSENT = "One email a week. Unsubscribe any time."
 PRIVACY_EMAIL = ""
 KOFI_URL = "https://ko-fi.com/killedbyai"   # reader tips; empty hides every support link
 ADSENSE_CLIENT = "ca-pub-1543513895823182"   # Google AdSense publisher id; empty removes the ad script and ads.txt
-PRIVACY_UPDATED = "2026-12-09"   # change when the policy's substance changes
+PRIVACY_UPDATED = "2026-12-21"   # change when the policy's substance changes
 
 
 def slugify(name):
@@ -218,7 +219,7 @@ def footer_links(active=None):
     """The site footer's body: wordmark, one line about the site, and the links grouped in four columns."""
     n = len(json.loads((ROOT / "graveyard.json").read_text()))
     cols = [("Graveyard", [("/", "The AI graveyard"), ("/dead/", f"All {n} tombstones A-Z"), ("/killed-by/", "By killer"),
-                           ("/coming-soon/", "Upcoming AI shutdowns"), ("/migrate/", "What to migrate to"), ("/funding/", "Failed AI startups"), ("/guides/", "Guides &amp; analysis")]),
+                           ("/coming-soon/", "Upcoming AI shutdowns"), ("/migrate/", "What to migrate to"), ("/funding/", "Failed AI startups"), ("/guides/", "Guides &amp; analysis"), ("/play/", "Play the daily puzzle")]),
             ("Jobs", [("/layoffs/", "AI layoffs tracker"), ("/jobs/", "Jobs replaced by AI"), ("/will-ai-take-my-job/", "Will AI take my job?")]),
             ("Data", ([("/newsletter/", "Weekly newsletter")] if NEWSLETTER_ENDPOINT else [])
                      + [("/embed/", "Embed &amp; share"), ("/api/", "JSON API"), ("/feed.xml", "RSS"), ("/deprecations.ics", "Shutdown calendar (.ics)")]),
@@ -235,7 +236,7 @@ def footer_links(active=None):
     return "".join(out)
 
 
-NAV_LINKS = [("/", "Graveyard"), ("/layoffs/", "AI layoffs"), ("/funding/", "Funding"), ("/coming-soon/", "Dying soon"),
+NAV_LINKS = [("/", "Graveyard"), ("/play/", "Play"), ("/layoffs/", "AI layoffs"), ("/funding/", "Funding"), ("/coming-soon/", "Dying soon"),
              ("/will-ai-take-my-job/", "Will AI take my job?"), ("/embed/", "Embed &amp; share")]
 
 
@@ -1459,6 +1460,7 @@ The data is free to reuse under CC BY 4.0. Credit "Killed by AI" and link to {SI
 - [Failed AI startups]({SITE_URL}funding/): startups that shut down, ranked by money raised
 - [Killers]({SITE_URL}killed-by/): dead products grouped by the company that ended them
 - [Jobs replaced by AI]({SITE_URL}jobs/): the layoffs grouped by role
+- [Play]({SITE_URL}play/): a daily puzzle and a lifespan game built from the tombstones
 - [About and methodology]({SITE_URL}about/): what counts as a death, how dates are chosen, how entries are verified
 
 ## Data
@@ -2228,6 +2230,117 @@ def build_guides(data, cs_data, killer_counts):
     return [(hub_url, modified)] + out_urls
 
 
+# ---------- /play/: the daily burial (order five deaths), the lifespan run and the graves-met collection ----------
+PLAY_EPOCH = "2026-12-20"   # daily burial #1
+PLAY_SKIP = {               # dates or status under review: a puzzle must not rest on them
+    "samsung-gauss", "ibm-watson-marketing", "google-assistant-classic", "meta-llama-api", "chatgpt-plugins"}
+PLAY_GAP_DAYS = 90          # any two deaths in one puzzle are at least this far apart
+PLAY_SAME_YEAR = 3          # at most this many deaths from one calendar year
+PLAY_REST_DAYS = 14         # a product used in a puzzle is not used again for this many days
+PLAY_LOCK_DAYS = 21         # puzzles written this far ahead; commit data/play-schedule.json with other data changes
+
+
+def play_pool(data):
+    """Entries precise enough to play with. A death dated the 1st is often "some time that month", so those are out."""
+    return [i for i in data if not is_revived(i) and i["dateClose"][8:] != "01" and product_slug(i) not in PLAY_SKIP]
+
+
+def product_slug(item):
+    return item.get("slug") or slugify(item["name"])
+
+
+def play_ok(picks):
+    """The rules one daily burial must meet."""
+    dates = sorted(i["dateClose"] for i in picks)
+    most = lambda k: max(sum(o[k] == i[k] for o in picks) for i in picks)
+    return (all(days_between(a, b) >= PLAY_GAP_DAYS for a, b in zip(dates, dates[1:])) and most("killedBy") <= 2 and most("type") <= 2
+            and max(sum(d[:4] == e[:4] for d in dates) for e in dates) <= PLAY_SAME_YEAR)
+
+
+def play_puzzles(data, today):
+    """{date: five entries, first death first}, from two weeks back to PLAY_LOCK_DAYS ahead.
+    data/play-schedule.json fixes the days already planned, so adding or correcting an entry does not change a puzzle people
+    have seen. A planned day is redone only if one of its entries is gone or it now breaks a rule. New days rank the pool by a
+    hash of date + slug, so a build that does not commit the file (the daily one) still gives the same puzzles every time."""
+    path = ROOT / "data" / "play-schedule.json"
+    plan = json.loads(path.read_text()) if path.exists() else {}
+    pool = {product_slug(i): i for i in play_pool(data)}
+    move = lambda key, n: (datetime.strptime(key, "%Y-%m-%d") + timedelta(days=n)).strftime("%Y-%m-%d")
+    key, end = max(PLAY_EPOCH, move(today, -PLAY_REST_DAYS)), move(today, PLAY_LOCK_DAYS)
+    out = {}
+    while key <= end:
+        slugs = plan.get(key, [])
+        picks = [pool[s] for s in slugs if s in pool]
+        if len(picks) != 5 or not play_ok(picks):
+            for rest, salt in ((r, n) for r in (PLAY_REST_DAYS, 10, 7, 3, 0) for n in range(12)):   # shorten the rest only when stuck
+                resting = {s for n in range(-rest, rest + 1) if n for s in plan.get(move(key, n), [])}
+                picks = []
+                for s in sorted(pool.keys() - resting, key=lambda s: hashlib.sha256(f"{key}:{salt}:{s}".encode()).hexdigest()):
+                    if len(picks) < 5 and play_ok(picks + [pool[s]]):
+                        picks.append(pool[s])
+                if len(picks) == 5:
+                    break
+            if len(picks) < 5:
+                raise SystemExit(f"✗ BUILD FAILED: no daily burial for {key} (only {len(picks)} entries meet the rules)")
+            plan[key] = [product_slug(i) for i in picks]
+        out[key] = sorted(picks, key=lambda i: i["dateClose"])
+        key = move(key, 1)
+    path.write_text("{\n" + ",\n".join(f'  "{k}": {json.dumps([product_slug(i) for i in v])}' for k, v in out.items()) + "\n}\n")
+    return out
+
+
+def build_play(data):
+    """Write /play/. Returns (url, lastmod) for the sitemap."""
+    url = SITE_URL + "play/"
+    now = datetime.utcnow()
+    day = lambda n: (now + timedelta(days=n)).strftime("%Y-%m-%d")
+    # The page picks the puzzle by the visitor's own date (UTC-12 to UTC+14). The extra days cover a failed daily build.
+    puzzles = play_puzzles(data, day(0))
+    pool = sorted(play_pool(data), key=lambda i: i["dateClose"])
+    number = lambda key: days_between(PLAY_EPOCH, key) + 1
+    first_sentence = lambda i: re.split(r"(?<=[.!?])\s+(?=[A-Z])", i["description"].strip())[0]
+    window = {k: v for k, v in puzzles.items() if day(-1) <= k <= day(8)}
+    in_window = {product_slug(i) for v in window.values() for i in v}
+    graves = {}
+    for i in pool:
+        days = days_between(i["dateOpen"], i["dateClose"])
+        g = {"n": i["name"], "t": TYPE_LABEL[i["type"]], "o": i["dateOpen"][:4], "c": fmt_date(i["dateClose"]), "d": days,
+             "l": format_lifespan(days), "k": killer_label(i["killedBy"]), "w": sc_label(i["causeOfDeath"])}
+        if i["dateOpen"][5:] == "01-01":   # launch known only to the year: too vague for the lifespan run
+            g["x"] = 1
+        if product_slug(i) in in_window:
+            g["s"] = first_sentence(i)
+        graves[product_slug(i)] = g
+    payload = {"graves": graves, "days": {k: {"n": number(k), "d": fmt_date(k), "s": [product_slug(i) for i in v]} for k, v in window.items()}}
+    y = day(-2)   # two days back: over in every time zone, so nobody still playing sees the answer
+    past = ""
+    if y in puzzles:
+        rows = "".join(f'<li><p class="past-name"><a href="/dead/{product_slug(i)}/">{esc(i["name"])}</a> <time datetime="{i["dateClose"]}">{fmt_date(i["dateClose"])}</time></p>'
+                       f'<p>{esc(first_sentence(i))} {esc(killer_label(i["killedBy"]))} after {format_lifespan_long(days_between(i["dateOpen"], i["dateClose"]))}.</p></li>'
+                       for i in puzzles[y])
+        past = (f'<section class="sec"><h2>Answer to burial #{number(y)}</h2><p class="sub">The puzzle of {fmt_date(y)}, first death first.</p>'
+                f'<ol class="past">{rows}</ol></section>')
+    title = "Play: The Daily AI Burial Puzzle | Killed by AI"
+    desc = f"Put five dead AI products in the order they died, then guess which of two lived longer. A new puzzle every day, drawn from {len(data)} real shutdowns."
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Killed by AI", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": "Play", "item": url}]},
+        webpage_node(url, title, desc, day(0))]}
+    page = read_template("play-template.html")
+    # No ad script here: Google wants ads kept well away from game controls, and automatic ads cannot promise that.
+    page = re.sub(r'<script async src="https://pagead2[^>]*></script>', "", page)
+    for k, v in {"{{TITLE}}": esc(title), "{{META_DESC}}": esc(desc), "{{URL}}": url, "{{NAV}}": site_nav("/play/", "/play/"),
+                 "{{CRUMB}}": crumb_items(url, "Play"), "{{COUNT}}": str(len(data)), "{{POOL}}": str(len(pool)), "{{PAST}}": past,
+                 "{{FOOTER_LINKS}}": footer_links(), "{{JSONLD}}": json.dumps(ld, indent=2, ensure_ascii=False),
+                 "{{PLAY_JSON}}": json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}.items():
+        page = page.replace(k, v)
+    (ROOT / "play").mkdir(exist_ok=True)
+    (ROOT / "play" / "index.html").write_text(page)
+    print(f"Built play/ with {len(pool)} playable graves, burial #{number(day(0))} today")
+    return url, day(0)
+
+
 def main():
     data = json.loads((ROOT / "graveyard.json").read_text())
     data.sort(key=lambda i: (i["dateClose"], i.get("dateAdded", "")), reverse=True)
@@ -2861,6 +2974,8 @@ def main():
     mods = entry_lastmod_map()
     for g_url, g_mod in build_guides(data, cs_data, killer_counts):
         pages.append((g_url, "", "", g_mod))
+    play_url, play_mod = build_play(data)
+    pages.append((play_url, "", "", play_mod))
     pages.append((SITE_URL + "jobs/", "", "", lm(["layoffs.json"])))
     for r in job_pages:
         pages.append((f"{SITE_URL}jobs/{r}/", "", "", lm(["layoffs.json"])))
