@@ -5,8 +5,32 @@
     <link>https://killedbyai.net/</link>
     <description>A digital cemetery for discontinued AI models, apps, startups, and hardware.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://killedbyai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>OpenAI Self-Serve Fine-tuning: Killed by OpenAI (2026-12-15)</title>
+      <link>https://killedbyai.net/dead/openai-self-serve-fine-tuning/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/openai-self-serve-fine-tuning/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>OpenAI opened self-serve fine-tuning of GPT-3 to developers on December 14, 2021, and later extended it to GPT-3.5 Turbo, GPT-4o and the o-series. It closed it in three steps: from May 7, 2026 organizations that had never fine-tuned could not start, from July 2 organizations with no fine-tuned inference in the past 60 days were locked out, and on December 15, 2026 the fine-tuning API and the dashboard&#x27;s Fine-tuning tab shut down for everyone. That was three weeks ahead of the January 6, 2027 cutoff OpenAI had first announced. It lasted five years and one day.</description>
+      <category>service</category>
+    </item>
+    <item>
+      <title>Gemini 4 Argon: Killed by Google (2026-12-15)</title>
+      <link>https://killedbyai.net/dead/gemini-4-argon/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/gemini-4-argon/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google made Gemini 4 Argon generally available on October 13, 2026 as &#x27;our most capable model built for complex coding, agentic, math, and science tasks&#x27;. On December 1, the day introductory pricing ended, a changelog entry gave it 14 days. From December 15 it could no longer be picked in Google AI Studio, and requests to gemini-4-argon were answered by gemini-4-carbon at Carbon&#x27;s rates. It lasted 63 days, one of the shortest lives of any generally available frontier model.</description>
+      <category>model</category>
+    </item>
+    <item>
+      <title>Lyria RealTime &amp; Live Music API: Killed by Google (2026-12-15)</title>
+      <link>https://killedbyai.net/dead/lyria-realtime-live-music-api/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/lyria-realtime-live-music-api/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google DeepMind&#x27;s real-time music model came to the Gemini API as an experiment on May 20, 2025. It streamed instrumental music over a WebSocket that a user could steer live with text prompts, tempo and key, for interactive music tools and game soundtracks. A Gemini API changelog entry on December 8, 2026 gave it one week. On December 15 lyria-realtime-exp, the Live Music API (BidiGenerateMusic) that only served it, and the SDK&#x27;s live.music.connect methods were all removed, without rerouting.</description>
+      <category>model</category>
+    </item>
     <item>
       <title>OpenAI GPT-5, o3 &amp; o3-pro (API): Killed by OpenAI (2026-12-11)</title>
       <link>https://killedbyai.net/dead/openai-gpt-5-o3-o3-pro-api/</link>
@@ -221,30 +245,6 @@
       <guid isPermaLink="true">https://killedbyai.net/dead/gpt-5-5-in-chatgpt-codex/</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
       <description>OpenAI&#x27;s April 23 flagship left ChatGPT, ChatGPT Work and Codex on every plan on October 14, 174 days after launch. Codex users on paid plans were pointed to GPT-6 Sol and Free and Go users to GPT-6 Luna, both &#x27;when available&#x27;. The API keeps gpt-5.5, and Azure lists it until October 26, 2027, so the model outlives its place in ChatGPT by a year.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>Gemini Flash &amp; Pro for Free Users: Killed by Google (2026-10-09)</title>
-      <link>https://killedbyai.net/dead/gemini-flash-pro-for-free-users/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/gemini-flash-pro-for-free-users/</guid>
-      <pubDate>Sat, 10 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Since the Gemini app replaced Bard in February 2024, a personal Google account got Google&#x27;s mainstream models for free, within usage limits. On October 9, 2026 that ended: free users were cut down to a single model, Gemini 3.5 Flash-Lite, with Gemini 3.6 Flash now behind the $4.99 AI Plus plan and 3.1 Pro behind AI Pro and Ultra. AI Plus subscribers lose Pro too, on a date Google emails them. It is the second free-tier squeeze in five months, after the May 2026 move to compute-based usage limits.</description>
-      <category>service</category>
-    </item>
-    <item>
-      <title>Amazon Lookout for Equipment: Killed by AWS (2026-10-07)</title>
-      <link>https://killedbyai.net/dead/amazon-lookout-for-equipment/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/amazon-lookout-for-equipment/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>AWS&#x27;s managed ML service that learned the normal behavior of industrial equipment from sensor data and flagged anomalies before failures. It went GA on April 8, 2021, closed to new customers in late 2024 and was discontinued on October 7, 2026, after which the console and all resources became inaccessible. AWS pointed customers to the native anomaly detection added to AWS IoT SiteWise in July 2025, plus a GitHub repo of migration scripts. Its siblings Lookout for Metrics and Lookout for Vision were already gone, both in October 2025.</description>
-      <category>service</category>
-    </item>
-    <item>
-      <title>Gemini API Antigravity Agent (05-2026 preview): Killed by Google (2026-10-05)</title>
-      <link>https://killedbyai.net/dead/gemini-api-antigravity-agent-05-2026-preview/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/gemini-api-antigravity-agent-05-2026-preview/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
-      <description>antigravity-preview-05-2026 was the first version of Google&#x27;s managed Antigravity agent in the Gemini API, launched May 19, 2026 alongside Managed Agents. On September 17 Google shipped antigravity-preview-09-2026, which swapped the old file tools for new ones (write_file became write_to_file and replace_file_content, read_file became view_file, list_files became list_dir), moved tool parameters to PascalCase, replaced full-file rewrites with line-range edits, and set the old agent&#x27;s shutdown for October 5. It lived 139 days. Apps that only read its output changed one string; anyone running its tools locally or parsing its function calls had to rewrite code. The Antigravity IDE is unaffected.</description>
       <category>model</category>
     </item>
   </channel>

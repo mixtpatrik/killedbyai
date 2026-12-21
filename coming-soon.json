@@ -1,14 +1,5 @@
 [
   {
-    "name": "OpenAI Self-Serve Fine-tuning",
-    "dateAnnounced": "2026-05-07",
-    "dateShutdown": "2026-12-15",
-    "description": "OpenAI is closing self-serve fine-tuning in three steps. Since May 7, 2026, organizations that had never fine-tuned can't start; since July 2, organizations with no fine-tuned inference in the previous 60 days are locked out; and from December 15, 2026 no organization can create new self-serve fine-tuning jobs. OpenAI had first set that final cutoff for January 6, 2027, then moved it three weeks earlier. Existing fine-tunes keep serving until their base model retires, and the six on legacy bases (ft-gpt-3.5-turbo, ft-gpt-4, ft-gpt-4.1-nano, ft-o4-mini, ft-babbage-002, ft-davinci-002) shut down October 23.",
-    "replacement": "Prompt caching / system prompts",
-    "killedBy": "OpenAI",
-    "link": "https://developers.openai.com/api/docs/deprecations"
-  },
-  {
     "name": "OpenAI Realtime & Audio Model Family",
     "dateAnnounced": "2026-07-20",
     "dateShutdown": "2027-01-20",
@@ -75,11 +66,11 @@
   {
     "name": "Gemini TTS Preview Models",
     "dateAnnounced": "2026-09-22",
-    "dateShutdown": "2026-12-18",
+    "dateShutdown": "2027-01-30",
     "killedBy": "Google",
     "replacement": "gemini-3.8-flash-tts / gemini-3.8-flash-lite-tts",
     "link": "https://aistudio.google.com/docs/deprecations",
-    "description": "Three text-to-speech previews leave the Gemini API no earlier than December 18: gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts and gemini-2.5-pro-preview-tts. Google's deprecations table first said November 17, then moved the date a month with no changelog entry. The two Live API previews that shared the original date got longer reprieves: gemini-2.5-flash-native-audio-preview-12-2025 now runs to March 31, 2027, and gemini-3.1-flash-live-preview has no shutdown date at all. The 2.5 TTS models have been in preview since May 2025 and never left it. The replacements, gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts, were released on September 22."
+    "description": "Three text-to-speech previews leave the Gemini API no earlier than January 30, 2027: gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts and gemini-2.5-pro-preview-tts. Google's deprecations table first said November 17, then December 18, and has now moved the date a third time with no changelog entry. The two Live API previews that shared the original date got longer reprieves: gemini-2.5-flash-native-audio-preview-12-2025 now runs to March 31, 2027, and gemini-3.1-flash-live-preview has no shutdown date at all. The 2.5 TTS models have been in preview since May 2025 and never left it. The replacements, gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts, were released on September 22."
   },
   {
     "name": "Gemini 3.7 Flash (Vertex AI)",
@@ -102,11 +93,11 @@
   {
     "name": "Azure OpenAI Whisper & TTS",
     "dateAnnounced": "2026-04-30",
-    "dateShutdown": "2026-12-15",
+    "dateShutdown": "2027-01-20",
     "killedBy": "Microsoft Azure",
-    "replacement": "None listed",
+    "replacement": "For transcription: gpt-transcribe, gpt-live-transcribe, Azure Transcribe, Azure LLM Speech or MAI-Transcribe-2.5. For speech: Azure Text to speech, Azure Speech DragonHD/DragonHDOmni, MAI-Voice-2.1 or MAI-Voice-2.1-Flash.",
     "link": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-    "description": "Azure retires version 001 of its whisper, tts and tts-hd models on December 15. That is weeks ahead of OpenAI, whose own API keeps tts-1 until January 6, 2027 and whisper-1 until February 26, 2027. Microsoft's policy is to declare a replacement 90 to 120 days before retirement, yet as of October the replacement column is still a dash. The March 2025 gpt-4o-transcribe, gpt-4o-mini-transcribe and gpt-4o-mini-tts snapshots go first, on October 15."
+    "description": "Azure first set December 15, 2026 as the retirement date for version 001 of its whisper, tts and tts-hd models, weeks ahead of OpenAI's own API. Microsoft has since split and postponed it: tts and tts-hd now retire on January 20, 2027 and whisper on February 26, 2027, matching OpenAI's whisper-1 date. Microsoft now lists replacements, after months with only a dash in that column, among them its own MAI-Transcribe and MAI-Voice models. The March 2025 gpt-4o-transcribe, gpt-4o-mini-transcribe and gpt-4o-mini-tts snapshots went first, on October 15."
   },
   {
     "name": "OpenAI TTS-1, TTS-1-HD & GPT-4o mini TTS",
@@ -225,15 +216,6 @@
     "replacement": "Not named: OpenAI says 'the most capable cyber model available to you'",
     "link": "https://developers.openai.com/api/docs/deprecations",
     "description": "OpenAI's preview model for vetted security defenders, gpt-5.5-cyber-preview, leaves the API on February 1, 2027. The notice names no specific successor, only 'the most capable cyber model available to you.' Its predecessor, GPT-5.4-Cyber, is already in the graveyard."
-  },
-  {
-    "name": "Gemini 4 Argon",
-    "dateAnnounced": "2026-12-01",
-    "dateShutdown": "2026-12-15",
-    "killedBy": "Google",
-    "replacement": "gemini-4-carbon (requests are rerouted automatically, at Gemini 4 Carbon rates)",
-    "link": "https://aistudio.google.com/docs/deprecations",
-    "description": "Generally available on October 13, 2026 and due to be rerouted 63 days later. Google launched Gemini 4 Argon as \"our most capable model built for complex coding, agentic, math, and science tasks\". From December 15 it can no longer be selected in Google AI Studio, and API requests to gemini-4-argon are answered by gemini-4-carbon at Carbon's rates. Google gave 14 days' notice, in a changelog entry dated December 1, the day after introductory pricing on both models ended. Google describes its shutdown dates as the earliest possible ones."
   },
   {
     "name": "Rocket (rocket.new)",

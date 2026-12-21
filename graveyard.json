@@ -2952,5 +2952,49 @@
     "description": "The San Francisco vibe-coding startup, formerly Create.xyz, relaunched as Anything on August 8, 2025. It claimed a $2 million revenue run rate within two weeks and 1.5 million builders, and in September 2025 raised $11 million at a $100 million valuation, for $19.5 million in total funding. On December 6, 2026 it emailed users that it would 'no longer be an AI app builder', and the editor was switched off on December 11. The only reason it gave: 'We've made the hard decision to take Anything in a new direction.'",
     "collateral": "Published apps go offline when hosting ends on January 4, 2027, and anything not exported by March 4 is permanently deleted. Skydive, its AI agent platform launched in August 2026, also winds down on January 4.",
     "replacement": "Replit (the company's recommended migration path) or a ZIP export of each project."
+  },
+  {
+    "name": "OpenAI Self-Serve Fine-tuning",
+    "slug": "openai-self-serve-fine-tuning",
+    "dateAdded": "2026-12-21",
+    "dateOpen": "2021-12-14",
+    "dateClose": "2026-12-15",
+    "type": "service",
+    "causeOfDeath": "Product Cleanup",
+    "killedBy": "OpenAI",
+    "deathType": "product-killed",
+    "link": "https://developers.openai.com/api/docs/deprecations",
+    "description": "OpenAI opened self-serve fine-tuning of GPT-3 to developers on December 14, 2021, and later extended it to GPT-3.5 Turbo, GPT-4o and the o-series. It closed it in three steps: from May 7, 2026 organizations that had never fine-tuned could not start, from July 2 organizations with no fine-tuned inference in the past 60 days were locked out, and on December 15, 2026 the fine-tuning API and the dashboard's Fine-tuning tab shut down for everyone. That was three weeks ahead of the January 6, 2027 cutoff OpenAI had first announced. It lasted five years and one day.",
+    "collateral": "No new fine-tuning jobs can be created. Existing fine-tuned models keep serving until their base model is retired, and the six on legacy bases (ft-gpt-3.5-turbo, ft-gpt-4, ft-gpt-4.1-nano, ft-o4-mini, ft-babbage-002, ft-davinci-002) were already shut down on October 23.",
+    "replacement": "Prompting with system prompts and prompt caching."
+  },
+  {
+    "name": "Gemini 4 Argon",
+    "slug": "gemini-4-argon",
+    "dateAdded": "2026-12-21",
+    "dateOpen": "2026-10-13",
+    "dateClose": "2026-12-15",
+    "type": "model",
+    "causeOfDeath": "Model Consolidation",
+    "killedBy": "Google",
+    "deathType": "model-upgrade",
+    "link": "https://aistudio.google.com/docs/deprecations",
+    "description": "Google made Gemini 4 Argon generally available on October 13, 2026 as 'our most capable model built for complex coding, agentic, math, and science tasks'. On December 1, the day introductory pricing ended, a changelog entry gave it 14 days. From December 15 it could no longer be picked in Google AI Studio, and requests to gemini-4-argon were answered by gemini-4-carbon at Carbon's rates. It lasted 63 days, one of the shortest lives of any generally available frontier model.",
+    "replacement": "gemini-4-carbon (requests reroute automatically), or gemini-4-neon for faster responses."
+  },
+  {
+    "name": "Lyria RealTime & Live Music API",
+    "slug": "lyria-realtime-live-music-api",
+    "dateAdded": "2026-12-21",
+    "dateOpen": "2025-05-20",
+    "dateClose": "2026-12-15",
+    "type": "model",
+    "causeOfDeath": "Product Cleanup",
+    "killedBy": "Google",
+    "deathType": "product-killed",
+    "link": "https://ai-tldr.dev/releases/google-lyria-realtime-shutdown/",
+    "description": "Google DeepMind's real-time music model came to the Gemini API as an experiment on May 20, 2025. It streamed instrumental music over a WebSocket that a user could steer live with text prompts, tempo and key, for interactive music tools and game soundtracks. A Gemini API changelog entry on December 8, 2026 gave it one week. On December 15 lyria-realtime-exp, the Live Music API (BidiGenerateMusic) that only served it, and the SDK's live.music.connect methods were all removed, without rerouting.",
+    "collateral": "Open streaming sessions failed with WebSocket close errors and REST calls returned 4xx errors. Google said there is no drop-in real-time replacement.",
+    "replacement": "None for live streaming. For music that doesn't need to stream, Google points to lyria-3.5 and lyria-3-clip-preview."
   }
 ]
