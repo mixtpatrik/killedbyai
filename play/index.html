@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MC3PM7NKRX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MC3PM7NKRX');</script>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play: The Daily AI Burial Puzzle | Killed by AI</title>
+    <meta name="description" content="Put five dead AI products in the order they died, then guess which of two lived longer. A new puzzle every day, drawn from 193 real shutdowns.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://killedbyai.net/play/">
+    <meta property="og:type" content="website"><meta property="og:url" content="https://killedbyai.net/play/"><meta property="og:title" content="Play: The Daily AI Burial Puzzle | Killed by AI"><meta property="og:description" content="Put five dead AI products in the order they died, then guess which of two lived longer. A new puzzle every day, drawn from 193 real shutdowns.">
+    <meta property="og:image" content="https://killedbyai.net/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Killed by AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Play: The Daily AI Burial Puzzle | Killed by AI">
+    <meta name="twitter:description" content="Put five dead AI products in the order they died, then guess which of two lived longer. A new puzzle every day, drawn from 193 real shutdowns."><meta name="twitter:image" content="https://killedbyai.net/og-image.png">
+    <link rel="alternate" type="application/rss+xml" title="Killed by AI RSS Feed" href="https://killedbyai.net/feed.xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#09090b">
+    <style>
+        /* Colors, type, the site menu and the footer come from the shared head block (SITE_HEAD in build.py). */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--wrap:760px;--acc:var(--red)}
+        html{-webkit-text-size-adjust:100%}
+        body{background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:inherit}
+        .wrap,.site-footer{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+        .wrap{padding-top:1.25rem}
+        .crumbs ol{display:flex;flex-wrap:wrap;gap:.375rem;list-style:none;font-size:.875rem;color:var(--text-dim)}
+        .crumbs li+li::before{content:"\203A" / "";margin-right:.375rem}
+        .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--text)}
+        h1{margin-top:1.5rem;font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.015em;line-height:1.1}
+        .lede{margin-top:.75rem;color:var(--text-muted);font-size:1.0625rem;line-height:1.55}
+        h2{font-family:var(--serif);font-size:1.375rem;font-weight:700;line-height:1.25}
+        h2:focus,h3:focus{outline:none}
+        h3{font-size:1.0625rem;font-weight:600}
+        .sec{margin-top:2.75rem}
+        .sub{margin-top:.25rem;color:var(--text-muted);font-size:.9375rem}
+        .sec p a,.reveal a,.past a{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px}
+        .sec p a:hover,.reveal a:hover,.past a:hover{text-decoration-color:var(--red)}
+        .prose p{margin-top:.625rem;color:var(--text-muted);line-height:1.65}
+        [hidden]{display:none!important}
+
+        .btn{min-height:44px;padding:0 1.125rem;background:none;border:1px solid var(--line);border-radius:var(--radius);color:var(--text);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+        .btn:hover{border-color:var(--red)}
+        .btn.main{background:var(--red);border-color:var(--red);color:var(--on-acc)}
+        .btn.main:hover{filter:brightness(1.08)}
+        .btn[aria-disabled="true"]{background:none;border-color:var(--border);color:var(--text-dim);cursor:default;filter:none}
+        .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1rem;margin-top:1rem}
+        .msg{color:var(--text);font-size:.9375rem}
+        .msg:empty{display:none}
+
+        /* daily burial: five rows, tapped in the order the products died */
+        .plots{display:grid;gap:.5rem;margin-top:1rem;list-style:none}
+        .plot{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;align-items:center;gap:.25rem .875rem;width:100%;min-height:64px;padding:.625rem .875rem;background:none;border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+        .plot:hover{border-color:var(--line)}
+        .plot.set{border-color:var(--red)}
+        .plot.locked{border-color:var(--good);cursor:default}
+        .slot{display:grid;place-items:center;width:2.5rem;height:2.75rem;border:1px dashed var(--line);border-radius:1.25rem 1.25rem 3px 3px;font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1}
+        .plot.set .slot{border:1px solid var(--red);background:var(--red);color:var(--on-acc)}
+        .plot.locked .slot{border:1px solid var(--good);background:none;color:var(--good)}
+        .plot b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+        .plot small{display:block;margin-top:.125rem;color:var(--text-muted);font-size:.8125rem;line-height:1.4}
+        .plot .note{color:var(--text-muted);font-size:.8125rem;text-align:right;max-width:7.5rem;line-height:1.35}
+        .plot.locked .note{color:var(--good)}
+
+        .result{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+        .rows{margin-top:.5rem;font-size:1.125rem;line-height:1.35;letter-spacing:.125em}
+        .reveal,.past{margin-top:1rem;list-style:none;counter-reset:g}
+        .reveal li,.past li{counter-increment:g;position:relative;padding:.75rem 0 .75rem 2.25rem;border-top:1px solid var(--border)}
+        .reveal li::before,.past li::before{content:counter(g);position:absolute;left:0;font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.3;color:var(--red-text)}
+        .reveal p,.past p{color:var(--text-muted);font-size:.9375rem;line-height:1.55}
+        .past-name{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}
+        .past .past-name,.reveal .past-name{color:var(--text)}
+        .past-name a{font-weight:600}
+        .past-name time,.past-name span{color:var(--text-dim);font-size:.875rem}
+
+        /* lifespan run */
+        .duel{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+        .side{display:flex;flex-direction:column;gap:.375rem;min-height:9.5rem;padding:1rem;background:none;border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+        .side:hover{border-color:var(--red)}
+        .side[aria-disabled="true"]{cursor:default;border-color:var(--border)}
+        .side b{font-family:var(--serif);font-size:1.1875rem;line-height:1.25;overflow-wrap:anywhere}
+        .side small{color:var(--text-muted);font-size:.8125rem;line-height:1.4}
+        .side .life{margin-top:auto;color:var(--text-muted);font-size:.875rem}
+        .side .life strong{display:block;color:var(--text);font-size:1.25rem;line-height:1.3}
+        .side.longer{border-color:var(--good)}
+        .side.longer .life strong{color:var(--good)}
+        .score{font-size:.9375rem;color:var(--text-muted)}
+        .score b{color:var(--text)}
+
+        /* graves met */
+        .yard{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px;margin-top:1rem;list-style:none}
+        .yard li{height:30px}
+        .yard a,.yard span{display:block;height:100%;border-radius:13px 13px 2px 2px}
+        .yard span{border:1px solid var(--border)}
+        .yard a{background:var(--red)}
+        .yard a:hover{background:var(--text)}
+        .keep{margin-top:.75rem;color:var(--text-dim);font-size:.875rem;line-height:1.55}
+        .keep button{background:none;border:0;padding:.375rem 0;color:var(--text);font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
+        .keep button:hover{text-decoration-color:var(--red)}
+        @media(max-width:600px){
+            .plot{grid-template-columns:2.5rem minmax(0,1fr)}
+            .plot .note{grid-column:2;max-width:none;text-align:left}
+            .plot .note:empty{display:none}
+            .duel{gap:.5rem}
+            .side{padding:.75rem}
+        }
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+        @media(forced-colors:active){.yard a{background:LinkText}}
+    </style>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Killed by AI",
+          "item": "https://killedbyai.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Play",
+          "item": "https://killedbyai.net/play/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://killedbyai.net/play/",
+      "url": "https://killedbyai.net/play/",
+      "name": "Play: The Daily AI Burial Puzzle | Killed by AI",
+      "description": "Put five dead AI products in the order they died, then guess which of two lived longer. A new puzzle every day, drawn from 193 real shutdowns.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://killedbyai.net/#website",
+        "name": "Killed by AI",
+        "url": "https://killedbyai.net/"
+      },
+      "dateModified": "2026-12-21"
+    }
+  ]
+}</script>
+    <meta name="color-scheme" content="dark light">
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}
+            function idle(){(c.requestIdleCallback||function(f){setTimeout(f,1500)})(go,{timeout:4000})}
+            if(l.readyState==="complete")idle();else c.addEventListener("load",idle);
+        })(window, document, "clarity", "script", "zmpdib89a2");
+    </script>
+    
+    <style>
+        :root{color-scheme:dark;--bg:#09090b;--bg-card:#111113;--border:#26262a;--line:#3f3f46;--mark:#3f3f46;--mark-hover:#71717a;--text:#f4f4f5;--text-muted:#a1a1aa;--text-dim:#8f8f99;--red:#ef4444;--red-text:#f87171;--radius:6px;--gutter:1.5rem;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;--orange:#f97316;--amber:#f59e0b;--yellow:#eab308;--green:#22c55e;--warn:#fb923c;--good:#4ade80;--hover-line:#7f1d1d;--on-acc:#09090b}
+        :root[data-theme="light"]{color-scheme:light;--bg:#fafaf9;--bg-card:#f4f4f5;--border:#e4e4e7;--line:#a1a1aa;--mark:#d4d4d8;--mark-hover:#a1a1aa;--text:#18181b;--text-muted:#52525b;--text-dim:#6b6b74;--red:#dc2626;--red-text:#b91c1c;--orange:#c2410c;--amber:#b45309;--yellow:#a16207;--green:#15803d;--warn:#c2410c;--good:#15803d;--hover-line:#fca5a5;--on-acc:#fff}
+        @media(max-width:600px){:root{--gutter:1rem}}
+        body{font-family:var(--sans);line-height:1.55;font-variant-numeric:tabular-nums}
+        input,select,button,textarea{font-family:inherit}
+        h1,h2,h3{text-wrap:balance}
+        p{text-wrap:pretty}
+        :focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
+        .site-nav{display:flex;justify-content:flex-start;gap:0 1.5rem;width:calc(100% - 2*var(--gutter));max-width:calc(var(--wrap,1120px) - 2*var(--gutter));margin:0 auto;padding:0;background:none;border:0;box-shadow:inset 0 -1px 0 var(--border);overflow-x:auto;scrollbar-width:none}
+        .site-nav::-webkit-scrollbar{display:none}
+        .site-nav-item{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0;background:none;border-radius:0;color:var(--text-muted);font-size:.9375rem;font-weight:400;text-decoration:none;white-space:nowrap}
+        .site-nav-item:hover{color:var(--text);background:none}
+        .site-nav-item.active{color:var(--text);background:none;text-decoration:none;box-shadow:inset 0 -2px 0 var(--acc,var(--red))}
+        .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+        .skip-link{position:absolute;left:.5rem;top:.5rem;z-index:100;transform:translateY(-200%);padding:.5rem .875rem;background:var(--text);color:var(--bg);border-radius:var(--radius);font-weight:600;text-decoration:none}
+        .skip-link:focus{transform:none}
+        .faq-section{margin-top:3.5rem}
+        .faq-title{margin-bottom:.875rem;font-family:var(--serif);font-size:1.375rem;font-weight:700;line-height:1.25}
+        .faq-item{max-width:48rem;border-top:1px solid var(--border)}
+        .faq-item:last-of-type{border-bottom:1px solid var(--border)}
+        .faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;padding:.625rem 0;font-weight:600;cursor:pointer;list-style:none}
+        .faq-item summary::-webkit-details-marker{display:none}
+        .faq-item summary h3{display:inline;margin:0;font:inherit}
+        .faq-item summary::after{content:"+" / "";flex:none;font-size:1.25rem;font-weight:400;color:var(--text-dim)}
+        .faq-item[open] summary::after{content:"\2212" / "";color:var(--acc,var(--red-text))}
+        .faq-answer{padding-bottom:1rem}
+        .faq-answer p{margin:0;color:var(--text-muted);font-size:.9375rem;line-height:1.65}
+        .faq-answer a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px}
+        .faq-answer a:hover{text-decoration-color:var(--acc,var(--red))}
+        .nl-form{max-width:30rem;min-width:0}
+        .nl-label{display:block;margin-bottom:.375rem;font-size:.875rem;font-weight:600;color:var(--text)}
+        .nl-row{display:flex;gap:.5rem}
+        .nl-row input[type=email]{flex:1;width:0;min-width:0;min-height:44px;padding:0 .75rem;background:transparent;border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font:inherit;font-size:1rem}
+        .nl-row input[type=email]:hover{border-color:var(--line)}
+        .nl-row input[type=email]::placeholder{color:var(--text-dim)}
+        .nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+        .nl-btn{flex:none;min-height:44px;padding:0 1rem;background:var(--acc,var(--red));border:1px solid var(--acc,var(--red));border-radius:var(--radius);color:var(--on-acc);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+        .nl-btn:hover{filter:brightness(1.08)}
+        .nl-btn[disabled]{opacity:.6;cursor:default}
+        .nl-form[data-nl="unsubscribe"] .nl-btn{background:none;border-color:var(--border);color:var(--text)}
+        .nl-note{margin-top:.375rem;font-size:.8125rem;color:var(--text-dim)}
+        .nl-note a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+        .nl-msg{margin-top:.375rem;font-size:.875rem;color:var(--text)}
+        .nl-msg:empty{display:none}
+        .nl-top{margin-top:1.25rem}
+        .site-nav.has-scroll{overflow:visible;gap:0}
+        .nav-scroll{flex:1;min-width:0;display:flex;gap:0 1.5rem;overflow-x:auto;scrollbar-width:none}
+        .nav-scroll::-webkit-scrollbar{display:none}
+        .site-nav .nav-sub{position:relative;margin-left:auto;padding:0 .625rem 0 .875rem;background:var(--bg);color:var(--red-text);font-weight:600;box-shadow:inset 0 -1px 0 var(--border),-10px 0 8px -4px var(--bg)}
+        .site-nav .nav-sub:hover{color:var(--text);background:var(--bg)}
+        .site-nav .nav-sub[aria-current]{box-shadow:inset 0 -2px 0 var(--red)}
+        .nav-sub + .theme-toggle{margin-left:0;box-shadow:inset 0 -1px 0 var(--border)}
+        .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1.25rem 2.5rem;margin-bottom:1.75rem}
+        .footer-top .footer-brand{flex:1 1 16rem;margin-bottom:0}
+        .footer-top .nl-form{flex:1 1 18rem;min-width:0}
+        .site-footer{margin-top:3rem;padding-bottom:2.5rem;font-size:.875rem;line-height:1.6;color:var(--text-dim)}
+        .site-footer::before{content:"";display:block;margin-bottom:2rem;border-top:1px solid var(--border)}
+        .footer-brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.25rem;margin-bottom:1.75rem}
+        .site-footer .footer-logo{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--text);text-decoration:none}
+        .footer-logo span{color:var(--red)}
+        .footer-cols{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.15fr;gap:1.5rem}
+        @media(max-width:600px){.footer-cols{grid-template-columns:1fr 1fr}}
+        .footer-h{margin:0 0 .375rem;font-size:.8125rem;font-weight:600;color:var(--text)}
+        .footer-col ul{list-style:none;margin:0;padding:0}
+        .footer-col li{margin:0;padding:0}
+        .footer-col a{display:inline-block;padding:.25rem 0;color:var(--text-muted);text-decoration:none}
+        .footer-col a:hover{color:var(--text);text-decoration:underline;text-decoration-color:var(--acc,var(--red));text-underline-offset:3px}
+        .site-footer .footer-note{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+        @media(pointer:coarse){.footer-col a{padding:.5rem 0}}
+        @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+        @media(max-width:600px){
+            .site-nav,.nav-scroll{scroll-padding-inline:35vw}
+            .site-nav-item.active{scroll-initial-target:nearest}
+        }
+        .theme-toggle{position:sticky;right:0;flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:48px;margin-left:auto;padding:0;background:var(--bg);border:0;box-shadow:inset 0 -1px 0 var(--border),-10px 0 8px -4px var(--bg);color:var(--text-muted);cursor:pointer}
+        .theme-toggle:hover{color:var(--text)}
+        .theme-toggle:focus-visible{outline-offset:-3px}
+        .theme-toggle svg{width:18px;height:18px}
+        .back-to-top{position:fixed;right:1rem;bottom:1rem;z-index:50;display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-muted);font:inherit;font-size:1.125rem;line-height:1;cursor:pointer}
+        .back-to-top.visible{display:flex}
+        .back-to-top:hover{border-color:var(--acc,var(--red));color:var(--text)}
+    </style>
+    <script>(function(){var d=document.documentElement,K="kbai-theme";try{if(localStorage.getItem(K)==="light")d.dataset.theme="light"}catch(e){}
+    function light(){return d.dataset.theme==="light"}
+    function meta(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=light()?"#fafaf9":"#09090b"}
+    addEventListener("DOMContentLoaded",function(){meta();
+      var n=document.querySelector(".site-nav");
+      if(n){var sc=document.createElement("div");sc.className="nav-scroll";while(n.firstChild)sc.appendChild(n.firstChild);n.appendChild(sc);n.classList.add("has-scroll");
+        var b=document.createElement("button");b.type="button";b.className="theme-toggle";
+        b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>';
+        var lab=function(){var t=light()?"Switch to dark theme":"Switch to light theme";b.setAttribute("aria-label",t);b.title=t};lab();
+        b.addEventListener("click",function(){var l=light();if(l)delete d.dataset.theme;else d.dataset.theme="light";try{localStorage.setItem(K,l?"dark":"light")}catch(e){}lab();meta()});
+        n.appendChild(b)}
+      if(!document.getElementById("back-to-top")){var t=document.createElement("button");t.type="button";t.id="back-to-top";t.className="back-to-top";t.setAttribute("aria-label","Back to top");t.title="Back to top";t.textContent="\u2191";
+        document.body.appendChild(t);
+        addEventListener("scroll",function(){t.classList.toggle("visible",scrollY>600)},{passive:true});
+        t.addEventListener("click",function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});var h=document.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}})}
+    })})()</script>
+    <script>addEventListener("submit",function(e){var f=e.target;if(!f.matches||!f.matches("form[data-nl]"))return;e.preventDefault();
+      var m=f.querySelector(".nl-msg"),b=f.querySelector("button"),v=f.email.value.trim(),un=f.dataset.nl==="unsubscribe",KF="https://ko-fi.com/killedbyai";
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="Please enter a valid email address.";f.email.focus();return}
+      b.disabled=true;m.textContent=un?"Removing\u2026":"Subscribing\u2026";
+      fetch("https://iiciaugvnmqkaqerglpw.supabase.co/rest/v1/rpc/"+(un?"newsletter_unsubscribe":"newsletter_subscribe"),{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_cd7mYc4sRLle7dmaZffWmw_NGbgPcUD"},body:JSON.stringify(un?{p_email:v}:{p_email:v,p_source:location.pathname,p_website:f.website.value})})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||r.status);return j})})
+        .then(function(){m.textContent=un?"Done. That address is off the list.":"You are on the list. The first weekly issue is on its way soon.";if(!un&&KF){var a=document.createElement("a");a.href=KF;a.rel="noopener";a.target="_blank";a.textContent="Buy the graveyard a coffee";m.appendChild(document.createTextNode(" Like the site? "));m.appendChild(a);m.appendChild(document.createTextNode("."))}f.email.value="";if(!un){if(window.gtag)gtag("event","newsletter_signup",{page_path:location.pathname,form:f.email.id})}})
+        .catch(function(){m.textContent="That did not go through. Please try again in a minute."})
+        .finally(function(){b.disabled=false})})</script>
+    <script>if("https://iiciaugvnmqkaqerglpw.supabase.co/rest/v1/rpc/")addEventListener("DOMContentLoaded",function(){
+      // Subscribe item in the menu: a plain link to the newsletter page
+      var n=document.querySelector(".site-nav");if(!n)return;
+      var a=document.createElement("a");a.href="/newsletter/";a.className="site-nav-item nav-sub";a.textContent="Subscribe";
+      if(location.pathname==="/newsletter/")a.setAttribute("aria-current","page");
+      n.insertBefore(a,n.querySelector(".theme-toggle"))})</script>
+    <script>if(!CSS.supports("scroll-initial-target","nearest"))addEventListener("DOMContentLoaded",function(){var n=document.querySelector(".nav-scroll")||document.querySelector(".site-nav"),a=n&&n.querySelector(".active");if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2})</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?(.+)"}},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[download],[rel~=nofollow],[target=_blank],[aria-current=page]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Site"><a href="/" class="site-nav-item">Graveyard</a><a href="/play/" class="site-nav-item active" aria-current="page">Play</a><a href="/layoffs/" class="site-nav-item">AI layoffs</a><a href="/funding/" class="site-nav-item">Funding</a><a href="/coming-soon/" class="site-nav-item">Dying soon</a><a href="/will-ai-take-my-job/" class="site-nav-item">Will AI take my job?</a><a href="/embed/" class="site-nav-item">Embed &amp; share</a></nav>
+    <main class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Killed by AI</a></li><li><a href="/play/" aria-current="page">Play</a></li></ol></nav>
+        <h1>The daily burial</h1>
+        <p class="lede">Five dead AI products. Tap them in the order they died, first death first. You get three tries, and everyone gets the same five each day.</p>
+        <noscript><p class="lede">The games need JavaScript. The last answer below and <a href="/dead/">all 193 tombstones</a> work without it.</p></noscript>
+
+        <section class="sec" id="daily" aria-labelledby="daily-h" hidden>
+            <h2 id="daily-h"></h2>
+            <ul class="plots" id="plots" aria-label="Products to bury"></ul>
+            <div class="bar" id="daily-bar">
+                <button type="button" class="btn main" id="check" aria-disabled="true">Check the order</button>
+                <button type="button" class="btn" id="reset">Clear</button>
+            </div>
+            <p class="msg" id="daily-msg" role="status" style="margin-top:.75rem"></p>
+            <div class="result" id="daily-result" hidden>
+                <h3 id="daily-end" tabindex="-1"></h3>
+                <p class="rows" id="daily-rows" role="img"></p>
+                <div class="bar"><button type="button" class="btn main" id="share">Share result</button><span class="msg" id="share-msg" role="status"></span></div>
+                <p class="sub" id="daily-next" style="margin-top:.75rem"></p>
+                <ol class="reveal" id="daily-reveal"></ol>
+            </div>
+        </section>
+
+        <section class="sec" id="run" aria-labelledby="run-h" hidden>
+            <h2 id="run-h">Which one lived longer?</h2>
+            <p class="sub">Pick the product that lasted longer between launch and shutdown. One wrong answer ends the run.</p>
+            <div class="duel" id="duel"></div>
+            <p class="msg" id="run-msg" role="status" style="margin-top:.75rem"></p>
+            <div class="bar"><button type="button" class="btn main" id="next" hidden>Next pair</button><p class="score" id="score"></p></div>
+        </section>
+
+        <section class="sec" id="met" aria-labelledby="met-h" hidden>
+            <h2 id="met-h">Graves you have met</h2>
+            <p class="sub" id="met-line"></p>
+            <p class="sub" id="met-last"></p>
+            <ul class="yard" id="yard"></ul>
+            <p class="keep">Your progress is saved in this browser and is not tied to an account. <button type="button" id="forget">Delete my progress</button></p>
+        </section>
+
+        
+
+        <section class="sec prose">
+            <h2>Where the puzzles come from</h2>
+            <p>Both games use 160 of the 193 entries in <a href="/">the AI graveyard</a>. Every death date has a source, linked from the product's tombstone. Deaths dated to the first of a month are left out, because the exact day is often unknown, and so are products that came back to life.</p>
+            <p>The five deaths in a daily burial are at least 90 days apart, so no answer turns on a single week. Launch means the public launch, and death is the day the product stopped working or its maker filed for bankruptcy. The <a href="/about/">methodology page</a> has the full rules.</p>
+            <p>Found a wrong date? <a href="/about/#corrections">Send a correction</a>. For the patterns behind the dates, read <a href="/guides/why-ai-products-die/">why AI products die</a>.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-top"><div class="footer-brand"><a class="footer-logo" href="/">Killed by <span>AI</span></a><p>Every dead AI tool, model and startup, dated and sourced.</p></div><form class="nl-form" data-nl="subscribe" data-clarity-mask="True" novalidate><label class="nl-label" for="nl-footer">Get the weekly summary by email</label><div class="nl-row"><input type="email" id="nl-footer" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="nl-btn">Subscribe</button></div><p class="nl-note">One email a week. Unsubscribe any time. <a href="/privacy/">Privacy</a>.</p><p class="nl-msg" role="status"></p></form></div><div class="footer-cols"><nav class="footer-col" aria-label="Graveyard"><p class="footer-h">Graveyard</p><ul><li><a href="/">The AI graveyard</a></li><li><a href="/dead/">All 193 tombstones A-Z</a></li><li><a href="/killed-by/">By killer</a></li><li><a href="/coming-soon/">Upcoming AI shutdowns</a></li><li><a href="/migrate/">What to migrate to</a></li><li><a href="/funding/">Failed AI startups</a></li><li><a href="/guides/">Guides &amp; analysis</a></li><li><a href="/play/">Play the daily puzzle</a></li></ul></nav><nav class="footer-col" aria-label="Jobs"><p class="footer-h">Jobs</p><ul><li><a href="/layoffs/">AI layoffs tracker</a></li><li><a href="/jobs/">Jobs replaced by AI</a></li><li><a href="/will-ai-take-my-job/">Will AI take my job?</a></li></ul></nav><nav class="footer-col" aria-label="Data"><p class="footer-h">Data</p><ul><li><a href="/newsletter/">Weekly newsletter</a></li><li><a href="/embed/">Embed &amp; share</a></li><li><a href="/api/">JSON API</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="/deprecations.ics">Shutdown calendar (.ics)</a></li></ul></nav><nav class="footer-col" aria-label="About"><p class="footer-h">About</p><ul><li><a href="/about/">About &amp; methodology</a></li><li><a href="/about/#corrections">Submit a correction</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="https://ko-fi.com/killedbyai" rel="noopener">Support on Ko-fi</a></li></ul></nav></div>
+        <p class="footer-note">Data is <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: reuse it and link back.</p>
+    </footer>
+    <script type="application/json" id="play-data">{"graves":{"microsoft-tay":{"n":"Microsoft Tay","t":"App","o":"2016","c":"March 24, 2016","d":1,"l":"1d","k":"Killed by Microsoft","w":"Public backlash","s":"Microsoft's teen-persona AI chatbot on Twitter."},"facebook-ai-chatbots-bob-alice":{"n":"Facebook AI Chatbots (Bob & Alice)","t":"Model","o":"2017","c":"June 20, 2017","d":5,"l":"5d","k":"Killed by Meta","w":"Safety concerns"},"argo-ai":{"n":"Argo AI","t":"Startup","o":"2016","c":"October 26, 2022","d":2155,"l":"5y 11m","k":"Killed by Ford & Volkswagen","w":"Backers pulled out","s":"Pittsburgh's self-driving champion, backed by roughly $1 billion from Ford and $2.6 billion from Volkswagen."},"meta-galactica":{"n":"Meta Galactica","t":"Model","o":"2022","c":"November 17, 2022","d":2,"l":"2d","k":"Killed by Meta","w":"Public backlash"},"embark-trucks":{"n":"Embark Trucks","t":"Startup","o":"2016","c":"March 3, 2023","d":2618,"l":"7y 2m","k":"Killed by the market","w":"Capital dried up","x":1},"openai-codex-api":{"n":"OpenAI Codex API","t":"Model","o":"2021","c":"March 23, 2023","d":590,"l":"1y 7m","k":"Killed by OpenAI","w":"Model consolidation"},"midjourney-free-tier":{"n":"Midjourney Free Tier","t":"Service","o":"2022","c":"March 30, 2023","d":261,"l":"8m 21d","k":"Killed by Midjourney","w":"Abuse prevention","s":"Midjourney's free trial that let anyone generate 25 images."},"neeva":{"n":"Neeva","t":"Startup","o":"2019","c":"June 2, 2023","d":1613,"l":"4y 5m","k":"Killed by Snowflake","w":"Acqui-hire","x":1,"s":"An ad-free, AI-based search engine founded by ex-Google executives."},"openai-ai-text-classifier":{"n":"OpenAI AI Text Classifier","t":"Service","o":"2023","c":"July 20, 2023","d":170,"l":"5m 20d","k":"Killed by OpenAI","w":"Technical failure","s":"OpenAI's tool to detect AI-generated text, launched to address concerns about ChatGPT being used for cheating and misinformation."},"olive-ai":{"n":"Olive AI","t":"Startup","o":"2017","c":"October 31, 2023","d":2494,"l":"6y 10m","k":"Killed by itself","w":"Financial collapse","x":1},"bing-chat":{"n":"Bing Chat","t":"App","o":"2023","c":"November 15, 2023","d":281,"l":"9m 11d","k":"Killed by Microsoft","w":"Rebranding","s":"Microsoft's GPT-4-powered Bing chatbot that briefly made Bing relevant for the first time in a decade."},"microsoft-cortana":{"n":"Microsoft Cortana","t":"App","o":"2014","c":"December 31, 2023","d":3560,"l":"9y 9m","k":"Killed by Microsoft Copilot","w":"Replaced by AI","s":"Microsoft's Siri competitor and virtual assistant, named after the Halo AI character."},"gpt-3-original-models":{"n":"GPT-3 (Original Models)","t":"Model","o":"2020","c":"January 4, 2024","d":1302,"l":"3y 6m","k":"Killed by OpenAI","w":"Model deprecation"},"openai-v1-edits-endpoint":{"n":"OpenAI /v1/edits Endpoint","t":"Service","o":"2022","c":"January 4, 2024","d":733,"l":"2y","k":"Killed by OpenAI","w":"API consolidation","x":1,"s":"A specialized API endpoint for editing text by providing instructions ('make this more formal')."},"google-bard":{"n":"Google Bard","t":"App","o":"2023","c":"February 8, 2024","d":324,"l":"10m 24d","k":"Killed by Google","w":"Rebranding","s":"Google's original answer to ChatGPT."},"google-gemini-image-generation-people":{"n":"Google Gemini Image Generation (People)","t":"Service","o":"2024","c":"February 22, 2024","d":21,"l":"21d","k":"Killed by Google","w":"Public backlash"},"inflection-ai-pi":{"n":"Inflection AI / Pi","t":"App","o":"2023","c":"March 19, 2024","d":322,"l":"10m 22d","k":"Killed by Microsoft","w":"Acqui-hire","s":"A 'personal AI' focused on emotional intelligence and empathy, backed by $1.5B in funding."},"ghost-autonomy":{"n":"Ghost Autonomy","t":"Startup","o":"2017","c":"April 3, 2024","d":2649,"l":"7y 3m","k":"Killed by the market","w":"Funding collapse","x":1},"adept-ai-independent":{"n":"Adept AI (Independent)","t":"Startup","o":"2022","c":"June 28, 2024","d":909,"l":"2y 5m","k":"Killed by Amazon","w":"Acqui-hire","x":1},"copilot-gpt-builder":{"n":"Copilot GPT Builder","t":"Service","o":"2023","c":"July 10, 2024","d":222,"l":"7m 12d","k":"Killed by Microsoft","w":"Product pivot"},"mcdonald-s-ai-drive-thru-ibm":{"n":"McDonald's AI Drive-Thru (IBM)","t":"Service","o":"2021","c":"July 26, 2024","d":1151,"l":"3y 1m","k":"Killed by McDonald's","w":"Technical failure","s":"IBM's AI voice ordering system tested in 100+ McDonald's drive-thrus."},"character-ai-independent":{"n":"Character.AI (Independent)","t":"Startup","o":"2022","c":"August 2, 2024","d":686,"l":"1y 10m","k":"Killed by Google","w":"Acqui-hire"},"google-palm-api":{"n":"Google PaLM API","t":"Model","o":"2023","c":"August 15, 2024","d":520,"l":"1y 5m","k":"Killed by Google Gemini","w":"Model deprecation"},"claude-1":{"n":"Claude 1","t":"Model","o":"2023","c":"November 6, 2024","d":603,"l":"1y 7m","k":"Killed by Anthropic","w":"Model deprecation","s":"Anthropic's first commercially available LLM."},"forward-carepods":{"n":"Forward (CarePods)","t":"Startup","o":"2016","c":"November 12, 2024","d":3238,"l":"8y 10m","k":"Killed by itself","w":"Overpromised","x":1,"s":"A primary-care startup that raised $657M on the promise of AI-run doctor's offices, culminating in 'CarePods', self-serve kiosks meant to automate check-ups."},"gpt-4-vision-preview":{"n":"GPT-4 Vision Preview","t":"Model","o":"2023","c":"December 6, 2024","d":396,"l":"1y 1m","k":"Killed by OpenAI","w":"Model consolidation"},"gm-cruise":{"n":"GM Cruise","t":"Startup","o":"2013","c":"December 10, 2024","d":4361,"l":"11y 11m","k":"Killed by General Motors","w":"Parent pulled funding","x":1},"figgs-ai":{"n":"Figgs AI","t":"App","o":"2023","c":"December 30, 2024","d":729,"l":"2y","k":"Killed by inference bills","w":"Unsustainable costs","x":1,"s":"A character-chat platform for role-play and storytelling that reached more than a million users on a free tier."},"google-jamboard":{"n":"Google Jamboard","t":"Hardware","o":"2016","c":"December 31, 2024","d":2989,"l":"8y 2m","k":"Killed by Google","w":"Market irrelevance","s":"Google's $5,000 AI-based collaborative digital whiteboard for enterprise."},"dall-e-2":{"n":"DALL·E 2","t":"Model","o":"2022","c":"February 3, 2025","d":1034,"l":"2y 10m","k":"Killed by OpenAI","w":"Model deprecation"},"google-gemini-1-0-pro":{"n":"Google Gemini 1.0 Pro","t":"Model","o":"2023","c":"February 15, 2025","d":437,"l":"1y 2m","k":"Killed by Google","w":"Model deprecation","s":"Google's first Gemini model."},"google-gemini-1-0-ultra":{"n":"Google Gemini 1.0 Ultra","t":"Model","o":"2024","c":"February 15, 2025","d":373,"l":"1y","k":"Killed by Google","w":"Model deprecation"},"humane-ai-pin":{"n":"Humane AI Pin","t":"Hardware","o":"2024","c":"February 28, 2025","d":323,"l":"10m 23d","k":"Killed by reality","w":"Market rejection","s":"The $699 screenless AI wearable that was supposed to replace smartphones."},"builder-ai":{"n":"Builder.ai","t":"Startup","o":"2016","c":"May 20, 2025","d":3427,"l":"9y 4m","k":"Killed by itself","w":"Fraud & bankruptcy","x":1},"untether-ai":{"n":"Untether AI","t":"Startup","o":"2018","c":"June 5, 2025","d":2712,"l":"7y 5m","k":"Killed by AMD","w":"Acqui-hire","x":1,"s":"A Toronto AI-inference chip startup selling speedAI accelerators and the imAIgine SDK."},"woebot":{"n":"Woebot","t":"App","o":"2017","c":"June 30, 2025","d":2951,"l":"8y 1m","k":"Killed by FDA","w":"Regulatory barriers"},"gpt-4-5-preview":{"n":"GPT-4.5 Preview","t":"Model","o":"2025","c":"July 14, 2025","d":137,"l":"4m 17d","k":"Killed by OpenAI","w":"Model deprecation"},"claude-2":{"n":"Claude 2","t":"Model","o":"2023","c":"July 21, 2025","d":741,"l":"2y","k":"Killed by Anthropic","w":"Model deprecation","s":"Anthropic's second-generation model that introduced 100K context windows."},"claude-3-sonnet":{"n":"Claude 3 Sonnet","t":"Model","o":"2024","c":"July 21, 2025","d":504,"l":"1y 4m","k":"Killed by Anthropic","w":"Model deprecation","s":"The mid-tier model of Anthropic's Claude 3 family, offering a balance of speed and intelligence."},"sourcegraph-cody-free-pro":{"n":"Sourcegraph Cody (Free & Pro)","t":"Service","o":"2023","c":"July 23, 2025","d":756,"l":"2y","k":"Killed by Sourcegraph","w":"Monetization pivot","s":"One of the first serious AI coding assistants, with codebase-aware context that predated most rivals."},"openai-o1-preview":{"n":"OpenAI o1-preview","t":"Model","o":"2024","c":"July 28, 2025","d":319,"l":"10m 19d","k":"Killed by OpenAI","w":"Model deprecation"},"thegist":{"n":"theGist","t":"Startup","o":"2022","c":"September 3, 2025","d":1341,"l":"3y 8m","k":"Killed by itself","w":"No product-market fit","x":1,"s":"An Israeli startup that scanned Slack, email, CRM and analytics to hand each employee a personalised summary of what mattered."},"dot-new-computer":{"n":"Dot (New Computer)","t":"App","o":"2024","c":"October 5, 2025","d":491,"l":"1y 4m","k":"Killed by Its Own Founders","w":"Founder split","s":"A personalized AI companion app from New Computer, co-founded by Sam Whitmore and former Apple designer Jason Yuan, that launched on iOS in June 2024."},"openai-o1-mini":{"n":"OpenAI o1-mini","t":"Model","o":"2024","c":"October 27, 2025","d":410,"l":"1y 1m","k":"Killed by OpenAI","w":"Model deprecation"},"claude-3-5-sonnet":{"n":"Claude 3.5 Sonnet","t":"Model","o":"2024","c":"October 28, 2025","d":495,"l":"1y 4m","k":"Killed by Anthropic","w":"Model deprecation"},"yara-ai":{"n":"Yara AI","t":"Startup","o":"2024","c":"November 28, 2025","d":697,"l":"1y 11m","k":"Killed by its own founder","w":"Safety concerns","x":1,"s":"UK-based AI mental health companion offering CBT-style exercises and conversational support."},"limitless-pendant-rewind-ai":{"n":"Limitless Pendant (Rewind AI)","t":"Hardware","o":"2024","c":"December 5, 2025","d":599,"l":"1y 7m","k":"Killed by Meta","w":"Acquisition"},"playai-playht":{"n":"PlayAI (PlayHT)","t":"Startup","o":"2016","c":"December 31, 2025","d":3652,"l":"10y","k":"Killed by Meta","w":"Acqui-hire","x":1},"claude-3-opus":{"n":"Claude 3 Opus","t":"Model","o":"2024","c":"January 5, 2026","d":672,"l":"1y 10m","k":"Killed by Anthropic","w":"Model deprecation"},"soul-machines":{"n":"Soul Machines","t":"Startup","o":"2016","c":"February 5, 2026","d":3688,"l":"10y 1m","k":"Killed by itself","w":"Funding collapse","x":1},"google-gemini-2-0-flash":{"n":"Google Gemini 2.0 Flash","t":"Model","o":"2024","c":"February 5, 2026","d":421,"l":"1y 1m","k":"Killed by Google","w":"Model deprecation"},"kintsugi-ai":{"n":"Kintsugi AI","t":"Startup","o":"2019","c":"February 11, 2026","d":2598,"l":"7y 1m","k":"Killed by FDA","w":"Regulatory barriers","x":1},"gpt-4o-chatgpt":{"n":"GPT-4o (ChatGPT)","t":"Model","o":"2024","c":"February 13, 2026","d":641,"l":"1y 9m","k":"Killed by OpenAI","w":"Model deprecation","s":"OpenAI's 'omni' multimodal model that processed text, audio, image, and video."},"google-dark-web-report":{"n":"Google Dark Web Report","t":"Service","o":"2023","c":"February 16, 2026","d":961,"l":"2y 7m","k":"Killed by Google","w":"Low utility"},"gpt-4o-api-snapshots":{"n":"GPT-4o (chatgpt-4o-latest API)","t":"Model","o":"2024","c":"February 17, 2026","d":551,"l":"1y 6m","k":"Killed by OpenAI","w":"Model deprecation","s":"chatgpt-4o-latest, the API alias that tracked whichever GPT-4o ChatGPT was running, was removed from the API on February 17, 2026, four days after GPT-4o left ChatGPT; OpenAI pointed developers to gpt-5.1-chat-latest."},"claude-3-7-sonnet":{"n":"Claude 3.7 Sonnet","t":"Model","o":"2025","c":"February 19, 2026","d":360,"l":"1y","k":"Killed by Anthropic","w":"Model deprecation"},"cydoc":{"n":"Cydoc","t":"Startup","o":"2019","c":"February 21, 2026","d":2577,"l":"7y","k":"Killed by Big Tech","w":"Market conditions","s":"A bootstrapped health AI startup that operated for 7 years trying to build clinical AI tools."},"google-gemini-3-pro-preview":{"n":"Google Gemini 3 Pro Preview","t":"Model","o":"2025","c":"March 9, 2026","d":111,"l":"3m 21d","k":"Killed by Google","w":"Model deprecation","s":"Google's flagship Gemini 3 preview release."},"gpt-4o-realtime-preview":{"n":"gpt-4o-realtime-preview","t":"Model","o":"2024","c":"March 26, 2026","d":541,"l":"1y 5m","k":"Killed by OpenAI","w":"Model deprecation"},"weights-gg":{"n":"Weights (weights.gg)","t":"App","o":"2023","c":"March 31, 2026","d":1034,"l":"2y 10m","k":"Killed by OpenAI","w":"Acqui-hire","s":"The community voice-cloning and AI-music platform where thousands of celebrity and character voice models lived."},"yupp-ai":{"n":"Yupp.ai","t":"Startup","o":"2025","c":"March 31, 2026","d":291,"l":"9m 21d","k":"Killed by the market","w":"No product-market fit","s":"A crowdsourced AI-evaluation platform that paid users to compare model outputs, backed by a $33M round led by a16z crypto."},"minimax-api-free-tier":{"n":"MiniMax API Free Tier","t":"Service","o":"2024","c":"April 13, 2026","d":833,"l":"2y 3m","k":"Killed by MiniMax","w":"Monetization pivot","x":1,"s":"Chinese AI lab MiniMax was one of the most generous in offering free API access to developers."},"qwen-code-free-tier":{"n":"Qwen Code Free Tier","t":"Service","o":"2024","c":"April 15, 2026","d":591,"l":"1y 7m","k":"Killed by Alibaba","w":"Monetization pivot"},"openai-for-science":{"n":"OpenAI for Science","t":"Service","o":"2025","c":"April 17, 2026","d":351,"l":"11m 21d","k":"Killed by OpenAI","w":"Strategic pivot","s":"OpenAI's research initiative to apply frontier models to scientific discovery in biology, physics, and materials science."},"openai-sora":{"n":"OpenAI Sora","t":"App","o":"2024","c":"April 26, 2026","d":503,"l":"1y 4m","k":"Killed by OpenAI","w":"Unsustainable costs"},"google-whisk":{"n":"Google Whisk","t":"App","o":"2024","c":"April 30, 2026","d":513,"l":"1y 4m","k":"Killed by Google","w":"Feature absorption"},"google-doppl":{"n":"Google Doppl","t":"App","o":"2025","c":"April 30, 2026","d":308,"l":"10m 8d","k":"Killed by Google","w":"Feature absorption"},"google-project-mariner":{"n":"Google Project Mariner","t":"Service","o":"2025","c":"May 4, 2026","d":488,"l":"1y 4m","k":"Killed by Google","w":"Feature absorption","x":1},"gpt-5-2-gpt-5-3-api-snapshots":{"n":"GPT-5.2 & GPT-5.3 (API Snapshots)","t":"Model","o":"2026","c":"May 8, 2026","d":113,"l":"3m 23d","k":"Killed by OpenAI","w":"Model deprecation"},"openai-realtime-api-beta":{"n":"OpenAI Realtime API (Beta)","t":"Service","o":"2024","c":"May 12, 2026","d":588,"l":"1y 7m","k":"Killed by OpenAI","w":"API consolidation"},"dall-e-3-api-snapshots":{"n":"DALL·E 3 API Snapshots","t":"Model","o":"2023","c":"May 12, 2026","d":936,"l":"2y 6m","k":"Killed by OpenAI","w":"Model consolidation"},"xai-grok-legacy-models":{"n":"xAI Grok Legacy Models","t":"Model","o":"2024","c":"May 15, 2026","d":805,"l":"2y 2m","k":"Killed by xAI","w":"Model deprecation"},"stainless-sdk-generator":{"n":"Stainless SDK Generator","t":"Startup","o":"2022","c":"May 18, 2026","d":1598,"l":"4y 4m","k":"Killed by Anthropic","w":"Strategic acquisition","x":1,"s":"The startup that auto-generated production-ready API SDKs in Python, TypeScript, Go, Java, and Kotlin."},"huxe":{"n":"Huxe","t":"Startup","o":"2024","c":"May 22, 2026","d":598,"l":"1y 7m","k":"Killed by Google / Spotify","w":"Feature absorption","s":"An AI audio app from three former NotebookLM developers that turned a prompt into a podcast, a personalised feed, or a live AI radio station you could interrupt mid-sentence."},"lovo-ai":{"n":"LOVO AI","t":"Startup","o":"2019","c":"May 27, 2026","d":2703,"l":"7y 4m","k":"Killed by itself","w":"Chapter 7 liquidation","x":1},"claude-sonnet-4-opus-4":{"n":"Claude Sonnet 4 & Opus 4","t":"Model","o":"2025","c":"June 15, 2026","d":389,"l":"1y","k":"Killed by Anthropic","w":"Model deprecation"},"gemini-cli-free-consumer-tiers":{"n":"Gemini CLI (Free & Consumer Tiers)","t":"Service","o":"2025","c":"June 18, 2026","d":358,"l":"11m 28d","k":"Killed by Google","w":"Strategic consolidation"},"wsup-ai":{"n":"Wsup AI","t":"App","o":"2024","c":"June 19, 2026","d":595,"l":"1y 7m","k":"Killed by itself","w":"Companion market squeeze"},"google-imagen-vertex-ai":{"n":"Google Imagen (Vertex AI)","t":"Model","o":"2023","c":"June 24, 2026","d":1113,"l":"3y","k":"Killed by Google","w":"Model consolidation"},"meta-ai-instagram-mention-images":{"n":"Meta AI Instagram @-Mention Images","t":"Service","o":"2026","c":"July 10, 2026","d":3,"l":"3d","k":"Killed by Meta","w":"Public backlash"},"tv-time":{"n":"TV Time","t":"App","o":"2011","c":"July 15, 2026","d":5431,"l":"14y 10m","k":"Killed by its own parent company","w":"AI pivot","s":"The beloved TV-tracking app used by millions to log episodes and get recommendations for 15 years."},"doubao-qwen-ai-agent-builders":{"n":"Doubao & Qwen AI Agent Builders","t":"Service","o":"2024","c":"July 15, 2026","d":805,"l":"2y 2m","k":"Killed by Chinese Government","w":"Regulatory action"},"relay-app":{"n":"Relay.app","t":"Startup","o":"2021","c":"July 16, 2026","d":2022,"l":"5y 6m","k":"Killed by Google","w":"Acqui-hire","x":1},"groq-qwen3-32b-llama-4-scout":{"n":"Groq Qwen3-32B & Llama 4 Scout","t":"Model","o":"2025","c":"July 17, 2026","d":468,"l":"1y 3m","k":"Killed by Groq","w":"Catalog pruning"},"openai-operator-cua-preview":{"n":"OpenAI Operator (CUA Preview)","t":"Service","o":"2025","c":"July 23, 2026","d":546,"l":"1y 6m","k":"Killed by OpenAI","w":"Model deprecation"},"deepseek-deepseek-chat-deepseek-reasoner":{"n":"DeepSeek deepseek-chat & deepseek-reasoner","t":"Model","o":"2025","c":"July 24, 2026","d":550,"l":"1y 6m","k":"Killed by DeepSeek","w":"Renamed to death","s":"The two API names the entire January 2025 DeepSeek boom was written against."},"github-models":{"n":"GitHub Models","t":"Service","o":"2024","c":"July 30, 2026","d":728,"l":"2y","k":"Killed by GitHub","w":"Strategic consolidation","s":"GitHub's free multi-model playground and inference API: Llama 3.1, GPT-4o, Cohere Command and Mistral Large, all callable with just a GitHub token."},"amazon-bedrock-agents-classic":{"n":"Amazon Bedrock Agents (Classic)","t":"Service","o":"2023","c":"July 30, 2026","d":975,"l":"2y 8m","k":"Killed by AWS","w":"Maintenance mode"},"google-earth-ai-image-generation":{"n":"Google Earth AI Image Generation","t":"Service","o":"2026","c":"July 31, 2026","d":1,"l":"1d","k":"Killed by Google","w":"Public backlash"},"reforged-labs":{"n":"Reforged Labs","t":"Startup","o":"2023","c":"July 31, 2026","d":1307,"l":"3y 7m","k":"Killed by foundation models","w":"Feature absorption","x":1},"mistral-magistral":{"n":"Mistral Magistral","t":"Model","o":"2025","c":"July 31, 2026","d":416,"l":"1y 1m","k":"Killed by Mistral","w":"Category collapse"},"claude-opus-4-1":{"n":"Claude Opus 4.1","t":"Model","o":"2025","c":"August 5, 2026","d":365,"l":"1y","k":"Killed by Anthropic","w":"Scheduled retirement"},"openai-atlas":{"n":"OpenAI Atlas","t":"App","o":"2025","c":"August 9, 2026","d":292,"l":"9m 22d","k":"Killed by OpenAI","w":"Strategic retreat"},"microsoft-mai-image-2-mai-image-2e":{"n":"Microsoft MAI-Image-2 & MAI-Image-2e","t":"Model","o":"2026","c":"August 15, 2026","d":176,"l":"5m 26d","k":"Killed by Microsoft","w":"Model upgrade"},"groq-llama-3-1-8b-instant-llama-3-3-70b-versatile":{"n":"Groq Llama 3.1 8B Instant & Llama 3.3 70B Versatile","t":"Model","o":"2024","c":"August 16, 2026","d":754,"l":"2y","k":"Killed by Groq","w":"Catalog pruning","s":"The second half of Groq's two-stage catalog cull, after Qwen3-32B and Llama 4 Scout went in July."},"anthropic-legacy-workbench":{"n":"Anthropic Legacy Workbench","t":"Service","o":"2023","c":"August 17, 2026","d":1133,"l":"3y 1m","k":"Killed by Anthropic","w":"Replaced by Playground"},"google-imagen-4-0-gemini-api":{"n":"Google Imagen 4.0 (Gemini API)","t":"Model","o":"2025","c":"August 17, 2026","d":419,"l":"1y 1m","k":"Killed by Google","w":"Model consolidation"},"microsoft-copilot-groups-podcasts-deep-research":{"n":"Microsoft Copilot Groups, Podcasts & Deep Research","t":"Service","o":"2025","c":"August 18, 2026","d":501,"l":"1y 4m","k":"Killed by Microsoft","w":"Product cleanup"},"hereafter-ai":{"n":"HereAfter AI","t":"Startup","o":"2021","c":"August 18, 2026","d":1736,"l":"4y 9m","k":"Killed by itself","w":"Wind-down"},"cohere-command-r-command-r-on-amazon-bedrock":{"n":"Cohere Command R & Command R+ on Amazon Bedrock","t":"Model","o":"2024","c":"August 19, 2026","d":841,"l":"2y 3m","k":"Killed by AWS","w":"Model deprecation"},"claude-3-haiku-on-google-cloud":{"n":"Claude 3 Haiku on Google Cloud","t":"Model","o":"2024","c":"August 23, 2026","d":866,"l":"2y 4m","k":"Killed by Google Cloud","w":"Partner retirement"},"openai-assistants-api":{"n":"OpenAI Assistants API","t":"Service","o":"2023","c":"August 26, 2026","d":1024,"l":"2y 9m","k":"Killed by OpenAI","w":"Replaced by Responses API"},"microsoft-edge-real-time-video-translation":{"n":"Microsoft Edge Real-Time Video Translation","t":"Service","o":"2025","c":"August 27, 2026","d":329,"l":"10m 29d","k":"Killed by Microsoft","w":"Product cleanup"},"dall-e-gpt-in-chatgpt":{"n":"DALL·E GPT (in ChatGPT)","t":"App","o":"2023","c":"August 30, 2026","d":1028,"l":"2y 9m","k":"Killed by OpenAI","w":"Brand retired"},"gemini-robotics-er-1-6-preview":{"n":"Gemini Robotics-ER 1.6 Preview","t":"Model","o":"2026","c":"August 31, 2026","d":139,"l":"4m 19d","k":"Killed by Google","w":"Model upgrade"},"mistral-medium-3-3-1":{"n":"Mistral Medium 3 & 3.1","t":"Model","o":"2025","c":"August 31, 2026","d":481,"l":"1y 3m","k":"Killed by Mistral","w":"Model upgrade"},"flowise":{"n":"Flowise","t":"Startup","o":"2023","c":"August 31, 2026","d":1279,"l":"3y 6m","k":"Killed by AI coding agents","w":"Coding agents","s":"The open-source drag-and-drop LLM builder with 55,000 GitHub stars, which Workday bought in August 2025, froze feature development on July 29, 2026, archived the repository on August 13 and declared end of life on August 31."},"rilo":{"n":"Rilo","t":"Startup","o":"2025","c":"September 2, 2026","d":609,"l":"1y 8m","k":"Killed by Adobe","w":"Acqui-hire","x":1},"trucksmarter-dispatch":{"n":"TruckSmarter Dispatch","t":"App","o":"2025","c":"September 4, 2026","d":368,"l":"1y","k":"Killed by Undisclosed Acquirer","w":"Acquisition","s":"TruckSmarter ran a free load board used by more than 500,000 carriers."},"google-assistant-on-mobile":{"n":"Google Assistant (on Mobile)","t":"App","o":"2016","c":"September 4, 2026","d":3761,"l":"10y 3m","k":"Killed by Google Gemini","w":"Replaced by AI"},"mai-code-1-flash-github-copilot":{"n":"MAI-Code-1-Flash (GitHub Copilot)","t":"Model","o":"2026","c":"September 10, 2026","d":100,"l":"3m 10d","k":"Killed by GitHub / Microsoft","w":"Model upgrade"},"excel-copilot-function":{"n":"Excel =COPILOT() Function","t":"Service","o":"2025","c":"September 14, 2026","d":392,"l":"1y","k":"Killed by Microsoft","w":"Feature absorption"},"amazon-nova-premier-nova-sonic":{"n":"Amazon Nova Premier & Nova Sonic","t":"Model","o":"2024","c":"September 14, 2026","d":650,"l":"1y 9m","k":"Killed by Amazon","w":"Model upgrade"},"mai-transcribe-1-microsoft-foundry":{"n":"MAI-Transcribe-1 (Microsoft Foundry)","t":"Model","o":"2026","c":"September 15, 2026","d":235,"l":"7m 25d","k":"Killed by Microsoft","w":"Model upgrade","s":"Microsoft's first-party speech model, version 2026-01-23, retired from Foundry on September 15 at less than eight months old, replaced by MAI-Transcribe-1.5."},"notion-mail":{"n":"Notion Mail","t":"App","o":"2025","c":"September 22, 2026","d":525,"l":"1y 5m","k":"Killed by Notion","w":"Replaced by AI"},"rabbit-r1":{"n":"Rabbit R1","t":"Hardware","o":"2024","c":"September 22, 2026","d":882,"l":"2y 5m","k":"Killed by reality","w":"Market rejection"},"perplexity-sonar-chat-completions-api":{"n":"Perplexity Sonar Chat Completions API","t":"Service","o":"2025","c":"September 27, 2026","d":614,"l":"1y 8m","k":"Killed by Perplexity","w":"API consolidation"},"reve-ai-image-generation":{"n":"Reve AI Image Generation","t":"Service","o":"2025","c":"September 27, 2026","d":552,"l":"1y 6m","k":"Killed by OpenAI","w":"Acqui-hired"},"google-mixboard":{"n":"Google Mixboard","t":"App","o":"2025","c":"September 28, 2026","d":370,"l":"1y","k":"Killed by Google","w":"Product cleanup"},"openai-davinci-002-babbage-002-gpt-3-5-turbo-instruct":{"n":"OpenAI davinci-002, babbage-002 & gpt-3.5-turbo-instruct","t":"Model","o":"2023","c":"September 28, 2026","d":1133,"l":"3y 1m","k":"Killed by OpenAI","w":"Model upgrade"},"microsoft-copilot-labs":{"n":"Microsoft Copilot Labs","t":"Service","o":"2024","c":"September 29, 2026","d":728,"l":"2y","k":"Killed by Microsoft","w":"Strategic consolidation"},"mistral-ocr-4-0":{"n":"Mistral OCR 4.0","t":"Model","o":"2026","c":"September 30, 2026","d":99,"l":"3m 9d","k":"Killed by Mistral","w":"Model upgrade"},"appsmith-ai":{"n":"Appsmith AI","t":"Service","o":"2024","c":"September 30, 2026","d":988,"l":"2y 8m","k":"Killed by Appsmith","w":"Unsustainable costs","s":"The low-code platform's managed AI datasource, merged in January 2024, which ran on model credentials Appsmith paid for."},"mistral-leanstral-1-5":{"n":"Mistral Leanstral 1.5","t":"Model","o":"2026","c":"September 30, 2026","d":92,"l":"3m 2d","k":"Killed by Mistral","w":"Model deprecation"},"amazon-mechanical-turk":{"n":"Amazon Mechanical Turk","t":"Service","o":"2005","c":"September 30, 2026","d":7637,"l":"20y 11m","k":"Killed by Amazon","w":"Replaced by AI"},"amazon-nova-canvas-nova-reel":{"n":"Amazon Nova Canvas & Nova Reel","t":"Model","o":"2024","c":"September 30, 2026","d":666,"l":"1y 10m","k":"Killed by Amazon","w":"Model deprecation"},"kimi-k2-7-code-github-copilot-microsoft-foundry":{"n":"Kimi K2.7 Code (GitHub Copilot & Microsoft Foundry)","t":"Model","o":"2026","c":"October 2, 2026","d":93,"l":"3m 3d","k":"Killed by GitHub / Microsoft","w":"Partner retirement"},"pico-css":{"n":"Pico CSS","t":"Service","o":"2019","c":"October 4, 2026","d":2489,"l":"6y 9m","k":"Killed by AI coding agents","w":"Coding agents"},"gemini-api-antigravity-agent-05-2026-preview":{"n":"Gemini API Antigravity Agent (05-2026 preview)","t":"Model","o":"2026","c":"October 5, 2026","d":139,"l":"4m 19d","k":"Killed by Google","w":"Model upgrade"},"amazon-lookout-for-equipment":{"n":"Amazon Lookout for Equipment","t":"Service","o":"2021","c":"October 7, 2026","d":2008,"l":"5y 6m","k":"Killed by AWS","w":"Product cleanup"},"gemini-flash-pro-for-free-users":{"n":"Gemini Flash & Pro for Free Users","t":"Service","o":"2024","c":"October 9, 2026","d":974,"l":"2y 8m","k":"Killed by Google","w":"Monetization pivot"},"gpt-5-5-in-chatgpt-codex":{"n":"GPT-5.5 in ChatGPT & Codex","t":"Model","o":"2026","c":"October 14, 2026","d":174,"l":"5m 24d","k":"Killed by OpenAI","w":"Model upgrade","s":"OpenAI's April 23 flagship left ChatGPT, ChatGPT Work and Codex on every plan on October 14, 174 days after launch."},"opaque-systems":{"n":"Opaque Systems","t":"Startup","o":"2021","c":"October 19, 2026","d":2117,"l":"5y 9m","k":"Killed by Anthropic","w":"Acqui-hire","x":1},"gemini-2-5-pro-flash-flash-lite-vertex-ai":{"n":"Gemini 2.5 Pro, Flash & Flash-Lite (Vertex AI)","t":"Model","o":"2025","c":"October 20, 2026","d":490,"l":"1y 4m","k":"Killed by Google","w":"Model deprecation"},"vertex-ai-open-model-maas-16-models":{"n":"Vertex AI Open-Model MaaS (16 models)","t":"Service","o":"2024","c":"October 21, 2026","d":684,"l":"1y 10m","k":"Killed by Google Cloud","w":"Catalog pruning"},"gemini-omni-flash-preview-veo-3-1-previews":{"n":"Gemini Omni Flash Preview & Veo 3.1 Previews","t":"Model","o":"2025","c":"October 22, 2026","d":372,"l":"1y","k":"Killed by Google","w":"Model upgrade"},"openai-gpt-4-turbo-o1-o1-pro-o3-mini-o4-mini-api":{"n":"OpenAI GPT-4 Turbo, o1, o1-pro, o3-mini & o4-mini (API)","t":"Model","o":"2023","c":"October 23, 2026","d":1082,"l":"2y 11m","k":"Killed by OpenAI","w":"Model deprecation"},"gemini-deep-research-pro-preview-12-2025":{"n":"Gemini Deep Research Pro Preview (12-2025)","t":"Model","o":"2025","c":"October 23, 2026","d":316,"l":"10m 16d","k":"Killed by Google","w":"Model upgrade"},"openai-gpt-3-5-turbo":{"n":"OpenAI GPT-3.5 Turbo","t":"Model","o":"2022","c":"October 23, 2026","d":1423,"l":"3y 10m","k":"Killed by OpenAI","w":"Model deprecation"},"gpt-4-original":{"n":"GPT-4 (Original)","t":"Model","o":"2023","c":"October 23, 2026","d":1319,"l":"3y 7m","k":"Killed by OpenAI","w":"Model deprecation"},"xai-grok-imagine-image-quality":{"n":"xAI Grok Imagine Image Quality","t":"Model","o":"2026","c":"November 2, 2026","d":180,"l":"6m","k":"Killed by xAI","w":"Model upgrade","s":"The Grok Imagine API's Quality Mode launched for enterprise developers on May 6, 2026, and xAI retired the grok-imagine-image-quality model 180 days later, on November 2, after 60 days' notice."},"ollie":{"n":"Ollie","t":"Startup","o":"2026","c":"November 6, 2026","d":157,"l":"5m 7d","k":"Killed by the market","w":"Funding collapse"},"vellum-personal-assistant-cloud":{"n":"Vellum Personal Assistant (cloud)","t":"Service","o":"2026","c":"November 7, 2026","d":184,"l":"6m 4d","k":"Killed by the market","w":"No product-market fit"},"claude-opus-5-gpt-5-6-terra-github-copilot":{"n":"Claude Opus 5 & GPT-5.6 Terra (GitHub Copilot)","t":"Model","o":"2026","c":"November 16, 2026","d":130,"l":"4m 10d","k":"Killed by GitHub / Microsoft","w":"Model upgrade","s":"GitHub removed both models from every Copilot surface (Chat, inline edits, ask and agent modes, code completions) on November 16, 2026, after a month's notice."},"google-opal":{"n":"Google Opal","t":"App","o":"2025","c":"November 17, 2026","d":481,"l":"1y 3m","k":"Killed by Google","w":"Feature absorption"},"azure-openai-o1-o3-o3-pro-o4-mini":{"n":"Azure OpenAI o1, o3, o3-pro & o4-mini","t":"Model","o":"2024","c":"November 19, 2026","d":702,"l":"1y 11m","k":"Killed by Microsoft","w":"Model consolidation","s":"Microsoft retired seven OpenAI reasoning models from Azure on November 19, 2026: o1, o1-pro, o3, o3-deep-research, o3-mini, o3-pro and o4-mini."},"gemini-3-6-flash-vertex-ai":{"n":"Gemini 3.6 Flash (Vertex AI)","t":"Model","o":"2026","c":"November 19, 2026","d":121,"l":"4m 1d","k":"Killed by Google","w":"Model upgrade"},"vertex-ai-extensions":{"n":"Vertex AI Extensions","t":"Service","o":"2023","c":"November 26, 2026","d":1185,"l":"3y 3m","k":"Killed by Google Cloud","w":"Strategic consolidation"},"ai21-jamba-1-5-amazon-bedrock":{"n":"AI21 Jamba 1.5 Large & Mini on Amazon Bedrock","t":"Model","o":"2024","c":"November 26, 2026","d":794,"l":"2y 2m","k":"Killed by AWS","w":"Catalog pruning"},"claude-sonnet-4-5-claude-api":{"n":"Claude Sonnet 4.5 (Claude API)","t":"Model","o":"2025","c":"November 30, 2026","d":427,"l":"1y 2m","k":"Killed by Anthropic","w":"Model upgrade","s":"Anthropic's September 2025 coding model, billed at launch as the best in the world for agents and computer use."},"openai-agent-builder-evals-prompts":{"n":"OpenAI Agent Builder, Evals & Reusable Prompts","t":"Service","o":"2025","c":"November 30, 2026","d":420,"l":"1y 1m","k":"Killed by OpenAI","w":"Product cleanup"},"mozilla-solo":{"n":"Mozilla Solo","t":"Service","o":"2023","c":"November 30, 2026","d":1084,"l":"2y 11m","k":"Killed by Mozilla","w":"Product cleanup"},"gemini-omni-1-1-flash":{"n":"Gemini Omni 1.1 Flash","t":"Model","o":"2026","c":"December 3, 2026","d":98,"l":"3m 8d","k":"Killed by Google","w":"Model upgrade","s":"Google's generally available Omni video model lasted 98 days on the Gemini API."},"openai-gpt-5-o3-o3-pro-api":{"n":"OpenAI GPT-5, o3 & o3-pro (API)","t":"Model","o":"2025","c":"December 11, 2026","d":491,"l":"1y 4m","k":"Killed by OpenAI","w":"Model deprecation","s":"The original GPT-5 launch snapshots (gpt-5-2025-08-07 and its mini, nano and pro siblings) were shut down in the OpenAI API on December 11, 2026, along with o3 and o3-pro."},"chatgpt-custom-gpts":{"n":"ChatGPT Custom GPTs","t":"App","o":"2023","c":"December 11, 2026","d":1131,"l":"3y 1m","k":"Killed by OpenAI","w":"Product evolution"},"chatgpt-standard-advanced-voice":{"n":"ChatGPT Standard & Advanced Voice","t":"App","o":"2023","c":"December 11, 2026","d":1173,"l":"3y 2m","k":"Killed by OpenAI","w":"Product evolution"},"anything-ai-app-builder":{"n":"Anything (AI App Builder)","t":"Startup","o":"2025","c":"December 11, 2026","d":490,"l":"1y 4m","k":"Killed by Anything","w":"Strategic pivot"},"openai-self-serve-fine-tuning":{"n":"OpenAI Self-Serve Fine-tuning","t":"Service","o":"2021","c":"December 15, 2026","d":1827,"l":"5y","k":"Killed by OpenAI","w":"Product cleanup"},"gemini-4-argon":{"n":"Gemini 4 Argon","t":"Model","o":"2026","c":"December 15, 2026","d":63,"l":"2m 3d","k":"Killed by Google","w":"Model consolidation","s":"Google made Gemini 4 Argon generally available on October 13, 2026 as 'our most capable model built for complex coding, agentic, math, and science tasks'."},"lyria-realtime-live-music-api":{"n":"Lyria RealTime & Live Music API","t":"Model","o":"2025","c":"December 15, 2026","d":574,"l":"1y 6m","k":"Killed by Google","w":"Product cleanup"}},"days":{"2026-12-20":{"n":1,"d":"December 20, 2026","s":["forward-carepods","claude-2","yara-ai","minimax-api-free-tier","appsmith-ai"]},"2026-12-21":{"n":2,"d":"December 21, 2026","s":["argo-ai","bing-chat","google-gemini-1-0-pro","github-models","xai-grok-imagine-image-quality"]},"2026-12-22":{"n":3,"d":"December 22, 2026","s":["midjourney-free-tier","untether-ai","gpt-4o-chatgpt","tv-time","gpt-5-5-in-chatgpt-codex"]},"2026-12-23":{"n":4,"d":"December 23, 2026","s":["microsoft-tay","microsoft-cortana","claude-1","yupp-ai","azure-openai-o1-o3-o3-pro-o4-mini"]},"2026-12-24":{"n":5,"d":"December 24, 2026","s":["google-bard","figgs-ai","gpt-4o-api-snapshots","huxe","claude-opus-5-gpt-5-6-terra-github-copilot"]},"2026-12-25":{"n":6,"d":"December 25, 2026","s":["neeva","mcdonald-s-ai-drive-thru-ibm","google-gemini-3-pro-preview","flowise","openai-gpt-5-o3-o3-pro-api"]},"2026-12-26":{"n":7,"d":"December 26, 2026","s":["google-jamboard","thegist","weights-gg","deepseek-deepseek-chat-deepseek-reasoner","gemini-omni-1-1-flash"]},"2026-12-27":{"n":8,"d":"December 27, 2026","s":["openai-v1-edits-endpoint","claude-3-sonnet","cydoc","trucksmarter-dispatch","gemini-4-argon"]},"2026-12-28":{"n":9,"d":"December 28, 2026","s":["inflection-ai-pi","sourcegraph-cody-free-pro","stainless-sdk-generator","groq-llama-3-1-8b-instant-llama-3-3-70b-versatile","claude-sonnet-4-5-claude-api"]},"2026-12-29":{"n":10,"d":"December 29, 2026","s":["openai-ai-text-classifier","humane-ai-pin","dot-new-computer","openai-for-science","mai-transcribe-1-microsoft-foundry"]}}}</script>
+    <script>
+    (function () {
+      'use strict';
+      var DATA = JSON.parse(document.getElementById('play-data').textContent), G = DATA.graves, KEY = 'kbai-play', TRIES = 3;
+      var $ = function (id) { return document.getElementById(id); };
+      var ORD = ['1st', '2nd', '3rd', '4th', '5th'];
+      function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+      function track(name, p) { if (window.gtag) gtag('event', name, p || {}); }
+      function count(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
+
+      // ----- saved progress: written only once a game is under way, and never sent anywhere -----
+      function blank() { return { met: [], days: {}, solved: 0, best: 0 }; }
+      function clean(o) {
+        var b = blank();
+        if (!o || typeof o !== 'object') return b;
+        if (Array.isArray(o.met)) b.met = o.met.filter(function (s) { return typeof s === 'string'; });
+        if (o.days && typeof o.days === 'object' && !Array.isArray(o.days)) b.days = o.days;
+        b.solved = o.solved > 0 ? Math.floor(o.solved) : 0; b.best = o.best > 0 ? Math.floor(o.best) : 0;
+        return b;
+      }
+      var memory = blank();
+      function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return memory; } }
+      function update(fn) {   // read again first, so a second tab does not overwrite this one
+        var s = load(); fn(s); memory = s;
+        try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+        drawYard();
+      }
+      function meet(s, slugs) { slugs.forEach(function (x) { if (s.met.indexOf(x) < 0) s.met.push(x); }); }
+
+      // ----- graves met -----
+      var ALL = Object.keys(G);   // in order of death
+      var RANKS = [[1, 'Undertaker'], [.75, 'Sexton'], [.5, 'Gravedigger'], [.25, 'Pallbearer'], [.1, 'Mourner'], [0, 'Visitor']];
+      function drawYard() {
+        var s = load(), met = ALL.filter(function (x) { return s.met.indexOf(x) >= 0; }), n = met.length;
+        $('met').hidden = !n;
+        if (!n) return;
+        var at = RANKS.findIndex(function (r) { return n / ALL.length >= r[0]; }), up = RANKS[at - 1];
+        $('met-line').textContent = n + ' of ' + ALL.length + '. Your rank: ' + RANKS[at][1] + '.' +
+          (up ? ' ' + up[1] + ' comes at ' + Math.ceil(up[0] * ALL.length) + '.' : ' You have met them all.') +
+          (s.solved ? ' Daily burials solved: ' + s.solved + '.' : '');
+        var last = $('met-last'); last.textContent = 'Last met: ';
+        s.met.filter(function (x) { return G[x]; }).slice(-3).reverse().forEach(function (x, i) { var a = el('a', '', G[x].n); a.href = '/dead/' + x + '/'; if (i) last.append(', '); last.append(a); });
+        var yard = $('yard'); yard.textContent = '';
+        ALL.forEach(function (x) {
+          var li = el('li');
+          if (s.met.indexOf(x) >= 0) { var a = el('a'); a.href = '/dead/' + x + '/'; a.title = G[x].n; a.setAttribute('aria-label', G[x].n); li.appendChild(a); }
+          else { li.setAttribute('aria-hidden', 'true'); li.appendChild(el('span')); }
+          yard.appendChild(li);
+        });
+      }
+
+      // ----- the daily burial -----
+      function localDay() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+      function pickDay() { var t = localDay(), k = Object.keys(DATA.days).sort(); return DATA.days[t] ? t : t < k[0] ? k[0] : k[k.length - 1]; }
+      var day = pickDay(), P = DATA.days[day], answer = P.s, shown = shuffle(answer.slice(), seeded(P.n));
+      var order = [], tries = [], over = false, saved = load().days[day];
+      if (saved) adopt(saved);
+      function adopt(d) {   // take over guesses saved earlier or in another tab; true if there were more of them
+        if (!d || !Array.isArray(d.t) || d.a !== answer.join()) return false;
+        var t = d.t.filter(function (x) { return Array.isArray(x) && x.length === 5; }).slice(0, TRIES);
+        if (t.length <= tries.length) return false;
+        tries = t; return true;
+      }
+
+      function seeded(n) { var a = n * 2654435761 >>> 0; return function () { a = a + 0x6D2B79F5 >>> 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+      function shuffle(a, rnd) { var sorted = a.join(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } if (a.join() === sorted) a.push(a.shift()); return a; }
+      function right(t) { return t.map(function (x, i) { return x === answer[i]; }); }
+      function won() { return tries.length > 0 && right(tries[tries.length - 1]).every(Boolean); }
+      function locked(i) { return tries.some(function (t) { return t[i] === answer[i]; }); }
+
+      function startOrder() { order = answer.map(function (x, i) { return locked(i) ? x : null; }); }
+      function drawPlots(focus) {
+        var ul = $('plots'); ul.textContent = '';
+        shown.forEach(function (x) {
+          var at = order.indexOf(x), lock = at >= 0 && locked(at), g = G[x], li = el('li'), b = el('button', 'plot' + (lock ? ' locked' : at >= 0 ? ' set' : ''));
+          b.type = 'button'; b.dataset.s = x;
+          var slot = el('span', 'slot', at >= 0 ? String(at + 1) : ''); slot.setAttribute('aria-hidden', 'true');
+          var mid = el('span'); mid.appendChild(el('b', '', g.n)); mid.appendChild(el('small', '', g.t + ' \u00b7 launched ' + g.o + ' \u00b7 ' + g.k.charAt(0).toLowerCase() + g.k.slice(1)));
+          var not = []; tries.forEach(function (t) { var i = t.indexOf(x); if (t[i] !== answer[i] && not.indexOf(ORD[i]) < 0) not.push(ORD[i]); });
+          var note = el('span', 'note', lock ? '\u2713 ' + ORD[at] + ', correct' : not.length ? 'Not ' + not.join(' or ') : '');
+          b.append(slot, mid, note);
+          if (at >= 0 && !lock) b.appendChild(el('span', 'sr-only', 'Marked ' + ORD[at] + ' to die'));
+          if (lock) b.setAttribute('aria-disabled', 'true'); else b.setAttribute('aria-pressed', String(at >= 0));
+          li.appendChild(b); ul.appendChild(li);
+          if (focus === x) b.focus({ preventScroll: true });
+        });
+        $('check').setAttribute('aria-disabled', String(order.indexOf(null) >= 0));
+      }
+      function drawDaily() {
+        $('daily').hidden = false;
+        $('daily-h').textContent = 'Burial #' + P.n + ', ' + P.d;
+        over = won() || tries.length >= TRIES;
+        $('plots').hidden = $('daily-bar').hidden = over; $('daily-result').hidden = !over;
+        if (!over) { startOrder(); drawPlots(); return; }
+        $('daily-end').textContent = won() ? (tries.length === 1 ? 'Buried in one try.' : 'Buried in ' + tries.length + ' tries.') : 'Out of tries. This is the order.';
+        var r = $('daily-rows'); r.textContent = '';
+        grid().forEach(function (line, i) { if (i) r.appendChild(el('br')); r.appendChild(document.createTextNode(line)); });
+        r.setAttribute('aria-label', tries.map(function (t, i) { return 'Try ' + (i + 1) + ': ' + right(t).filter(Boolean).length + ' of 5 in the right place'; }).join('. '));
+        var nx = $('daily-next'); nx.textContent = '';
+        if (pickDay() !== day) { var go = el('button', 'btn', 'Play the new burial'); go.type = 'button'; go.onclick = function () { location.reload(); }; nx.appendChild(go); }
+        else nx.textContent = 'The next burial opens at midnight, your time.';
+        var ol = $('daily-reveal'); ol.textContent = '';
+        answer.forEach(function (x) {
+          var g = G[x], li = el('li'), top = el('p', 'past-name'), a = el('a', '', g.n); a.href = '/dead/' + x + '/';
+          top.append(a, el('span', '', 'died ' + g.c)); li.appendChild(top);
+          li.appendChild(el('p', '', g.s + ' ' + g.k + ' after ' + g.l + '.')); ol.appendChild(li);
+        });
+      }
+      function grid() { return tries.map(function (t) { return right(t).map(function (ok) { return ok ? '\ud83e\udea6' : '\u2b1b'; }).join(''); }); }
+
+      $('plots').addEventListener('click', function (e) {
+        var b = e.target.closest('.plot'); if (!b || over) return;
+        var x = b.dataset.s, at = order.indexOf(x);
+        if (at >= 0 && locked(at)) return;
+        if (at >= 0) order[at] = null; else { var free = order.indexOf(null); if (free < 0) return; order[free] = x; }
+        $('daily-msg').textContent = '';
+        drawPlots(x);
+      });
+      $('reset').addEventListener('click', function () { startOrder(); $('daily-msg').textContent = ''; drawPlots(); });
+      $('check').addEventListener('click', function () {
+        if (over) return;
+        if (adopt(load().days[day])) { drawDaily(); $('daily-msg').textContent = 'Updated with your guesses from another tab.'; return; }
+        if (order.indexOf(null) >= 0) { $('daily-msg').textContent = 'Number all five first. ' + order.filter(function (x) { return !x; }).length + ' to go.'; return; }
+        if (tries.some(function (t) { return t.join() === order.join(); })) { $('daily-msg').textContent = 'You already tried that order.'; return; }
+        tries.push(order.slice());
+        var win = won(), end = win || tries.length >= TRIES;
+        if (tries.length === 1) track('play_start', { game: 'daily' });
+        update(function (s) {
+          Object.keys(s.days).sort().slice(0, -6).forEach(function (k) { if (k !== day) delete s.days[k]; });
+          var was = s.days[day] && s.days[day].done;
+          s.days[day] = { a: answer.join(), t: tries, done: was || (end ? 1 : 0) };
+          if (end) { meet(s, answer); if (win && !was) s.solved++; }
+        });
+        drawDaily();
+        if (end) {
+          $('daily-msg').textContent = '';
+          $('daily-end').focus({ preventScroll: true });
+          $('daily').scrollIntoView({ block: 'start' });
+          track('play_daily_done', { won: win ? 1 : 0, tries: tries.length, puzzle: P.n });
+        } else {
+          var ok = right(tries[tries.length - 1]).filter(Boolean).length;
+          $('daily-msg').textContent = ok + ' of 5 in the right place. ' + (TRIES - tries.length === 1 ? 'Last try.' : count(TRIES - tries.length, 'try').replace('trys', 'tries') + ' left.');
+        }
+      });
+      $('share').addEventListener('click', function () {
+        var text = 'Killed by AI, daily burial #' + P.n + ': ' + (won() ? tries.length : 'X') + '/' + TRIES + '\n' + grid().join('\n'), url = 'https://killedbyai.net/play/';
+        track('play_share', { puzzle: P.n });
+        var copy = function () {
+          (navigator.clipboard ? navigator.clipboard.writeText(text + '\n' + url) : Promise.reject()).then(
+            function () { $('share-msg').textContent = 'Copied. Paste it anywhere.'; },
+            function () { $('share-msg').textContent = 'Your browser blocked copying.'; });
+        };
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: text + '\n' + url }).catch(function (e) { if (e.name !== 'AbortError') copy(); });
+        else copy();
+      });
+
+      // ----- the lifespan run -----
+      var LIVES = ALL.filter(function (x) { return !G[x].x; }), pair = [], run = 0, used = [], answered = false;
+      function open(x) { return over || answer.indexOf(x) < 0; }   // the run must not give away today's order
+      function clear(a, b) { var hi = Math.max(G[a].d, G[b].d), diff = Math.abs(G[a].d - G[b].d); return diff >= 90 && diff >= hi * .25; }   // no coin-flip pairs
+      function draw(not) {
+        var fits = LIVES.filter(function (x) { return x !== not && open(x) && (!not || clear(x, not)); });
+        var fresh = fits.filter(function (x) { return used.indexOf(x) < 0; });
+        if (fresh.length) fits = fresh;
+        var x = fits[Math.floor(Math.random() * fits.length)]; used.push(x); return x;
+      }
+      function deal(keep) { var a = keep || draw(); pair = [a, draw(a)]; answered = false; drawRun(); }
+      function longer() { return G[pair[0]].d > G[pair[1]].d ? pair[0] : pair[1]; }
+      function drawRun() {
+        $('run').hidden = false;
+        var duel = $('duel'); duel.textContent = '';
+        pair.forEach(function (x) {
+          var g = G[x], b = el('button', 'side' + (answered && x === longer() ? ' longer' : '')); b.type = 'button'; b.dataset.s = x;
+          b.append(el('b', '', g.n), el('small', '', g.t + ' \u00b7 ' + g.k.charAt(0).toLowerCase() + g.k.slice(1)));
+          if (answered) { b.setAttribute('aria-disabled', 'true'); var l = el('span', 'life'); l.append(el('strong', '', (x === longer() ? '\u2713 ' : '') + g.l), document.createTextNode('Died ' + g.c)); b.appendChild(l); }
+          duel.appendChild(b);
+        });
+        $('score').textContent = '';
+        $('score').append('Run: ', el('b', '', String(run)), ' \u00b7 Best: ', el('b', '', String(load().best)));
+      }
+      $('duel').addEventListener('click', function (e) {
+        var b = e.target.closest('.side'); if (!b || answered) return;
+        answered = true;
+        var ok = b.dataset.s === longer(), other = pair[pair[0] === longer() ? 1 : 0];
+        if (ok) { run++; if (run === 1) track('play_start', { game: 'lifespan' }); } else track('play_run_over', { score: run });
+        update(function (s) { meet(s, pair); if (run > s.best) s.best = run; });
+        drawRun();
+        var link = function (x) { var a = el('a', '', G[x].n); a.href = '/dead/' + x + '/'; return a; }, m = $('run-msg'); m.textContent = '';
+        m.append(ok ? 'Right. ' : 'Wrong, and the run ends at ' + run + '. ', link(longer()), ' lasted ' + G[longer()].l + '. ', link(other), ' lasted ' + G[other].l + '.');
+        if (!ok) run = 0;
+        var n = $('next'); n.textContent = ok ? 'Next pair' : 'Start a new run'; n.dataset.ok = ok ? 1 : ''; n.hidden = false; n.focus({ preventScroll: true });
+      });
+      $('next').addEventListener('click', function () {
+        var ok = this.dataset.ok; this.hidden = true; $('run-msg').textContent = '';
+        if (ok) deal(pair[1]); else { run = 0; used = []; deal(); }
+        $('duel').firstChild.focus({ preventScroll: true });
+      });
+
+      $('forget').addEventListener('blur', function () { this.textContent = 'Delete my progress'; });
+      $('forget').addEventListener('click', function () {
+        if (this.textContent === 'Delete my progress') { this.textContent = 'Press again to delete it all'; return; }
+        this.textContent = 'Delete my progress';
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        memory = blank(); tries = []; run = 0; used = []; $('next').hidden = true; $('run-msg').textContent = $('daily-msg').textContent = $('share-msg').textContent = '';
+        drawDaily(); deal(); drawYard();
+        $('daily-h').tabIndex = -1; $('daily-h').focus();
+      });
+      addEventListener('storage', function (e) { if (e.key !== KEY) return; drawYard(); if (!over && adopt(load().days[day])) drawDaily(); });
+      // a tab left open overnight moves on to the new puzzle, unless a game is half played
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && pickDay() !== day && (over || !tries.length) && !run) location.reload(); else if (over) drawDaily();
+      });
+
+      drawDaily(); deal(); drawYard();
+    })();
+    </script>
+</body>
+</html>

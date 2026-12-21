@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MC3PM7NKRX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MC3PM7NKRX');</script>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{META_DESC}}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="{{URL}}">
+    <meta property="og:type" content="website"><meta property="og:url" content="{{URL}}"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{META_DESC}}">
+    <meta property="og:image" content="https://killedbyai.net/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Killed by AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{TITLE}}">
+    <meta name="twitter:description" content="{{META_DESC}}"><meta name="twitter:image" content="https://killedbyai.net/og-image.png">
+    <link rel="alternate" type="application/rss+xml" title="Killed by AI RSS Feed" href="https://killedbyai.net/feed.xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#09090b">
+    <style>
+        /* Colors, type, the site menu and the footer come from the shared head block (SITE_HEAD in build.py). */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--wrap:760px;--acc:var(--red)}
+        html{-webkit-text-size-adjust:100%}
+        body{background:var(--bg);color:var(--text);min-height:100vh}
+        a{color:inherit}
+        .wrap,.site-footer{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+        .wrap{padding-top:1.25rem}
+        .crumbs ol{display:flex;flex-wrap:wrap;gap:.375rem;list-style:none;font-size:.875rem;color:var(--text-dim)}
+        .crumbs li+li::before{content:"\203A" / "";margin-right:.375rem}
+        .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--text)}
+        h1{margin-top:1.5rem;font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.015em;line-height:1.1}
+        .lede{margin-top:.75rem;color:var(--text-muted);font-size:1.0625rem;line-height:1.55}
+        h2{font-family:var(--serif);font-size:1.375rem;font-weight:700;line-height:1.25}
+        h2:focus,h3:focus{outline:none}
+        h3{font-size:1.0625rem;font-weight:600}
+        .sec{margin-top:2.75rem}
+        .sub{margin-top:.25rem;color:var(--text-muted);font-size:.9375rem}
+        .sec p a,.reveal a,.past a{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px}
+        .sec p a:hover,.reveal a:hover,.past a:hover{text-decoration-color:var(--red)}
+        .prose p{margin-top:.625rem;color:var(--text-muted);line-height:1.65}
+        [hidden]{display:none!important}
+
+        .btn{min-height:44px;padding:0 1.125rem;background:none;border:1px solid var(--line);border-radius:var(--radius);color:var(--text);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+        .btn:hover{border-color:var(--red)}
+        .btn.main{background:var(--red);border-color:var(--red);color:var(--on-acc)}
+        .btn.main:hover{filter:brightness(1.08)}
+        .btn[aria-disabled="true"]{background:none;border-color:var(--border);color:var(--text-dim);cursor:default;filter:none}
+        .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1rem;margin-top:1rem}
+        .msg{color:var(--text);font-size:.9375rem}
+        .msg:empty{display:none}
+
+        /* daily burial: five rows, tapped in the order the products died */
+        .plots{display:grid;gap:.5rem;margin-top:1rem;list-style:none}
+        .plot{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;align-items:center;gap:.25rem .875rem;width:100%;min-height:64px;padding:.625rem .875rem;background:none;border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+        .plot:hover{border-color:var(--line)}
+        .plot.set{border-color:var(--red)}
+        .plot.locked{border-color:var(--good);cursor:default}
+        .slot{display:grid;place-items:center;width:2.5rem;height:2.75rem;border:1px dashed var(--line);border-radius:1.25rem 1.25rem 3px 3px;font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1}
+        .plot.set .slot{border:1px solid var(--red);background:var(--red);color:var(--on-acc)}
+        .plot.locked .slot{border:1px solid var(--good);background:none;color:var(--good)}
+        .plot b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+        .plot small{display:block;margin-top:.125rem;color:var(--text-muted);font-size:.8125rem;line-height:1.4}
+        .plot .note{color:var(--text-muted);font-size:.8125rem;text-align:right;max-width:7.5rem;line-height:1.35}
+        .plot.locked .note{color:var(--good)}
+
+        .result{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+        .rows{margin-top:.5rem;font-size:1.125rem;line-height:1.35;letter-spacing:.125em}
+        .reveal,.past{margin-top:1rem;list-style:none;counter-reset:g}
+        .reveal li,.past li{counter-increment:g;position:relative;padding:.75rem 0 .75rem 2.25rem;border-top:1px solid var(--border)}
+        .reveal li::before,.past li::before{content:counter(g);position:absolute;left:0;font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.3;color:var(--red-text)}
+        .reveal p,.past p{color:var(--text-muted);font-size:.9375rem;line-height:1.55}
+        .past-name{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}
+        .past .past-name,.reveal .past-name{color:var(--text)}
+        .past-name a{font-weight:600}
+        .past-name time,.past-name span{color:var(--text-dim);font-size:.875rem}
+
+        /* lifespan run */
+        .duel{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+        .side{display:flex;flex-direction:column;gap:.375rem;min-height:9.5rem;padding:1rem;background:none;border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+        .side:hover{border-color:var(--red)}
+        .side[aria-disabled="true"]{cursor:default;border-color:var(--border)}
+        .side b{font-family:var(--serif);font-size:1.1875rem;line-height:1.25;overflow-wrap:anywhere}
+        .side small{color:var(--text-muted);font-size:.8125rem;line-height:1.4}
+        .side .life{margin-top:auto;color:var(--text-muted);font-size:.875rem}
+        .side .life strong{display:block;color:var(--text);font-size:1.25rem;line-height:1.3}
+        .side.longer{border-color:var(--good)}
+        .side.longer .life strong{color:var(--good)}
+        .score{font-size:.9375rem;color:var(--text-muted)}
+        .score b{color:var(--text)}
+
+        /* graves met */
+        .yard{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px;margin-top:1rem;list-style:none}
+        .yard li{height:30px}
+        .yard a,.yard span{display:block;height:100%;border-radius:13px 13px 2px 2px}
+        .yard span{border:1px solid var(--border)}
+        .yard a{background:var(--red)}
+        .yard a:hover{background:var(--text)}
+        .keep{margin-top:.75rem;color:var(--text-dim);font-size:.875rem;line-height:1.55}
+        .keep button{background:none;border:0;padding:.375rem 0;color:var(--text);font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
+        .keep button:hover{text-decoration-color:var(--red)}
+        @media(max-width:600px){
+            .plot{grid-template-columns:2.5rem minmax(0,1fr)}
+            .plot .note{grid-column:2;max-width:none;text-align:left}
+            .plot .note:empty{display:none}
+            .duel{gap:.5rem}
+            .side{padding:.75rem}
+        }
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+        @media(forced-colors:active){.yard a{background:LinkText}}
+    </style>
+    <script type="application/ld+json">{{JSONLD}}</script>
+    {{SITE_HEAD}}
+</head>
+<body>
+    <nav class="site-nav" aria-label="Site">{{NAV}}</nav>
+    <main class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Killed by AI</a></li>{{CRUMB}}</ol></nav>
+        <h1>The daily burial</h1>
+        <p class="lede">Five dead AI products. Tap them in the order they died, first death first. You get three tries, and everyone gets the same five each day.</p>
+        <noscript><p class="lede">The games need JavaScript. The last answer below and <a href="/dead/">all {{COUNT}} tombstones</a> work without it.</p></noscript>
+
+        <section class="sec" id="daily" aria-labelledby="daily-h" hidden>
+            <h2 id="daily-h"></h2>
+            <ul class="plots" id="plots" aria-label="Products to bury"></ul>
+            <div class="bar" id="daily-bar">
+                <button type="button" class="btn main" id="check" aria-disabled="true">Check the order</button>
+                <button type="button" class="btn" id="reset">Clear</button>
+            </div>
+            <p class="msg" id="daily-msg" role="status" style="margin-top:.75rem"></p>
+            <div class="result" id="daily-result" hidden>
+                <h3 id="daily-end" tabindex="-1"></h3>
+                <p class="rows" id="daily-rows" role="img"></p>
+                <div class="bar"><button type="button" class="btn main" id="share">Share result</button><span class="msg" id="share-msg" role="status"></span></div>
+                <p class="sub" id="daily-next" style="margin-top:.75rem"></p>
+                <ol class="reveal" id="daily-reveal"></ol>
+            </div>
+        </section>
+
+        <section class="sec" id="run" aria-labelledby="run-h" hidden>
+            <h2 id="run-h">Which one lived longer?</h2>
+            <p class="sub">Pick the product that lasted longer between launch and shutdown. One wrong answer ends the run.</p>
+            <div class="duel" id="duel"></div>
+            <p class="msg" id="run-msg" role="status" style="margin-top:.75rem"></p>
+            <div class="bar"><button type="button" class="btn main" id="next" hidden>Next pair</button><p class="score" id="score"></p></div>
+        </section>
+
+        <section class="sec" id="met" aria-labelledby="met-h" hidden>
+            <h2 id="met-h">Graves you have met</h2>
+            <p class="sub" id="met-line"></p>
+            <p class="sub" id="met-last"></p>
+            <ul class="yard" id="yard"></ul>
+            <p class="keep">Your progress is saved in this browser and is not tied to an account. <button type="button" id="forget">Delete my progress</button></p>
+        </section>
+
+        {{PAST}}
+
+        <section class="sec prose">
+            <h2>Where the puzzles come from</h2>
+            <p>Both games use {{POOL}} of the {{COUNT}} entries in <a href="/">the AI graveyard</a>. Every death date has a source, linked from the product's tombstone. Deaths dated to the first of a month are left out, because the exact day is often unknown, and so are products that came back to life.</p>
+            <p>The five deaths in a daily burial are at least 90 days apart, so no answer turns on a single week. Launch means the public launch, and death is the day the product stopped working or its maker filed for bankruptcy. The <a href="/about/">methodology page</a> has the full rules.</p>
+            <p>Found a wrong date? <a href="/about/#corrections">Send a correction</a>. For the patterns behind the dates, read <a href="/guides/why-ai-products-die/">why AI products die</a>.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        {{FOOTER_LINKS}}
+        <p class="footer-note">Data is <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: reuse it and link back.</p>
+    </footer>
+    <script type="application/json" id="play-data">{{PLAY_JSON}}</script>
+    <script>
+    (function () {
+      'use strict';
+      var DATA = JSON.parse(document.getElementById('play-data').textContent), G = DATA.graves, KEY = 'kbai-play', TRIES = 3;
+      var $ = function (id) { return document.getElementById(id); };
+      var ORD = ['1st', '2nd', '3rd', '4th', '5th'];
+      function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+      function track(name, p) { if (window.gtag) gtag('event', name, p || {}); }
+      function count(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
+
+      // ----- saved progress: written only once a game is under way, and never sent anywhere -----
+      function blank() { return { met: [], days: {}, solved: 0, best: 0 }; }
+      function clean(o) {
+        var b = blank();
+        if (!o || typeof o !== 'object') return b;
+        if (Array.isArray(o.met)) b.met = o.met.filter(function (s) { return typeof s === 'string'; });
+        if (o.days && typeof o.days === 'object' && !Array.isArray(o.days)) b.days = o.days;
+        b.solved = o.solved > 0 ? Math.floor(o.solved) : 0; b.best = o.best > 0 ? Math.floor(o.best) : 0;
+        return b;
+      }
+      var memory = blank();
+      function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return memory; } }
+      function update(fn) {   // read again first, so a second tab does not overwrite this one
+        var s = load(); fn(s); memory = s;
+        try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+        drawYard();
+      }
+      function meet(s, slugs) { slugs.forEach(function (x) { if (s.met.indexOf(x) < 0) s.met.push(x); }); }
+
+      // ----- graves met -----
+      var ALL = Object.keys(G);   // in order of death
+      var RANKS = [[1, 'Undertaker'], [.75, 'Sexton'], [.5, 'Gravedigger'], [.25, 'Pallbearer'], [.1, 'Mourner'], [0, 'Visitor']];
+      function drawYard() {
+        var s = load(), met = ALL.filter(function (x) { return s.met.indexOf(x) >= 0; }), n = met.length;
+        $('met').hidden = !n;
+        if (!n) return;
+        var at = RANKS.findIndex(function (r) { return n / ALL.length >= r[0]; }), up = RANKS[at - 1];
+        $('met-line').textContent = n + ' of ' + ALL.length + '. Your rank: ' + RANKS[at][1] + '.' +
+          (up ? ' ' + up[1] + ' comes at ' + Math.ceil(up[0] * ALL.length) + '.' : ' You have met them all.') +
+          (s.solved ? ' Daily burials solved: ' + s.solved + '.' : '');
+        var last = $('met-last'); last.textContent = 'Last met: ';
+        s.met.filter(function (x) { return G[x]; }).slice(-3).reverse().forEach(function (x, i) { var a = el('a', '', G[x].n); a.href = '/dead/' + x + '/'; if (i) last.append(', '); last.append(a); });
+        var yard = $('yard'); yard.textContent = '';
+        ALL.forEach(function (x) {
+          var li = el('li');
+          if (s.met.indexOf(x) >= 0) { var a = el('a'); a.href = '/dead/' + x + '/'; a.title = G[x].n; a.setAttribute('aria-label', G[x].n); li.appendChild(a); }
+          else { li.setAttribute('aria-hidden', 'true'); li.appendChild(el('span')); }
+          yard.appendChild(li);
+        });
+      }
+
+      // ----- the daily burial -----
+      function localDay() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+      function pickDay() { var t = localDay(), k = Object.keys(DATA.days).sort(); return DATA.days[t] ? t : t < k[0] ? k[0] : k[k.length - 1]; }
+      var day = pickDay(), P = DATA.days[day], answer = P.s, shown = shuffle(answer.slice(), seeded(P.n));
+      var order = [], tries = [], over = false, saved = load().days[day];
+      if (saved) adopt(saved);
+      function adopt(d) {   // take over guesses saved earlier or in another tab; true if there were more of them
+        if (!d || !Array.isArray(d.t) || d.a !== answer.join()) return false;
+        var t = d.t.filter(function (x) { return Array.isArray(x) && x.length === 5; }).slice(0, TRIES);
+        if (t.length <= tries.length) return false;
+        tries = t; return true;
+      }
+
+      function seeded(n) { var a = n * 2654435761 >>> 0; return function () { a = a + 0x6D2B79F5 >>> 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+      function shuffle(a, rnd) { var sorted = a.join(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } if (a.join() === sorted) a.push(a.shift()); return a; }
+      function right(t) { return t.map(function (x, i) { return x === answer[i]; }); }
+      function won() { return tries.length > 0 && right(tries[tries.length - 1]).every(Boolean); }
+      function locked(i) { return tries.some(function (t) { return t[i] === answer[i]; }); }
+
+      function startOrder() { order = answer.map(function (x, i) { return locked(i) ? x : null; }); }
+      function drawPlots(focus) {
+        var ul = $('plots'); ul.textContent = '';
+        shown.forEach(function (x) {
+          var at = order.indexOf(x), lock = at >= 0 && locked(at), g = G[x], li = el('li'), b = el('button', 'plot' + (lock ? ' locked' : at >= 0 ? ' set' : ''));
+          b.type = 'button'; b.dataset.s = x;
+          var slot = el('span', 'slot', at >= 0 ? String(at + 1) : ''); slot.setAttribute('aria-hidden', 'true');
+          var mid = el('span'); mid.appendChild(el('b', '', g.n)); mid.appendChild(el('small', '', g.t + ' \u00b7 launched ' + g.o + ' \u00b7 ' + g.k.charAt(0).toLowerCase() + g.k.slice(1)));
+          var not = []; tries.forEach(function (t) { var i = t.indexOf(x); if (t[i] !== answer[i] && not.indexOf(ORD[i]) < 0) not.push(ORD[i]); });
+          var note = el('span', 'note', lock ? '\u2713 ' + ORD[at] + ', correct' : not.length ? 'Not ' + not.join(' or ') : '');
+          b.append(slot, mid, note);
+          if (at >= 0 && !lock) b.appendChild(el('span', 'sr-only', 'Marked ' + ORD[at] + ' to die'));
+          if (lock) b.setAttribute('aria-disabled', 'true'); else b.setAttribute('aria-pressed', String(at >= 0));
+          li.appendChild(b); ul.appendChild(li);
+          if (focus === x) b.focus({ preventScroll: true });
+        });
+        $('check').setAttribute('aria-disabled', String(order.indexOf(null) >= 0));
+      }
+      function drawDaily() {
+        $('daily').hidden = false;
+        $('daily-h').textContent = 'Burial #' + P.n + ', ' + P.d;
+        over = won() || tries.length >= TRIES;
+        $('plots').hidden = $('daily-bar').hidden = over; $('daily-result').hidden = !over;
+        if (!over) { startOrder(); drawPlots(); return; }
+        $('daily-end').textContent = won() ? (tries.length === 1 ? 'Buried in one try.' : 'Buried in ' + tries.length + ' tries.') : 'Out of tries. This is the order.';
+        var r = $('daily-rows'); r.textContent = '';
+        grid().forEach(function (line, i) { if (i) r.appendChild(el('br')); r.appendChild(document.createTextNode(line)); });
+        r.setAttribute('aria-label', tries.map(function (t, i) { return 'Try ' + (i + 1) + ': ' + right(t).filter(Boolean).length + ' of 5 in the right place'; }).join('. '));
+        var nx = $('daily-next'); nx.textContent = '';
+        if (pickDay() !== day) { var go = el('button', 'btn', 'Play the new burial'); go.type = 'button'; go.onclick = function () { location.reload(); }; nx.appendChild(go); }
+        else nx.textContent = 'The next burial opens at midnight, your time.';
+        var ol = $('daily-reveal'); ol.textContent = '';
+        answer.forEach(function (x) {
+          var g = G[x], li = el('li'), top = el('p', 'past-name'), a = el('a', '', g.n); a.href = '/dead/' + x + '/';
+          top.append(a, el('span', '', 'died ' + g.c)); li.appendChild(top);
+          li.appendChild(el('p', '', g.s + ' ' + g.k + ' after ' + g.l + '.')); ol.appendChild(li);
+        });
+      }
+      function grid() { return tries.map(function (t) { return right(t).map(function (ok) { return ok ? '\ud83e\udea6' : '\u2b1b'; }).join(''); }); }
+
+      $('plots').addEventListener('click', function (e) {
+        var b = e.target.closest('.plot'); if (!b || over) return;
+        var x = b.dataset.s, at = order.indexOf(x);
+        if (at >= 0 && locked(at)) return;
+        if (at >= 0) order[at] = null; else { var free = order.indexOf(null); if (free < 0) return; order[free] = x; }
+        $('daily-msg').textContent = '';
+        drawPlots(x);
+      });
+      $('reset').addEventListener('click', function () { startOrder(); $('daily-msg').textContent = ''; drawPlots(); });
+      $('check').addEventListener('click', function () {
+        if (over) return;
+        if (adopt(load().days[day])) { drawDaily(); $('daily-msg').textContent = 'Updated with your guesses from another tab.'; return; }
+        if (order.indexOf(null) >= 0) { $('daily-msg').textContent = 'Number all five first. ' + order.filter(function (x) { return !x; }).length + ' to go.'; return; }
+        if (tries.some(function (t) { return t.join() === order.join(); })) { $('daily-msg').textContent = 'You already tried that order.'; return; }
+        tries.push(order.slice());
+        var win = won(), end = win || tries.length >= TRIES;
+        if (tries.length === 1) track('play_start', { game: 'daily' });
+        update(function (s) {
+          Object.keys(s.days).sort().slice(0, -6).forEach(function (k) { if (k !== day) delete s.days[k]; });
+          var was = s.days[day] && s.days[day].done;
+          s.days[day] = { a: answer.join(), t: tries, done: was || (end ? 1 : 0) };
+          if (end) { meet(s, answer); if (win && !was) s.solved++; }
+        });
+        drawDaily();
+        if (end) {
+          $('daily-msg').textContent = '';
+          $('daily-end').focus({ preventScroll: true });
+          $('daily').scrollIntoView({ block: 'start' });
+          track('play_daily_done', { won: win ? 1 : 0, tries: tries.length, puzzle: P.n });
+        } else {
+          var ok = right(tries[tries.length - 1]).filter(Boolean).length;
+          $('daily-msg').textContent = ok + ' of 5 in the right place. ' + (TRIES - tries.length === 1 ? 'Last try.' : count(TRIES - tries.length, 'try').replace('trys', 'tries') + ' left.');
+        }
+      });
+      $('share').addEventListener('click', function () {
+        var text = 'Killed by AI, daily burial #' + P.n + ': ' + (won() ? tries.length : 'X') + '/' + TRIES + '\n' + grid().join('\n'), url = 'https://killedbyai.net/play/';
+        track('play_share', { puzzle: P.n });
+        var copy = function () {
+          (navigator.clipboard ? navigator.clipboard.writeText(text + '\n' + url) : Promise.reject()).then(
+            function () { $('share-msg').textContent = 'Copied. Paste it anywhere.'; },
+            function () { $('share-msg').textContent = 'Your browser blocked copying.'; });
+        };
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: text + '\n' + url }).catch(function (e) { if (e.name !== 'AbortError') copy(); });
+        else copy();
+      });
+
+      // ----- the lifespan run -----
+      var LIVES = ALL.filter(function (x) { return !G[x].x; }), pair = [], run = 0, used = [], answered = false;
+      function open(x) { return over || answer.indexOf(x) < 0; }   // the run must not give away today's order
+      function clear(a, b) { var hi = Math.max(G[a].d, G[b].d), diff = Math.abs(G[a].d - G[b].d); return diff >= 90 && diff >= hi * .25; }   // no coin-flip pairs
+      function draw(not) {
+        var fits = LIVES.filter(function (x) { return x !== not && open(x) && (!not || clear(x, not)); });
+        var fresh = fits.filter(function (x) { return used.indexOf(x) < 0; });
+        if (fresh.length) fits = fresh;
+        var x = fits[Math.floor(Math.random() * fits.length)]; used.push(x); return x;
+      }
+      function deal(keep) { var a = keep || draw(); pair = [a, draw(a)]; answered = false; drawRun(); }
+      function longer() { return G[pair[0]].d > G[pair[1]].d ? pair[0] : pair[1]; }
+      function drawRun() {
+        $('run').hidden = false;
+        var duel = $('duel'); duel.textContent = '';
+        pair.forEach(function (x) {
+          var g = G[x], b = el('button', 'side' + (answered && x === longer() ? ' longer' : '')); b.type = 'button'; b.dataset.s = x;
+          b.append(el('b', '', g.n), el('small', '', g.t + ' \u00b7 ' + g.k.charAt(0).toLowerCase() + g.k.slice(1)));
+          if (answered) { b.setAttribute('aria-disabled', 'true'); var l = el('span', 'life'); l.append(el('strong', '', (x === longer() ? '\u2713 ' : '') + g.l), document.createTextNode('Died ' + g.c)); b.appendChild(l); }
+          duel.appendChild(b);
+        });
+        $('score').textContent = '';
+        $('score').append('Run: ', el('b', '', String(run)), ' \u00b7 Best: ', el('b', '', String(load().best)));
+      }
+      $('duel').addEventListener('click', function (e) {
+        var b = e.target.closest('.side'); if (!b || answered) return;
+        answered = true;
+        var ok = b.dataset.s === longer(), other = pair[pair[0] === longer() ? 1 : 0];
+        if (ok) { run++; if (run === 1) track('play_start', { game: 'lifespan' }); } else track('play_run_over', { score: run });
+        update(function (s) { meet(s, pair); if (run > s.best) s.best = run; });
+        drawRun();
+        var link = function (x) { var a = el('a', '', G[x].n); a.href = '/dead/' + x + '/'; return a; }, m = $('run-msg'); m.textContent = '';
+        m.append(ok ? 'Right. ' : 'Wrong, and the run ends at ' + run + '. ', link(longer()), ' lasted ' + G[longer()].l + '. ', link(other), ' lasted ' + G[other].l + '.');
+        if (!ok) run = 0;
+        var n = $('next'); n.textContent = ok ? 'Next pair' : 'Start a new run'; n.dataset.ok = ok ? 1 : ''; n.hidden = false; n.focus({ preventScroll: true });
+      });
+      $('next').addEventListener('click', function () {
+        var ok = this.dataset.ok; this.hidden = true; $('run-msg').textContent = '';
+        if (ok) deal(pair[1]); else { run = 0; used = []; deal(); }
+        $('duel').firstChild.focus({ preventScroll: true });
+      });
+
+      $('forget').addEventListener('blur', function () { this.textContent = 'Delete my progress'; });
+      $('forget').addEventListener('click', function () {
+        if (this.textContent === 'Delete my progress') { this.textContent = 'Press again to delete it all'; return; }
+        this.textContent = 'Delete my progress';
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        memory = blank(); tries = []; run = 0; used = []; $('next').hidden = true; $('run-msg').textContent = $('daily-msg').textContent = $('share-msg').textContent = '';
+        drawDaily(); deal(); drawYard();
+        $('daily-h').tabIndex = -1; $('daily-h').focus();
+      });
+      addEventListener('storage', function (e) { if (e.key !== KEY) return; drawYard(); if (!over && adopt(load().days[day])) drawDaily(); });
+      // a tab left open overnight moves on to the new puzzle, unless a game is half played
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && pickDay() !== day && (over || !tries.length) && !run) location.reload(); else if (over) drawDaily();
+      });
+
+      drawDaily(); deal(); drawYard();
+    })();
+    </script>
+</body>
+</html>

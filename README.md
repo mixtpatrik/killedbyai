@@ -25,6 +25,9 @@ To add a tombstone, append an entry to `graveyard.json` with the required fields
 
 `python3 build.py` regenerates every page (the homepage, `/dead/`, `/killed-by/`, `/layoffs/`, `/jobs/`, `/coming-soon/`, `/funding/`, `/will-ai-take-my-job/`) plus `feed.xml`, `deprecations.ics`, `sitemap.xml` and `robots.txt` from the JSON files and the `*template.html` files. It checks the data first: missing fields or an invalid `type`/`deathType` print warnings, while duplicate entries or slugs, a death date in the future, or a coming-soon entry 14+ days past its date fail the build before anything is written. GitHub Actions runs the build on every push to `main` and daily at 06:00 UTC, then publishes only the public site (no build script or templates) to GitHub Pages.
 
+## 🎮 The daily puzzle
+`/play/` is built from `graveyard.json` by `build_play()`. `data/play-schedule.json` fixes the puzzles for the next three weeks, so corrections to the data don't change a puzzle people are playing. Every build extends it: commit it together with other data changes.
+
 ## 📄 License
 The data in `graveyard.json`, `layoffs.json`, `coming-soon.json` and `roles.json` is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse it and link back to killedbyai.net. The code is proprietary, all rights reserved; see `LICENSE`. `data/microsoft-ai-applicability-scores.csv` is third-party data from Microsoft's research on AI applicability by occupation and keeps its original terms.
 

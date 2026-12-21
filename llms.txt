@@ -14,6 +14,7 @@ The data is free to reuse under CC BY 4.0. Credit "Killed by AI" and link to htt
 - [Failed AI startups](https://killedbyai.net/funding/): startups that shut down, ranked by money raised
 - [Killers](https://killedbyai.net/killed-by/): dead products grouped by the company that ended them
 - [Jobs replaced by AI](https://killedbyai.net/jobs/): the layoffs grouped by role
+- [Play](https://killedbyai.net/play/): a daily puzzle and a lifespan game built from the tombstones
 - [About and methodology](https://killedbyai.net/about/): what counts as a death, how dates are chosen, how entries are verified
 
 ## Data
