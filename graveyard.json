@@ -2996,5 +2996,35 @@
     "description": "Google DeepMind's real-time music model came to the Gemini API as an experiment on May 20, 2025. It streamed instrumental music over a WebSocket that a user could steer live with text prompts, tempo and key, for interactive music tools and game soundtracks. A Gemini API changelog entry on December 8, 2026 gave it one week. On December 15 lyria-realtime-exp, the Live Music API (BidiGenerateMusic) that only served it, and the SDK's live.music.connect methods were all removed, without rerouting.",
     "collateral": "Open streaming sessions failed with WebSocket close errors and REST calls returned 4xx errors. Google said there is no drop-in real-time replacement.",
     "replacement": "None for live streaming. For music that doesn't need to stream, Google points to lyria-3.5 and lyria-3-clip-preview."
+  },
+  {
+    "name": "Chroma Cloud",
+    "slug": "chroma-cloud",
+    "dateAdded": "2026-12-24",
+    "dateOpen": "2025-08-18",
+    "dateClose": "2026-12-22",
+    "type": "service",
+    "causeOfDeath": "Acqui-hire",
+    "killedBy": "Replit",
+    "deathType": "acqui-hired",
+    "link": "https://www.trychroma.com/cloud-wind-down",
+    "description": "Chroma launched its hosted, serverless vector database on August 18, 2025, as a managed home for ChromaDB, one of the most used memory layers for RAG apps and AI agents. On October 23, 2026 Chroma said it had signed a definitive agreement to join Replit and was 'responsibly winding down our existing cloud service' over 60 days. Writes stopped on December 7 and reads on December 22. Replit's president said the team would help it 'accelerate our development in this area', meaning memory for Replit's own agents. The hosted service lasted 16 months.",
+    "collateral": "Databases that were not exported by December 22 became unreachable.",
+    "replacement": "Self-hosted open-source ChromaDB (Apache 2.0), which Replit says it will keep contributing to."
+  },
+  {
+    "name": "Tencent QClaw",
+    "slug": "tencent-qclaw",
+    "dateAdded": "2026-12-24",
+    "dateOpen": "2026-03-20",
+    "dateClose": "2026-12-24",
+    "type": "app",
+    "causeOfDeath": "Strategic Consolidation",
+    "killedBy": "Tencent",
+    "deathType": "product-killed",
+    "link": "https://technode.com/2026/09/24/tencents-qclaw-to-stop-operating-on-december-24/",
+    "description": "Tencent's take on the OpenClaw 'lobster' agent: an AI assistant driven from WeChat that operated your PC remotely, organizing files, running scheduled tasks and handling multi-step jobs. It opened to everyone on March 20, 2026, at the height of China's lobster craze. On September 24 Tencent stopped new sign-ups, purchases and renewals, citing 'business adjustments', and service ended at midnight Beijing time on December 24. It lasted nine months, while Tencent moved users to its WorkBuddy agent.",
+    "collateral": "Users can log in to download backups until March 24, 2027. After that their data is deleted unless the law requires Tencent to keep it.",
+    "replacement": "Tencent WorkBuddy."
   }
 ]

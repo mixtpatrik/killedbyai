@@ -45,25 +45,6 @@
     "description": "GPT-4.1 launched April 2025 as OpenAI's 'best model for coding' with a 1M-token context window. Azure first scheduled the whole family to retire on October 14, 2026, then moved gpt-4.1 and gpt-4.1-mini to April 14, 2027. Nano's date flipped between the two several times; on October 14, the day it was due to go, Microsoft's schedule listed it for April 14, 2027 as well. All three are in the Deprecated stage (existing customers only), and fine-tuned deployments run until October 14, 2027."
   },
   {
-    "name": "Tencent QClaw",
-    "dateAnnounced": "2026-09-24",
-    "dateShutdown": "2026-12-24",
-    "killedBy": "Tencent",
-    "replacement": "Tencent WorkBuddy",
-    "link": "https://technode.com/2026/09/24/tencents-qclaw-to-stop-operating-on-december-24/",
-    "description": "Tencent's take on the OpenClaw 'lobster' agent: an AI assistant driven from WeChat that operated your PC remotely, organizing files, running scheduled tasks and handling multi-step jobs. It opened to everyone on March 20, 2026, at the height of China's lobster craze. On September 24 Tencent stopped new sign-ups and renewals, citing 'business development adjustments'. Service ends at 00:00 on December 24 (Beijing time); users can still log in to download backups until March 24, 2027, when the data is deleted."
-  },
-  {
-    "name": "OpenAI Models in Cursor",
-    "dateAnnounced": "2026-08-28",
-    "dateShutdown": "2026-11-12",
-    "killedBy": "OpenAI",
-    "replacement": "Bring-your-own OpenAI API key or OpenAI's IDE extension; Claude and other models in Cursor",
-    "link": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
-    "description": "OpenAI is ending its contract to supply models to the AI code editor Cursor, using a change-of-ownership clause after SpaceX completed its $60B purchase of Cursor in August. 'It boils down to trust,' said OpenAI's Thibault Sottiaux, citing Elon Musk's history of breaking contracts. OpenAI proposed November 12, 2026 as the cutoff, but that date was never confirmed by both companies: Cursor has since been renamed Grok Build, and on December 8 its model list still carried seven OpenAI models, all from the GPT-6 family. Once the cutoff lands, developers can still bring their own OpenAI API keys, and Cursor says OpenAI models were only about 5% of its traffic.",
-    "aliveAsOf": "2026-12-08"
-  },
-  {
     "name": "Gemini TTS Preview Models",
     "dateAnnounced": "2026-09-22",
     "dateShutdown": "2027-01-30",
@@ -225,14 +206,5 @@
     "replacement": "None named; users are told to download their code and data before December 31",
     "link": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
     "description": "The Gujarat-based vibe-coding platform, founded in 2021 as DhiWise and relaunched as Rocket in a June 2025 beta, shuts down on December 31. Co-founder and CEO Vishal Virani had a serious medical event in late September, and investors then cancelled a planned funding round. A spokesperson said the company had \"only a couple of months of runway left\" and could not launch the next version of its platform without him. Rocket has stopped selling plans and told users by email to download their code and data before the shutdown date. It had raised $25.2 million, including a $15 million seed round led by Salesforce Ventures, and says more than 1.5 million people have used the platform."
-  },
-  {
-    "name": "Chroma Cloud",
-    "dateAnnounced": "2026-10-23",
-    "dateShutdown": "2026-12-22",
-    "killedBy": "Chroma",
-    "replacement": "Self-hosted open-source ChromaDB (Apache 2.0)",
-    "link": "https://www.trychroma.com/cloud-wind-down",
-    "description": "Chroma is winding down its hosted vector database, a common memory layer for RAG apps and AI agents. Writes were switched off on December 7, 2026, leaving databases read-only, and reads stop on December 22. Chroma gave no reason. The open-source ChromaDB keeps going, so the database survives and only the hosted service dies."
   }
 ]

@@ -5,8 +5,24 @@
     <link>https://killedbyai.net/</link>
     <description>A digital cemetery for discontinued AI models, apps, startups, and hardware.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://killedbyai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Tencent QClaw: Killed by Tencent (2026-12-24)</title>
+      <link>https://killedbyai.net/dead/tencent-qclaw/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/tencent-qclaw/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Tencent&#x27;s take on the OpenClaw &#x27;lobster&#x27; agent: an AI assistant driven from WeChat that operated your PC remotely, organizing files, running scheduled tasks and handling multi-step jobs. It opened to everyone on March 20, 2026, at the height of China&#x27;s lobster craze. On September 24 Tencent stopped new sign-ups, purchases and renewals, citing &#x27;business adjustments&#x27;, and service ended at midnight Beijing time on December 24. It lasted nine months, while Tencent moved users to its WorkBuddy agent.</description>
+      <category>app</category>
+    </item>
+    <item>
+      <title>Chroma Cloud: Killed by Replit (2026-12-22)</title>
+      <link>https://killedbyai.net/dead/chroma-cloud/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/chroma-cloud/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Chroma launched its hosted, serverless vector database on August 18, 2025, as a managed home for ChromaDB, one of the most used memory layers for RAG apps and AI agents. On October 23, 2026 Chroma said it had signed a definitive agreement to join Replit and was &#x27;responsibly winding down our existing cloud service&#x27; over 60 days. Writes stopped on December 7 and reads on December 22. Replit&#x27;s president said the team would help it &#x27;accelerate our development in this area&#x27;, meaning memory for Replit&#x27;s own agents. The hosted service lasted 16 months.</description>
+      <category>service</category>
+    </item>
     <item>
       <title>OpenAI Self-Serve Fine-tuning: Killed by OpenAI (2026-12-15)</title>
       <link>https://killedbyai.net/dead/openai-self-serve-fine-tuning/</link>
@@ -229,22 +245,6 @@
       <guid isPermaLink="true">https://killedbyai.net/dead/gemini-2-5-pro-flash-flash-lite-vertex-ai/</guid>
       <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <description>The Gemini 2.5 family went GA on Vertex AI on June 17, 2025 (Flash-Lite on July 22) and hit its retirement date on October 20, 2026, after Google moved it from October 16. Google&#x27;s model table points users to gemini-3.8-flash, gemini-3.5-flash or gemini-3.5-flash-lite. A September customer notice, quoted publicly, said existing workloads could keep running into 2027; new projects were shut out. On the Gemini Developer API the models were never deprecated, but since September 18 only projects that already used them can call them.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>Opaque Systems: Killed by Anthropic (2026-10-19)</title>
-      <link>https://killedbyai.net/dead/opaque-systems/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/opaque-systems/</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The confidential-computing startup out of UC Berkeley&#x27;s RISELab, built so AI systems could work on sensitive data that even the hardware operator cannot read, and later on verifying what AI agents do. It raised a $24M Series B at a $300M valuation in February 2026. Eight months later its site announced that the team &#x27;is joining Anthropic to carry our work forward, and Opaque Systems is winding down its operations.&#x27; Anthropic, already a customer, disclosed no terms, and Opaque has not said what happens to the customers it leaves behind.</description>
-      <category>startup</category>
-    </item>
-    <item>
-      <title>GPT-5.5 in ChatGPT &amp; Codex: Killed by OpenAI (2026-10-14)</title>
-      <link>https://killedbyai.net/dead/gpt-5-5-in-chatgpt-codex/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/gpt-5-5-in-chatgpt-codex/</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-      <description>OpenAI&#x27;s April 23 flagship left ChatGPT, ChatGPT Work and Codex on every plan on October 14, 174 days after launch. Codex users on paid plans were pointed to GPT-6 Sol and Free and Go users to GPT-6 Luna, both &#x27;when available&#x27;. The API keeps gpt-5.5, and Azure lists it until October 26, 2027, so the model outlives its place in ChatGPT by a year.</description>
       <category>model</category>
     </item>
   </channel>

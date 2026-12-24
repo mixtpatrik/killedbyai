@@ -8,65 +8,8 @@ X-WR-CALDESC:Confirmed shutdown and deprecation dates for AI products and
   models. Source: killedbyai.net/coming-soon/
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:openai-models-in-cursor@killedbyai.net
-DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20261112
-DTEND;VALUE=DATE:20261113
-SUMMARY:Shutdown: OpenAI Models in Cursor
-DESCRIPTION:OpenAI is ending its contract to supply models to the AI code
-  editor Cursor\, using a change-of-ownership clause after SpaceX complet
- ed its $60B purchase of Cursor in August. 'It boils down to trust\,' sai
- d OpenAI's Thibault Sottiaux\, citing Elon Musk's history of breaking co
- ntracts. OpenAI proposed November 12\, 2026 as the cutoff\, but that dat
- e was never confirmed by both companies: Cursor has since been renamed G
- rok Build\, and on December 8 its model list still carried seven OpenAI 
- models\, all from the GPT-6 family. Once the cutoff lands\, developers c
- an still bring their own OpenAI API keys\, and Cursor says OpenAI models
-  were only about 5% of its traffic. Replacement: Bring-your-own OpenAI A
- PI key or OpenAI's IDE extension\; Claude and other models in Cursor. So
- urce: https://openai.com/index/our-decision-on-cursor-following-its-acqu
- isition-by-spacex/
-URL:https://killedbyai.net/coming-soon/#openai-models-in-cursor
-CATEGORIES:AI shutdown
-END:VEVENT
-BEGIN:VEVENT
-UID:chroma-cloud@killedbyai.net
-DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Shutdown: Chroma Cloud
-DESCRIPTION:Chroma is winding down its hosted vector database\, a common 
- memory layer for RAG apps and AI agents. Writes were switched off on Dec
- ember 7\, 2026\, leaving databases read-only\, and reads stop on Decembe
- r 22. Chroma gave no reason. The open-source ChromaDB keeps going\, so t
- he database survives and only the hosted service dies. Replacement: Self
- -hosted open-source ChromaDB (Apache 2.0). Source: https://www.trychroma
- .com/cloud-wind-down
-URL:https://killedbyai.net/coming-soon/#chroma-cloud
-CATEGORIES:AI shutdown
-END:VEVENT
-BEGIN:VEVENT
-UID:tencent-qclaw@killedbyai.net
-DTSTAMP:20261221T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Shutdown: Tencent QClaw
-DESCRIPTION:Tencent's take on the OpenClaw 'lobster' agent: an AI assista
- nt driven from WeChat that operated your PC remotely\, organizing files\
- , running scheduled tasks and handling multi-step jobs. It opened to eve
- ryone on March 20\, 2026\, at the height of China's lobster craze. On Se
- ptember 24 Tencent stopped new sign-ups and renewals\, citing 'business 
- development adjustments'. Service ends at 00:00 on December 24 (Beijing 
- time)\; users can still log in to download backups until March 24\, 2027
- \, when the data is deleted. Replacement: Tencent WorkBuddy. Source: htt
- ps://technode.com/2026/09/24/tencents-qclaw-to-stop-operating-on-decembe
- r-24/
-URL:https://killedbyai.net/coming-soon/#tencent-qclaw
-CATEGORIES:AI shutdown
-END:VEVENT
-BEGIN:VEVENT
 UID:google-jules@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Shutdown: Google Jules
@@ -83,7 +26,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:rocket-rocket-new@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Shutdown: Rocket (rocket.new)
@@ -105,7 +48,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-tts-1-tts-1-hd-gpt-4o-mini-tts@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Shutdown: OpenAI TTS-1\, TTS-1-HD & GPT-4o mini TTS
@@ -123,7 +66,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:claude-opus-4-1-on-amazon-bedrock@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Shutdown: Claude Opus 4.1 on Amazon Bedrock
@@ -140,7 +83,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:reddit-public-api-unregistered-apps@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Shutdown: Reddit Public API (unregistered apps)
@@ -161,7 +104,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:azure-openai-gpt-4o-2024-05-13@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shutdown: Azure OpenAI GPT-4o (2024-05-13)
@@ -180,7 +123,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-gpt-4o-gpt-4o-mini-gpt-4-1-4-1-mini-api@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shutdown: OpenAI GPT-4o\, GPT-4o mini\, GPT-4.1 & 4.1 mini (API)
@@ -198,7 +141,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-realtime-audio-model-family@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Shutdown: OpenAI Realtime & Audio Model Family
@@ -216,7 +159,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:azure-openai-whisper-tts@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Shutdown: Azure OpenAI Whisper & TTS
@@ -238,7 +181,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:claude-opus-4-5-claude-api@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Shutdown: Claude Opus 4.5 (Claude API)
@@ -254,7 +197,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:gemini-3-7-flash-vertex-ai@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Shutdown: Gemini 3.7 Flash (Vertex AI)
@@ -270,7 +213,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:gemini-tts-preview-models@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:Shutdown: Gemini TTS Preview Models
@@ -291,7 +234,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-gpt-5-5-cyber-preview@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Shutdown: OpenAI GPT-5.5-Cyber Preview
@@ -306,7 +249,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-gpt-image-2@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Shutdown: OpenAI gpt-image-2
@@ -322,7 +265,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-whisper-1-gpt-4o-transcribe@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Shutdown: OpenAI Whisper-1 & GPT-4o Transcribe
@@ -340,7 +283,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:google-gemini-2-5-flash-image-nano-banana@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:Shutdown: Google Gemini 2.5 Flash Image ("Nano Banana")
@@ -359,7 +302,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:firebase-studio@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
 SUMMARY:Shutdown: Firebase Studio
@@ -377,7 +320,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:pipedream-workflows-string@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Shutdown: Pipedream Workflows & String
@@ -396,7 +339,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:microsoft-foundry-agent-service-classic@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Shutdown: Microsoft Foundry Agent Service (classic)
@@ -415,7 +358,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:openai-gpt-5-3-codex-gpt-5-1-gpt-5-4-nano@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:Shutdown: OpenAI GPT-5.3-Codex\, GPT-5.1 & GPT-5.4-nano
@@ -434,7 +377,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:vertex-ai-legacy-embedding-models@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:Shutdown: Vertex AI Legacy Embedding Models
@@ -453,7 +396,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:azure-openai-gpt-4-1-4-1-mini-4-1-nano@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:Shutdown: Azure OpenAI GPT-4.1\, 4.1 mini & 4.1 nano
@@ -472,7 +415,7 @@ CATEGORIES:AI shutdown
 END:VEVENT
 BEGIN:VEVENT
 UID:amazon-q-developer-ide-plugins-subscriptions@killedbyai.net
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Shutdown: Amazon Q Developer (IDE plugins & subscriptions)
