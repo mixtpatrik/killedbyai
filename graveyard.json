@@ -55,14 +55,14 @@
   },
   {
     "name": "IBM Watson Marketing",
-    "dateOpen": "2014-01-01",
-    "dateClose": "2022-06-30",
-    "description": "IBM's flagship AI marketing platform, once hyped as the future of enterprise AI. Despite billions in investment, Watson failed to deliver on its promises. IBM sold off Watson Health and wound down its marketing suite with little fanfare as generative AI made it obsolete.",
+    "dateOpen": "2017-04-18",
+    "dateClose": "2019-07-01",
+    "description": "IBM put its Watson brand on its marketing software in April 2017, launching Watson Marketing Insights and folding the email and campaign tools it got when it bought Silverpop in 2014 into a Watson Marketing line. Two years later IBM gave up on marketing clouds. On April 4, 2019 it agreed to sell its marketing platform and commerce offerings to the private equity firm Centerbridge Partners, and on July 1, 2019 the business started out as a standalone company. Two weeks later it was renamed Acoustic, and the Watson Marketing name was gone after a little over two years.",
     "type": "service",
-    "causeOfDeath": "Commercial Failure",
+    "causeOfDeath": "Divestiture",
     "killedBy": "IBM",
-    "link": "https://newsroom.ibm.com/2022-01-21-Francisco-Partners-to-Acquire-IBMs-Healthcare-Data-and-Analytics-Assets",
-    "deathType": "product-killed",
+    "link": "https://siliconangle.com/2019/07/01/ibm-completes-sale-watson-marketing-business/",
+    "deathType": "acqui-hired",
     "dateAdded": "2026-03-26",
     "slug": "ibm-watson-marketing"
   },
@@ -451,17 +451,18 @@
     "slug": "openai-gpt-3-5-turbo"
   },
   {
-    "name": "Samsung Gauss",
+    "name": "Samsung Gauss (first generation)",
     "dateOpen": "2023-11-08",
-    "dateClose": "2024-06-01",
-    "description": "Samsung's in-house generative AI model announced at Samsung AI Forum. Shelved without much noise in favor of partnering with Google Gemini for Galaxy AI features, as building a competitive foundation model proved too costly.",
+    "dateClose": "2024-11-21",
+    "description": "Samsung's in-house generative AI model, introduced at Samsung AI Forum on November 8, 2023 with language, code and image versions. It was used inside Samsung rather than sold: the code.i coding assistant, the Samsung Gauss Portal for summaries, translation and email, and call-center tools. On November 21, 2024, at its developer conference in Korea, Samsung replaced it with Gauss2, which it called 'the follow-up to the company's internal generative AI model unveiled last year'. The first generation lasted just over a year.",
     "type": "model",
-    "causeOfDeath": "Strategic Pivot",
+    "causeOfDeath": "Model Upgrade",
     "killedBy": "Samsung",
-    "link": "https://news.samsung.com/global/samsung-ai-forum-2023-day-2-discussing-technological-trends-and-the-future-of-generative-ai",
+    "link": "https://news.samsung.com/uk/samsung-electronics-hosts-samsung-developer-conference-korea-2024-unveils-its-improved-gen-ai-model",
     "deathType": "model-upgrade",
     "dateAdded": "2026-03-26",
-    "slug": "samsung-gauss"
+    "slug": "samsung-gauss",
+    "replacement": "Samsung Gauss2, in Compact, Balanced and Supreme versions."
   },
   {
     "name": "Writer (GPT Wrapper Era)",
@@ -476,19 +477,6 @@
     "fundingM": 100,
     "dateAdded": "2026-03-26",
     "slug": "writer-gpt-wrapper-era"
-  },
-  {
-    "name": "Google Assistant (Classic)",
-    "dateOpen": "2016-05-18",
-    "dateClose": "2025-01-01",
-    "description": "Google's original AI assistant that lived in phones, speakers, and smart displays. After years of declining investment, Google began replacing it with Gemini-powered assistants, and the classic version was left to fade away without ceremony.",
-    "type": "app",
-    "causeOfDeath": "Replaced by AI",
-    "killedBy": "Google Gemini",
-    "link": "https://blog.google/products/gemini/google-assistant-gemini-mobile/",
-    "deathType": "product-killed",
-    "dateAdded": "2026-03-26",
-    "slug": "google-assistant-classic"
   },
   {
     "name": "Siri (Classic)",
@@ -1251,7 +1239,10 @@
     "collateral": "Years of voice command customizations, routines, and smart home configurations needed to be rebuilt in Gemini.",
     "deathType": "product-killed",
     "dateAdded": "2026-04-22",
-    "slug": "google-assistant-on-mobile"
+    "slug": "google-assistant-on-mobile",
+    "aliases": [
+      "google-assistant-classic"
+    ]
   },
   {
     "name": "MiniMax API Free Tier",
@@ -1597,14 +1588,15 @@
     "name": "Meta Llama API",
     "dateOpen": "2025-04-29",
     "dateClose": "2026-07-06",
-    "description": "Meta's own hosted home for Llama inference, introduced at the first-ever LlamaCon in April 2025. Fourteen months later Meta retired the public preview and told developers to go rent Llama from AWS Bedrock, Together AI or Groq instead. Its replacement hosted service serves closed-weight models: cloud-only, with no downloadable weights. The company that built its reputation on open models kept the API business and dropped the open part.",
+    "description": "Meta's own hosted home for Llama inference, introduced at the first LlamaCon on April 29, 2025. Fourteen months later, on July 6, 2026, Meta retired the public preview at api.llama.com and told developers to rent Llama from AWS Bedrock, Together AI or Groq, or run it themselves. Meta's hosted inference moved to the Meta Model API, built around its Muse models and led by the proprietary Muse Spark. The company that built its reputation on open Llama models stopped serving them itself.",
     "type": "service",
     "causeOfDeath": "Strategy Pivot",
     "killedBy": "Meta",
     "link": "https://www.promptfoo.dev/docs/providers/llamaApi/",
     "deathType": "product-killed",
     "dateAdded": "2026-08-10",
-    "slug": "meta-llama-api"
+    "slug": "meta-llama-api",
+    "replacement": "AWS Bedrock, Together AI or Groq for hosted Llama, Ollama, llama.cpp or vLLM to run it locally, or the Meta Model API for Meta's Muse models."
   },
   {
     "name": "Amazon Bedrock Agents (Classic)",

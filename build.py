@@ -2232,8 +2232,7 @@ def build_guides(data, cs_data, killer_counts):
 
 # ---------- /play/: the daily burial (order five deaths), the lifespan run and the graves-met collection ----------
 PLAY_EPOCH = "2026-12-20"   # daily burial #1
-PLAY_SKIP = {               # dates or status under review: a puzzle must not rest on them
-    "samsung-gauss", "ibm-watson-marketing", "google-assistant-classic", "meta-llama-api", "chatgpt-plugins"}
+PLAY_SKIP = set()
 PLAY_GAP_DAYS = 90          # any two deaths in one puzzle are at least this far apart
 PLAY_SAME_YEAR = 3          # at most this many deaths from one calendar year
 PLAY_REST_DAYS = 14         # a product used in a puzzle is not used again for this many days
