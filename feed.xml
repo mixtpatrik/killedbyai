@@ -5,8 +5,24 @@
     <link>https://killedbyai.net/</link>
     <description>A digital cemetery for discontinued AI models, apps, startups, and hardware.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://killedbyai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Inception Mercury API: Killed by Inception Labs (2026-12-28)</title>
+      <link>https://killedbyai.net/dead/inception-mercury-api/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/inception-mercury-api/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Inception Labs introduced Mercury on February 25, 2025 as &#x27;the first-ever commercial-scale diffusion-based large language models&#x27;: instead of writing one token after another, the models refine a whole draft at once, which let them answer at roughly 1,000 tokens per second. Mercury 2 and Mercury 2.5 followed, sold through Inception&#x27;s own API and through hosts such as OpenRouter. Then Inception wrote: &#x27;After careful consideration, we&#x27;ve made the decision to wind down the Mercury API.&#x27; It stayed fully available through December 28, 2026, and Inception gave no reason.</description>
+      <category>service</category>
+    </item>
+    <item>
+      <title>Flash AI (Flash.co): Killed by the market (2026-12-05)</title>
+      <link>https://killedbyai.net/dead/flash-ai/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/flash-ai/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A Bengaluru shopping startup founded in 2022 by former Flipkart senior vice president Ranjith Boyanapalli. It began in April 2023 as an inbox that tracked online orders and rewards, and in September 2025 it became an AI shopping assistant that compared products and summarized reviews. It raised $12.5 million from Blume Ventures, PeerCapital, Binny Bansal and Kunal Shah, among others. Each AI answer cost tokens while affiliate money came only when someone bought, and Flash could not raise bridge funding. Its app, website, browser extension and WhatsApp bot went offline on December 5, 2026. Boyanapalli: &#x27;Being right about where a market is heading isn&#x27;t the same as building a business that lasts long enough to get there.&#x27;</description>
+      <category>startup</category>
+    </item>
     <item>
       <title>Tencent QClaw: Killed by Tencent (2026-12-24)</title>
       <link>https://killedbyai.net/dead/tencent-qclaw/</link>
@@ -229,22 +245,6 @@
       <guid isPermaLink="true">https://killedbyai.net/dead/gemini-omni-flash-preview-veo-3-1-previews/</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
       <description>Google&#x27;s video previews on the Gemini API all went on October 22, 2026: veo-3.1-generate-preview and veo-3.1-fast-generate-preview (October 2025), veo-3.1-lite-generate-preview (March 2026) and gemini-omni-flash-preview, which lived 114 days from its June 30 launch. All four point to gemini-omni-1.1-flash, GA since August 27. With Veo 2 and 3.0 already gone in June, no Veo model is left on the Gemini API.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>Vertex AI Open-Model MaaS (16 models): Killed by Google Cloud (2026-10-21)</title>
-      <link>https://killedbyai.net/dead/vertex-ai-open-model-maas-16-models/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/vertex-ai-open-model-maas-16-models/</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Google Cloud stopped managed serving for 16 open models on October 21, 2026: four DeepSeek endpoints (V3.1, V3.2, R1-0528 and DeepSeek-OCR), GLM-5 and 4.7, gpt-oss-20b, Kimi K2 Thinking, Llama 3.3 70B, MiniMax M2, two e5 embedding models and four Qwen3 variants. The weights stay on Model Garden; customers who want them now have to host them themselves. Notice was given July 21.</description>
-      <category>service</category>
-    </item>
-    <item>
-      <title>Gemini 2.5 Pro, Flash &amp; Flash-Lite (Vertex AI): Killed by Google (2026-10-20)</title>
-      <link>https://killedbyai.net/dead/gemini-2-5-pro-flash-flash-lite-vertex-ai/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/gemini-2-5-pro-flash-flash-lite-vertex-ai/</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The Gemini 2.5 family went GA on Vertex AI on June 17, 2025 (Flash-Lite on July 22) and hit its retirement date on October 20, 2026, after Google moved it from October 16. Google&#x27;s model table points users to gemini-3.8-flash, gemini-3.5-flash or gemini-3.5-flash-lite. A September customer notice, quoted publicly, said existing workloads could keep running into 2027; new projects were shut out. On the Gemini Developer API the models were never deprecated, but since September 18 only projects that already used them can call them.</description>
       <category>model</category>
     </item>
   </channel>

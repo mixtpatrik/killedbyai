@@ -24,5 +24,9 @@
   "2027-01-11": ["neeva", "openai-o1-mini", "google-gemini-3-pro-preview", "wsup-ai", "reve-ai-image-generation"],
   "2027-01-12": ["google-jamboard", "openai-o1-preview", "google-project-mariner", "microsoft-copilot-groups-podcasts-deep-research", "openai-gpt-5-o3-o3-pro-api"],
   "2027-01-13": ["openai-v1-edits-endpoint", "dot-new-computer", "claude-3-7-sonnet", "huxe", "excel-copilot-function"],
-  "2027-01-14": ["inflection-ai-pi", "playai-playht", "openai-sora", "github-models", "xai-grok-imagine-image-quality"]
+  "2027-01-14": ["inflection-ai-pi", "playai-playht", "openai-sora", "github-models", "xai-grok-imagine-image-quality"],
+  "2027-01-15": ["google-gemini-image-generation-people", "adept-ai-independent", "gpt-4-vision-preview", "cydoc", "amazon-nova-premier-nova-sonic"],
+  "2027-01-16": ["mcdonald-s-ai-drive-thru-ibm", "gpt-4-5-preview", "soul-machines", "google-imagen-vertex-ai", "google-opal"],
+  "2027-01-17": ["openai-ai-text-classifier", "gm-cruise", "untether-ai", "groq-llama-3-1-8b-instant-llama-3-3-70b-versatile", "chatgpt-standard-advanced-voice"],
+  "2027-01-18": ["embark-trucks", "character-ai-independent", "humane-ai-pin", "gpt-5-2-gpt-5-3-api-snapshots", "amazon-nova-canvas-nova-reel"]
 }
