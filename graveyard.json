@@ -1924,7 +1924,23 @@
       "title": "Weights AI shut down: what happened to weights.gg (2026)",
       "description": "Weights.gg closed on March 31, 2026 after announcing it was never profitable; OpenAI then acquired its voice-cloning tech and engineers. Timeline, reasons, and what happened to user voice models."
     },
-    "fundingM": 4
+    "fundingM": 4,
+    "timeline": [
+      {
+        "date": "2026-03-31",
+        "text": "Weights shuts down its hosted services, and every voice model stored only on the platform goes offline with them."
+      },
+      {
+        "date": "2026-05-15",
+        "text": "The New York Times reports that OpenAI bought Weights earlier in the year, taking its technology and a team of about six engineers. No financial terms are disclosed."
+      },
+      {
+        "date": "2026-05-19",
+        "text": "The FTC starts enforcing the platform rules of the TAKE IT DOWN Act, with a 48-hour removal requirement and penalties of up to $53,088 per violation."
+      }
+    ],
+    "replacement": "None. OpenAI has said it has no plans to revive Weights' Replay app or launch a comparable consumer voice-cloning app. Users who downloaded their RVC model files (.pth and .index) before March 31 can still run them locally with the open-source RVC tools.",
+    "aftermath": "Weights had raised about $4 million in venture capital, according to PitchBook. Its six engineers were spread across several OpenAI groups instead of being kept together for a new product. The catalog that drew users to the site, uploaded voice models of Taylor Swift, Kanye West, Samuel L. Jackson and other famous people, was also its biggest legal risk, and that risk grew through 2026: Taylor Swift filed trademark applications for her voice and likeness in April, and the federal TAKE IT DOWN Act became enforceable against platforms in May."
   },
   {
     "name": "Wsup AI",
@@ -1942,7 +1958,27 @@
     "seo": {
       "title": "Why did Wsup AI shut down? Closure timeline (June 2026)",
       "description": "Wsup.ai closed on June 19, 2026 after a staged wind-down announced in May. What the character-chat app was, why it died, and what happened to users' conversations and credits."
-    }
+    },
+    "timeline": [
+      {
+        "date": "2026-05-24",
+        "text": "Last day for new chats. Wsup had announced the wind-down earlier in May."
+      },
+      {
+        "date": "2026-05-25",
+        "text": "Accounts go read-only: users can open past conversations but cannot send messages."
+      },
+      {
+        "date": "2026-06-19",
+        "text": "Wsup.ai closes. Accounts, purchases, characters and chat histories are not transferred anywhere."
+      },
+      {
+        "date": "2026-07-29",
+        "text": "A paid press release announces a new service called WSUP AI. It is run by an operator with no link to the original app."
+      }
+    ],
+    "replacement": "None from the original team. The WSUP AI launched in July 2026 is a separate product from an unrelated operator, and it did not take over any accounts, characters, credits or chat histories from Wsup.ai.",
+    "aftermath": "The read-only weeks from May 25 to June 18 were the last chance to read and save conversations. Nothing carried over after that, including unused paid credits. The look-alike service that appeared six weeks later under almost the same name confuses searches for the old app, since any page about WSUP AI dated after June 2026 describes the new operator's product."
   },
   {
     "name": "HereAfter AI",
@@ -1960,7 +1996,39 @@
     "seo": {
       "title": "HereAfter AI shutting down: what happened (2026)",
       "description": "HereAfter AI, the app that let families talk to a recorded relative, posted a farewell notice in July 2026 and went dark in August. What it was, why it wound down, and how to recover recordings."
-    }
+    },
+    "timeline": [
+      {
+        "date": "2017-07-18",
+        "text": "Wired publishes James Vlahos's story of the Dadbot, a chatbot he built from recorded interviews with his dying father. The project became the starting point for HereAfter AI."
+      },
+      {
+        "date": "2021-11-16",
+        "text": "HereAfter AI launches: an app that interviews people about their lives and lets relatives ask questions later and hear the answers in the recorded voice."
+      },
+      {
+        "date": "2023-09",
+        "text": "The HereAfter AI app gets what turns out to be its last update."
+      },
+      {
+        "date": "2024-01",
+        "text": "Vlahos leaves the company."
+      },
+      {
+        "date": "2026-07-18",
+        "text": "A farewell notice is on the homepage. It tells families to email support@hereafter.ai to get recordings, with no deadline and no refund policy."
+      },
+      {
+        "date": "2026-08-18",
+        "text": "The HereAfter AI website stops loading."
+      },
+      {
+        "date": "2026-09-30",
+        "text": "hereafter.ai returns a 404 error, though app.hereafter.ai was still loading a day later."
+      }
+    ],
+    "replacement": "None. HereAfter AI named no successor service and offered no import into another app.",
+    "aftermath": "Plans cost $3.99, $5.99 and $7.99 a month, and only the $7.99 Unlimited plan let users download recordings as MP3 files. Everyone else depended on the support inbox for an export. The domain was listed for sale in July 2026. Most of the record of the closure comes from Afterlife.ai, a competing service, because HereAfter AI published no shutdown announcement of its own beyond the homepage notice."
   },
   {
     "name": "MAI-Code-1-Flash (GitHub Copilot)",
@@ -2168,7 +2236,35 @@
     "link": "https://www.digitaltoday.co.kr/en/view/105109/startup-reve-to-end-image-generation-service-after-openai-investment-sept-27",
     "description": "Reve's image generator (briefly the top-ranked text-to-image model on launch in March 2025) shut off at noon Pacific on September 27, the price of an investment from OpenAI, which also took its AI research team to lead multimodal work. The API went dark on August 14 and sign-ups stopped September 17; users have until October 31 to export, and September fees are refunded. Reve itself carries on without its image generator.",
     "dateAdded": "2026-09-29",
-    "slug": "reve-ai-image-generation"
+    "slug": "reve-ai-image-generation",
+    "timeline": [
+      {
+        "date": "2025-03-24",
+        "text": "Reve Image 1.0 launches. Co-founder and chief product officer Christian Cantrell previously had the same role at Stability AI."
+      },
+      {
+        "date": "2026-07-27",
+        "text": "Reve's blog post \"A New Chapter for Reve\" announces an investment from OpenAI. Members of the research team join OpenAI to lead multimodal research, and Reve says it will keep running as an independent company."
+      },
+      {
+        "date": "2026-09-17",
+        "text": "New sign-ups and paid subscriptions are suspended."
+      },
+      {
+        "date": "2026-09-18",
+        "text": "Reve announces that image generation will end."
+      },
+      {
+        "date": "2026-09-27",
+        "text": "Image generation stops at 12 p.m. Pacific."
+      },
+      {
+        "date": "2026-10-31",
+        "text": "Last day to download images made with Reve."
+      }
+    ],
+    "replacement": "None. Reve has not launched a successor image model, and the researchers who built Reve Image now lead multimodal research at OpenAI.",
+    "aftermath": "Reve Image went through versions 2.0 and 2.1, which added 4K output, before the shutdown. Paying users got their September fees refunded in mid-October. Eight weeks passed between the July post that said Reve would stay independent and the notice that switched off the product it was known for."
   },
   {
     "name": "Mistral Leanstral 1.5",
@@ -2533,7 +2629,39 @@
     "deathType": "startup-failed",
     "fundingM": 135,
     "link": "https://www.nzherald.co.nz/business/ai-casualty-once-high-flying-soul-machines-in-receivership/YCN66TQ7BJDFLAMSWGKQCIJNN4/",
-    "description": "A New Zealand maker of AI 'Digital People' avatars, co-founded in 2016 by Greg Cross and Mark Sagar, a two-time Sci-Tech Academy Award winner for facial-capture work at Weta Digital. It raised more than US$135M (about NZ$225M) from backers including Horizons Ventures, SoftBank Vision Fund 2, Salesforce Ventures and Temasek. On February 5, 2026 KPMG's Leon Bowker and Luke Norman were appointed receivers. On September 28, 2026 AppDirect announced it had acquired Soul Machines on undisclosed terms and would build the avatars into Devs.ai, so the faces live on with a different employer."
+    "description": "A New Zealand maker of AI 'Digital People' avatars, co-founded in 2016 by Greg Cross and Mark Sagar, a two-time Sci-Tech Academy Award winner for facial-capture work at Weta Digital. It raised more than US$135M (about NZ$225M) from backers including Horizons Ventures, SoftBank Vision Fund 2, Salesforce Ventures and Temasek. On February 5, 2026 KPMG's Leon Bowker and Luke Norman were appointed receivers. On September 28, 2026 AppDirect announced it had acquired Soul Machines on undisclosed terms and would build the avatars into Devs.ai, so the faces live on with a different employer.",
+    "timeline": [
+      {
+        "date": "2016",
+        "text": "Soul Machines is spun out of the University of Auckland by Greg Cross and Mark Sagar. It goes on to raise about US$135 million across six rounds."
+      },
+      {
+        "date": "2023-07",
+        "text": "Headcount reaches 253; a year later it is down to 70."
+      },
+      {
+        "date": "2023-09",
+        "text": "Co-founder and CEO Greg Cross leaves."
+      },
+      {
+        "date": "2024-06",
+        "text": "Co-founder Mark Sagar steps down as a director."
+      },
+      {
+        "date": "2026-02-05",
+        "text": "KPMG's Leon Bowker and Luke Norman are appointed receivers over all of Soul Machines' assets, under a security deed held by its largest shareholder, Bartok International, for convertible noteholders. The company has 45 staff."
+      },
+      {
+        "date": "2026-04-13",
+        "text": "NBR reports that the first receivers' report shows Soul Machines owes creditors more than $19.5 million."
+      },
+      {
+        "date": "2026-09-28",
+        "text": "AppDirect announces it has acquired Soul Machines, on undisclosed terms, and will run it as a standalone business."
+      }
+    ],
+    "replacement": "Soul Machines itself, under AppDirect. The avatars stay on sale (the Pro plan listed $29,160 a year for 120,000 interactive minutes in September 2026) and are due to become available in apps built on Devs.ai, AppDirect's app-building platform.",
+    "aftermath": "Big-name customers had left before the receivership: ANZ retired its avatar Jamie in early 2022, and Air New Zealand replaced Sophie with an in-house assistant. Its UK accounts to March 2023 showed $12.3 million in cash against $38.1 million of net outflows for the year. Under Soul Machines' published terms, the company owns the Digital People and Custom Avatars it builds for customers, so those rights passed to AppDirect with the rest of the assets. Customers who end their contracts must delete the avatars and have 30 days to ask for a backup of their data."
   },
   {
     "name": "PlayAI (PlayHT)",

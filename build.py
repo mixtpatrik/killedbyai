@@ -117,6 +117,15 @@ def fmt_date(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%B %-d, %Y")
 
 
+def fmt_tl_date(d):
+    """Timeline dates may be a full date, a month (YYYY-MM) or a year (YYYY) when sources give no day."""
+    if len(d) == 4:
+        return d
+    if len(d) == 7:
+        return datetime.strptime(d, "%Y-%m").strftime("%B %Y")
+    return fmt_date(d)
+
+
 def fmt_month(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%b %Y")
 
@@ -607,7 +616,7 @@ def render_product(item, ordered, idx, tpl, total, killer_counts):
     # optional long-form sections
     sections = []
     if item.get("timeline"):
-        rows = "".join(f'<li><time datetime="{esc(t["date"])}">{fmt_date(t["date"])}</time><p>{esc(t["text"])}</p></li>' for t in item["timeline"])
+        rows = "".join(f'<li><time datetime="{esc(t["date"])}">{fmt_tl_date(t["date"])}</time><p>{esc(t["text"])}</p></li>' for t in item["timeline"])
         sections.append(f'<section class="sec"><h2>Timeline</h2><ol class="timeline">{rows}</ol></section>')
     if item.get("replacement"):
         sections.append(f'<section class="sec"><h2>What replaced {esc(name)}</h2><p>{esc(item["replacement"])}</p></section>')
