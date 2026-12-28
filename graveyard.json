@@ -347,18 +347,45 @@
     "slug": "amazon-alexa-original-ai"
   },
   {
-    "name": "Stability AI (Stable Diffusion Creator)",
-    "dateOpen": "2020-01-01",
-    "dateClose": "2024-06-01",
-    "description": "The company behind Stable Diffusion, the open-source model that opened up AI image generation to the public. After CEO Emad Mostaque resigned amid financial turmoil and copyright lawsuits, the company struggled to survive as a going concern.",
-    "type": "startup",
-    "causeOfDeath": "Financial Collapse",
+    "name": "Stability AI Image API",
+    "dateOpen": "2022-08-22",
+    "dateClose": "2026-12-10",
+    "description": "Stability AI sold Stable Diffusion and its successors through a hosted API, from SDXL 1.0 to Stable Image Ultra, Stable Image Core, SD 3.5 and two 3D models. At 11:59 PM EST on December 10, 2026, Stability retired its image, 3D and legacy endpoints, and requests to them stopped working. The release notes give no reason and say the API now focuses on audio.",
+    "type": "service",
+    "causeOfDeath": "Strategic Pivot",
     "killedBy": "Itself",
-    "link": "https://www.forbes.com/sites/kenrickcai/2024/03/29/stability-ai-ceo-emad-mostaque-resigns/",
-    "deathType": "startup-failed",
-    "fundingM": 101,
+    "link": "https://docs.stability.ai/release-notes",
+    "deathType": "product-killed",
     "dateAdded": "2026-03-26",
-    "slug": "stability-ai-stable-diffusion-creator"
+    "slug": "stability-ai-stable-diffusion-creator",
+    "collateral": "Every /v2alpha endpoint, Stable Fast 3D, Stable Point Aware 3D, and the legacy v1 and gRPC engines (SDXL 1.0, SD 1.6). API keys, credits and the account and balance endpoints still work, but none of them can generate an image.",
+    "replacement": "Stability names no replacement for image or 3D. Its API now serves Stable Audio 3.0, Stable Audio 2.5 and Signature Models.",
+    "timeline": [
+      {
+        "date": "2022-08",
+        "text": "Stable Diffusion is released to the public."
+      },
+      {
+        "date": "2024-03",
+        "text": "CEO Emad Mostaque resigns."
+      },
+      {
+        "date": "2024-10-11",
+        "text": "Stability deprecates its older SD 2.1, SDXL beta, SDXL 0.9 and ESRGAN upscaler models on the API."
+      },
+      {
+        "date": "2025-07-24",
+        "text": "The Stable Video Diffusion and Stable Diffusion 1.6 APIs stop working."
+      },
+      {
+        "date": "2026-05-20",
+        "text": "Stable Audio 3.0 launches on the API."
+      },
+      {
+        "date": "2026-12-10",
+        "text": "The image, 3D and legacy APIs are retired at 11:59 PM EST."
+      }
+    ]
   },
   {
     "name": "Google AI Test Kitchen",
@@ -440,20 +467,6 @@
     "slug": "neeva"
   },
   {
-    "name": "Jasper AI (Original Platform)",
-    "dateOpen": "2021-01-01",
-    "dateClose": "2025-06-01",
-    "description": "One of the first AI writing unicorns, valued at $1.5B. Jasper's 'wrapper' business model collapsed as GPT-4o and Claude made its core features available for free or at a fraction of the cost.",
-    "type": "startup",
-    "causeOfDeath": "Feature Parity",
-    "killedBy": "OpenAI / Anthropic",
-    "link": "https://www.jasper.ai/",
-    "deathType": "startup-failed",
-    "fundingM": 125,
-    "dateAdded": "2026-03-26",
-    "slug": "jasper-ai-original-platform"
-  },
-  {
     "name": "OpenAI GPT-3.5 Turbo",
     "dateOpen": "2022-11-30",
     "dateClose": "2026-10-23",
@@ -529,20 +542,6 @@
     "fundingM": 100,
     "dateAdded": "2026-03-26",
     "slug": "writer-gpt-wrapper-era"
-  },
-  {
-    "name": "Siri (Classic)",
-    "dateOpen": "2011-10-14",
-    "dateClose": "2025-06-01",
-    "description": "Apple's voice assistant, the early mover that defined the category. After over a decade of stagnation, Apple announced a full Siri rewrite powered by Apple Intelligence LLMs, effectively killing the original system.",
-    "type": "app",
-    "causeOfDeath": "Replaced by AI",
-    "killedBy": "Apple Intelligence",
-    "link": "https://www.apple.com/apple-intelligence/",
-    "collateral": "A decade of 'Hey Siri' muscle memory and custom Shortcuts workflows being rebuilt from scratch for Apple Intelligence.",
-    "deathType": "product-killed",
-    "dateAdded": "2026-03-26",
-    "slug": "siri-classic"
   },
   {
     "name": "Midjourney Free Tier",
@@ -860,20 +859,6 @@
       "description": "The original GPT-4 left ChatGPT on April 30, 2025 and the API on October 23, 2026. Every GPT-4 deprecation date in one place."
     },
     "slug": "gpt-4-original"
-  },
-  {
-    "name": "OpenAI GPT Store",
-    "dateOpen": "2024-01-10",
-    "dateClose": "2025-03-01",
-    "description": "OpenAI's marketplace for custom GPTs, launched as the 'App Store moment' for AI. Revenue sharing never materialized, discovery was broken, and most GPTs saw near-zero usage while OpenAI let the store drift down its priority list and focused on API and enterprise products. The GPTs it was built to sell are themselves scheduled for retirement on December 11, 2026.",
-    "type": "service",
-    "causeOfDeath": "Low Adoption",
-    "killedBy": "OpenAI",
-    "link": "https://openai.com/index/introducing-the-gpt-store/",
-    "collateral": "Creators who built and marketed custom GPTs saw their work become undiscoverable. Revenue sharing never materialized.",
-    "deathType": "feature-removed",
-    "dateAdded": "2026-03-26",
-    "slug": "openai-gpt-store"
   },
   {
     "name": "Replika (Romantic Mode)",
@@ -3415,9 +3400,12 @@
     "killedBy": "OpenAI",
     "deathType": "feature-removed",
     "link": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
-    "description": "Custom GPTs were announced at OpenAI's first DevDay on November 6, 2023 and replaced ChatGPT Plugins. On December 11, 2026 they were themselves replaced by plugins. OpenAI said timing 'can vary by account and workspace': some Enterprise workspaces lost GPT creation on October 26, and approved deferrals run to February 11, 2027. Each GPT's instructions became a skill and its knowledge files carried over.",
+    "description": "Custom GPTs were announced at OpenAI's first DevDay on November 6, 2023 and replaced ChatGPT Plugins. On December 11, 2026 they were themselves replaced by plugins and left the GPT directory, which OpenAI had opened as the GPT Store on January 10, 2024. OpenAI said timing 'can vary by account and workspace': some Enterprise workspaces lost GPT creation on October 26, and approved deferrals run to February 11, 2027. Each GPT's instructions became a skill and its knowledge files carried over.",
     "collateral": "Conversations with GPTs, the chosen model, sharing settings and Custom Actions were not migrated. Voice chats inside GPTs ended on the same day.",
-    "replacement": "ChatGPT plugins (shared across ChatGPT and Codex), with each GPT's instructions converted into a skill."
+    "replacement": "ChatGPT plugins (shared across ChatGPT and Codex), with each GPT's instructions converted into a skill.",
+    "aliases": [
+      "openai-gpt-store"
+    ]
   },
   {
     "name": "ChatGPT Standard & Advanced Voice",

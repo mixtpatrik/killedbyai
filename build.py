@@ -1753,6 +1753,9 @@ def validate(data, ldata, cs_data):
         for old in item.get("aliases", []):
             if old in slugs:
                 warnings.append(f"graveyard: alias '{old}' of '{item.get('name')}' is used by both a live page and a redirect")
+    for old in RETIRED_REDIRECTS:
+        if old in slugs:
+            warnings.append(f"graveyard: retired slug '{old}' is used by a live page")
 
     graveyard_names = {i.get("name", "").lower() for i in data}
     for item in cs_data:
@@ -1797,6 +1800,13 @@ HARD_WARNING = re.compile(r"duplicate|used by both|\(future\)|already in the gra
 
 RETIRED_TOMBSTONES = {  # slug -> coming-soon.json name it now redirects to
     "google-gemini-2-5-flash-image-nano-banana": 'Google Gemini 2.5 Flash Image ("Nano Banana")',
+}
+
+# Tombstones removed because the product never died, and that no other entry covers.
+# Their URLs get Google clicks, so each keeps a redirect stub to a related page (path under SITE_URL).
+RETIRED_REDIRECTS = {
+    "jasper-ai-original-platform": "guides/why-ai-products-die/",
+    "siri-classic": "guides/why-ai-products-die/",
 }
 
 REDIRECT_STUB = """<!DOCTYPE html>
@@ -2425,6 +2435,9 @@ def main():
         for old in item.get("aliases", []):   # renamed entries keep their old URL as a redirect stub
             od = ROOT / "dead" / old; od.mkdir(parents=True, exist_ok=True)
             (od / "index.html").write_text(REDIRECT_STUB.format(target=product_url(item)))
+    for old, path in RETIRED_REDIRECTS.items():
+        od = ROOT / "dead" / old; od.mkdir(parents=True, exist_ok=True)
+        (od / "index.html").write_text(REDIRECT_STUB.format(target=f"{SITE_URL}{path}"))
     list_tpl = read_template("list-template.html")
     render_index_pages(data, killer_counts, list_tpl)
     job_pages = render_jobs_pages(json.loads((ROOT / "layoffs.json").read_text()), list_tpl) if (ROOT / "layoffs.json").exists() else []
