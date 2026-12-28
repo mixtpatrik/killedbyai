@@ -952,7 +952,19 @@
     "deathType": "hardware-failed",
     "fundingM": 54,
     "dateAdded": "2026-03-26",
-    "slug": "moxie-robot"
+    "slug": "moxie-robot",
+    "timeline": [
+      {
+        "date": "2024-12-10",
+        "text": "Axios reports that Embodied has told customers Moxie robots will stop working, likely within days; the $799 robot comes with no refunds."
+      },
+      {
+        "date": "2024-12-30",
+        "text": "Moxie owners receive instructions for OpenMoxie, open-source software that lets them run the robot locally."
+      }
+    ],
+    "replacement": "OpenMoxie, community-maintained software posted on GitHub, lets owners keep a Moxie talking through a chatbot service of their choice, such as Google's or OpenAI's. Conversations then fall under that chatbot company's policies instead of Embodied's.",
+    "aftermath": "Embodied said a lead investor had been ready to close a funding round but \"at the last minute, they withdrew leaving us with no viable options to continue operations.\" Moxie was designed for children aged 5 to 10 and needed a constant connection to Embodied's cloud AI, so the server shutdown ended every robot's features at once. Embodied did not release the robot's base IP, which means it could still be bought by someone in the future."
   },
   {
     "name": "Google Gemini Image Generation (People)",
@@ -979,7 +991,27 @@
     "deathType": "acqui-hired",
     "fundingM": 415,
     "dateAdded": "2026-03-26",
-    "slug": "adept-ai-independent"
+    "slug": "adept-ai-independent",
+    "timeline": [
+      {
+        "date": "2024-06-28",
+        "text": "Adept agrees to license its agent technology and models to Amazon. CEO David Luan and co-founders Augustus Odena, Maxwell Nye, Erich Elsen and Kelsey Szot join Amazon with other staff, and head of engineering Zach Brock becomes Adept's CEO."
+      },
+      {
+        "date": "2024-12",
+        "text": "Amazon formally sets up its AGI Lab, home of the former Adept team, in a year when the FTC reportedly examined the deal."
+      },
+      {
+        "date": "2025-03",
+        "text": "Amazon announces Nova Act, the agent technology Luan's team built, and makes it generally available on AWS at re:Invent in December 2025."
+      },
+      {
+        "date": "2026-02-24",
+        "text": "Luan announces he is leaving Amazon, the fourth of the five Adept co-founders to go."
+      }
+    ],
+    "replacement": "Amazon Nova Act, the AWS agent service built by the team that came from Adept. Adept itself kept operating with its remaining staff under Brock, refocused on enterprise agent products.",
+    "aftermath": "The co-founders did not stay long at Amazon. Elsen left after four months for Databricks, and Odena and Nye left after about a year to join Meta as research scientists. Szot was the only co-founder still on the AGI team after Luan's exit. Before the deal, Adept had raised more than $415 million from backers including Nvidia, Atlassian, Workday and Greylock, at a valuation of around $1 billion."
   },
   {
     "name": "Limitless Pendant (Rewind AI)",
@@ -1969,7 +2001,27 @@
     "link": "https://github.com/FlowiseAI/Flowise/discussions/6727",
     "description": "The open-source drag-and-drop LLM builder with 55,000 GitHub stars, which Workday bought in August 2025, froze feature development on July 29, 2026, archived the repository on August 13 and declared end of life on August 31. Maintainer HenryHengZJ was frank about the cause: \"the typical rigid workflow low-code approach quickly hits the limit when it comes to complexity\" as developers hand complex work to coding agents instead. A tool for building AI without code, killed by AI that writes code. The Apache-2.0 source stays up for forks.",
     "dateAdded": "2026-09-09",
-    "slug": "flowise"
+    "slug": "flowise",
+    "timeline": [
+      {
+        "date": "2025-08",
+        "text": "Workday buys Flowise, the open-source drag-and-drop builder for LLM apps."
+      },
+      {
+        "date": "2026-07-29",
+        "text": "The maintainers announce the wind-down. Feature development stops at once, and new pull requests are no longer reviewed."
+      },
+      {
+        "date": "2026-08-13",
+        "text": "The GitHub repository becomes a public archive with issues and pull requests locked, and the npm packages and Docker images are marked deprecated."
+      },
+      {
+        "date": "2026-08-31",
+        "text": "End of life: the core team leaves the project's Discord and GitHub."
+      }
+    ],
+    "replacement": "No official successor. The code stays on GitHub under the Apache 2.0 license, and the maintainers encourage teams to fork it for internal updates or start community forks.",
+    "aftermath": "Teams that run Flowise themselves can keep their installs, but they now patch and update them on their own, because the npm packages and Docker images get no more releases. The maintainers' explanation was that coding agents now take on the complex work that low-code workflow tools were built for. Their goodbye post ended: \"We are super super grateful for your support over the years.\""
   },
   {
     "name": "Weights (weights.gg)",
@@ -2407,7 +2459,27 @@
     "deathType": "product-killed",
     "link": "https://support.google.com/labs/answer/16689296",
     "description": "Google Labs' AI concepting board: an open canvas where Google's Nano Banana image model generated, remixed and edited pictures into mood boards and presentations. It launched as a US-only public beta on September 23, 2025, spread to more than 180 countries that October, and was taken offline on September 28, 2026, a year and five days later. Google said it had 'learned a lot from this experiment' and would apply the lessons to 'future Google Labs explorations and creative tooling.' It follows Whisk and Doppl, two other Labs experiments Google shut down on April 30, 2026.",
-    "collateral": "Boards, generated images, uploaded assets and prompt history were permanently deleted, and shared board links and presentations stopped working. Export was one board at a time, as a zip of PNGs."
+    "collateral": "Boards, generated images, uploaded assets and prompt history were permanently deleted, and shared board links and presentations stopped working. Export was one board at a time, as a zip of PNGs.",
+    "timeline": [
+      {
+        "date": "2025-09-23",
+        "text": "Mixboard launches as a US-only public beta in Google Labs."
+      },
+      {
+        "date": "2025-10",
+        "text": "A month after launch, Mixboard opens to more than 180 countries."
+      },
+      {
+        "date": "2026-04-30",
+        "text": "Google shuts down two other Labs experiments, Whisk and Doppl."
+      },
+      {
+        "date": "2026-09-28",
+        "text": "Mixboard goes offline. Shared board links and presentations now show a shutdown notice."
+      }
+    ],
+    "replacement": "None. Google's help page names no successor and only suggests trying other Google Labs tools at labs.google.",
+    "aftermath": "Boards could be exported one at a time until the last day, through More and then Download as PNG, which gave a .zip file of the board's images. Google offered no Takeout export and sent questions to mixboard-help@google.com. Once Mixboard closed, all boards, images, uploads and prompt history were permanently deleted."
   },
   {
     "name": "Perplexity Sonar Chat Completions API",
@@ -2583,7 +2655,19 @@
     "deathType": "feature-removed",
     "link": "https://support.microsoft.com/en-us/microsoft-365-copilot/frequently-asked-questions-about-retired-copilot-features",
     "description": "Microsoft's experimental sandbox for consumer Copilot, launched October 1, 2024 with Think Deeper, with Copilot Vision following soon after. Its biggest graduates had long since moved into the main app. On September 29, 2026 Labs was retired as part of the unified Copilot app, and Microsoft pointed early-access users to 'Frontier in Copilot' and the MAI Playground. What remained, experiments such as 3D and audio generation, died with it.",
-    "collateral": "3D assets, audio clips and other content generated in Labs experiments did not carry forward unless downloaded before the account update."
+    "collateral": "3D assets, audio clips and other content generated in Labs experiments did not carry forward unless downloaded before the account update.",
+    "timeline": [
+      {
+        "date": "2024-10-01",
+        "text": "Copilot Labs launches as the early-access area of consumer Copilot, starting with Think Deeper. Copilot Vision follows soon after."
+      },
+      {
+        "date": "2026-09-29",
+        "text": "Copilot Labs and its experiments are retired as part of the unified Copilot app update. Microsoft notes the timing may vary by account."
+      }
+    ],
+    "replacement": "Microsoft points early-access users to Frontier in Copilot and the MAI Playground, and warns that availability and features may differ from what Labs offered.",
+    "aftermath": "Microsoft described the move as consolidating its experiments and early-access programs into one approach. Content made inside Labs experiments, such as 3D assets and audio clips, does not carry forward after the update, so anything not saved or downloaded beforehand is lost. The features that had graduated from Labs, Think Deeper and Copilot Vision among them, were already part of the main Copilot app."
   },
   {
     "name": "Microsoft Edge Real-Time Video Translation",
