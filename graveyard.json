@@ -448,7 +448,43 @@
     "link": "https://developers.openai.com/api/docs/deprecations",
     "deathType": "model-upgrade",
     "dateAdded": "2026-03-26",
-    "slug": "openai-gpt-3-5-turbo"
+    "slug": "openai-gpt-3-5-turbo",
+    "timeline": [
+      {
+        "date": "2022-11-30",
+        "text": "ChatGPT launches on a GPT-3.5 model."
+      },
+      {
+        "date": "2023-06-13",
+        "text": "OpenAI gives notice that the first API snapshot, gpt-3.5-turbo-0301, will be retired; the date is later set for September 2024."
+      },
+      {
+        "date": "2023-11-06",
+        "text": "Notice follows for gpt-3.5-turbo-0613 and gpt-3.5-turbo-16k-0613."
+      },
+      {
+        "date": "2024-09-13",
+        "text": "The 0301, 0613 and 16k-0613 snapshots are shut down, with gpt-3.5-turbo named as the replacement."
+      },
+      {
+        "date": "2025-09-26",
+        "text": "OpenAI announces that gpt-3.5-turbo-1106 and gpt-3.5-turbo-instruct will shut down a year later."
+      },
+      {
+        "date": "2026-04-22",
+        "text": "Notice for the last snapshot: gpt-3.5-turbo-0125, together with the gpt-3.5-turbo alias and gpt-3.5-turbo-completions."
+      },
+      {
+        "date": "2026-09-28",
+        "text": "gpt-3.5-turbo-1106 and gpt-3.5-turbo-instruct are shut down."
+      },
+      {
+        "date": "2026-10-23",
+        "text": "gpt-3.5-turbo-0125, the bare gpt-3.5-turbo name and gpt-3.5-turbo-completions are shut down, ending the GPT-3.5 Turbo line."
+      }
+    ],
+    "replacement": "gpt-5.6-terra, which OpenAI's deprecations page names as the replacement for every GPT-3.5 Turbo model retired in 2026, including gpt-3.5-turbo-instruct.",
+    "aftermath": "Apps that called the plain gpt-3.5-turbo alias kept working through the 2024 retirements, because the alias moved to a newer snapshot each time. The October 2026 shutdown removed the alias itself, so code that had never pinned a version stopped working on that date. Each notice came with at least six months' warning; the last one gave six months, from April 22 to October 23."
   },
   {
     "name": "Samsung Gauss (first generation)",
@@ -731,16 +767,40 @@
   },
   {
     "name": "NYC MyCity Chatbot",
-    "dateOpen": "2024-10-01",
-    "dateClose": "2024-12-01",
-    "description": "New York City's AI chatbot meant to help residents with business and housing info. Instead, it told business owners they could legally steal workers' tips, fire employees who report sexual harassment, and serve food nibbled by rodents. Taken down after public outrage.",
+    "dateOpen": "2023-10-16",
+    "dateClose": "2026-02-04",
+    "description": "New York City's AI chatbot for business owners, launched by Mayor Eric Adams in October 2023 on Microsoft's cloud platform. Within months it was telling business owners they could take workers' tips, fire employees who report sexual harassment and serve food nibbled by rodents, and telling landlords they could turn away Section 8 tenants. Adams kept it running and promised to fix it. His successor, Zohran Mamdani, called it 'functionally unusable' and cut it in January 2026 to save money; the city's page announced on February 4 that its beta test had ended.",
     "type": "service",
     "causeOfDeath": "Dangerous Misinformation",
     "killedBy": "NYC Government",
-    "link": "https://www.cio.com/article/190888/5-famous-analytics-and-ai-disasters.html",
+    "link": "https://themarkup.org/artificial-intelligence/2026/01/30/mamdani-to-kill-the-nyc-ai-chatbot-we-caught-telling-businesses-to-break-the-law",
     "deathType": "product-killed",
     "dateAdded": "2026-03-26",
-    "slug": "nyc-mycity-chatbot"
+    "slug": "nyc-mycity-chatbot",
+    "timeline": [
+      {
+        "date": "2023-10-16",
+        "text": "Mayor Eric Adams releases the city's AI action plan, and the MyCity business chatbot launches in beta, built on Microsoft's cloud platform."
+      },
+      {
+        "date": "2024-03-29",
+        "text": "The Markup and THE CITY publish tests showing the bot telling bosses they can take workers' tips and telling landlords they can refuse tenants with Section 8 vouchers. It also says businesses can refuse cash, despite a 2020 city law against that, and gets the minimum wage wrong."
+      },
+      {
+        "date": "2024-04-02",
+        "text": "Adams defends the bot: \"we're gonna fix them, and we're going to have the best chatbot system on the globe.\""
+      },
+      {
+        "date": "2026-01",
+        "text": "Mayor Zohran Mamdani calls the chatbot \"functionally unusable\" and lists it among cuts to close a $12 billion budget shortfall."
+      },
+      {
+        "date": "2026-02-04",
+        "text": "The city's page says the chatbot's beta test has ended."
+      }
+    ],
+    "replacement": "None. The city has not announced a new chatbot for business owners.",
+    "aftermath": "Mamdani said the bot was costing the administration around half a million dollars, and building its foundations reportedly cost nearly $600,000. It stayed online for about 22 months after reporters first showed it giving illegal advice, with the Adams administration saying it would improve over time."
   },
   {
     "name": "Adobe Animate",
@@ -2734,7 +2794,31 @@
     "deathType": "startup-failed",
     "link": "https://news.bgov.com/ip-law/voice-actors-suit-against-lovo-paused-amid-ai-firms-bankruptcy",
     "description": "A Berkeley AI voiceover and voice-cloning startup, founded in 2019, behind the Genny text-to-speech studio. LOVO filed for Chapter 7 liquidation on May 27, 2026, listing $245,224 in assets against $17,788 in liabilities. The filing landed less than three weeks before a June 16 hearing on its motion to dismiss Lehrman & Sage v. Lovo, a class action by voice actors who say their voices were cloned without permission; the bankruptcy automatically stayed the case. Paying customers had been reporting on Trustpilot since late April that they were locked out of their accounts.",
-    "collateral": "Paying users lost access to their accounts and generated voiceovers, and the voice actors' class action is frozen by the bankruptcy stay."
+    "collateral": "Paying users lost access to their accounts and generated voiceovers, and the voice actors' class action is frozen by the bankruptcy stay.",
+    "timeline": [
+      {
+        "date": "2019",
+        "text": "LOVO is founded in Berkeley to make AI voiceovers. Its Genny studio later adds text-to-speech and voice cloning."
+      },
+      {
+        "date": "2024-05",
+        "text": "Voice actors Paul Lehrman and Linnea Sage sue Lovo Inc. in federal court in New York, accusing it of training its platform on their voices without proper permission."
+      },
+      {
+        "date": "2026-04",
+        "text": "Paying customers start posting on Trustpilot that they are locked out of their accounts."
+      },
+      {
+        "date": "2026-05-27",
+        "text": "LOVO files for Chapter 7 liquidation, estimating $245,224 in assets and $17,788 in liabilities."
+      },
+      {
+        "date": "2026-05-28",
+        "text": "Judge J. Paul Oetken stays the voice actors' lawsuit because of the bankruptcy, halting a June 16 hearing on LOVO's motion to dismiss."
+      }
+    ],
+    "replacement": "None. Chapter 7 is a liquidation, not a reorganization, so the company is not coming back, and LOVO named no service to move to.",
+    "aftermath": "The automatic stay froze Lehrman and Sage's case before the court could rule on LOVO's motion to dismiss. LOVO has not explained the filing in public, and its petition lists more assets than liabilities, so unpaid debt alone does not account for it. Customers who lost access in April got no announced window to download their projects or voice clones."
   },
   {
     "name": "Untether AI",
