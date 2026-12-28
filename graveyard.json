@@ -3018,5 +3018,35 @@
     "description": "Tencent's take on the OpenClaw 'lobster' agent: an AI assistant driven from WeChat that operated your PC remotely, organizing files, running scheduled tasks and handling multi-step jobs. It opened to everyone on March 20, 2026, at the height of China's lobster craze. On September 24 Tencent stopped new sign-ups, purchases and renewals, citing 'business adjustments', and service ended at midnight Beijing time on December 24. It lasted nine months, while Tencent moved users to its WorkBuddy agent.",
     "collateral": "Users can log in to download backups until March 24, 2027. After that their data is deleted unless the law requires Tencent to keep it.",
     "replacement": "Tencent WorkBuddy."
+  },
+  {
+    "name": "Inception Mercury API",
+    "slug": "inception-mercury-api",
+    "dateAdded": "2026-12-28",
+    "dateOpen": "2025-02-25",
+    "dateClose": "2026-12-28",
+    "type": "service",
+    "causeOfDeath": "Product Cleanup",
+    "killedBy": "Inception Labs",
+    "deathType": "product-killed",
+    "link": "https://docs.inceptionlabs.ai/support/wind-down",
+    "description": "Inception Labs introduced Mercury on February 25, 2025 as 'the first-ever commercial-scale diffusion-based large language models': instead of writing one token after another, the models refine a whole draft at once, which let them answer at roughly 1,000 tokens per second. Mercury 2 and Mercury 2.5 followed, sold through Inception's own API and through hosts such as OpenRouter. Then Inception wrote: 'After careful consideration, we've made the decision to wind down the Mercury API.' It stayed fully available through December 28, 2026, and Inception gave no reason.",
+    "collateral": "After December 28 requests to api.inceptionlabs.ai stop being served, and the Inception Platform dashboard closes with its request logs and billing history.",
+    "replacement": "None named. Inception told customers to move their apps to another provider."
+  },
+  {
+    "name": "Flash AI (Flash.co)",
+    "slug": "flash-ai",
+    "dateAdded": "2026-12-28",
+    "dateOpen": "2023-04-01",
+    "dateClose": "2026-12-05",
+    "type": "startup",
+    "causeOfDeath": "Funding Collapse",
+    "killedBy": "Market",
+    "deathType": "startup-failed",
+    "fundingM": 12.5,
+    "link": "https://inc42.com/buzz/blume-backed-flash-ai-to-shut-down-after-failing-to-raise-fresh-capital/",
+    "description": "A Bengaluru shopping startup founded in 2022 by former Flipkart senior vice president Ranjith Boyanapalli. It began in April 2023 as an inbox that tracked online orders and rewards, and in September 2025 it became an AI shopping assistant that compared products and summarized reviews. It raised $12.5 million from Blume Ventures, PeerCapital, Binny Bansal and Kunal Shah, among others. Each AI answer cost tokens while affiliate money came only when someone bought, and Flash could not raise bridge funding. Its app, website, browser extension and WhatsApp bot went offline on December 5, 2026. Boyanapalli: 'Being right about where a market is heading isn't the same as building a business that lasts long enough to get there.'",
+    "collateral": "The app and extension were pulled from download on December 15, and user data is deleted by January 5, 2027."
   }
 ]
