@@ -67,10 +67,7 @@
     "link": "https://support.microsoft.com/en-us/topic/end-of-support-for-cortana-in-windows-and-teams-d025b39f-ee5b-4836-a954-0ab646ee1efa",
     "deathType": "product-killed",
     "dateAdded": "2026-03-26",
-    "slug": "microsoft-cortana",
-    "aliases": [
-      "siri-classic"
-    ]
+    "slug": "microsoft-cortana"
   },
   {
     "name": "IBM Watson Marketing",

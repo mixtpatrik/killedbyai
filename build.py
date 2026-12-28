@@ -1806,6 +1806,7 @@ RETIRED_TOMBSTONES = {  # slug -> coming-soon.json name it now redirects to
 # Their URLs get Google clicks, so each keeps a redirect stub to a related page (path under SITE_URL).
 RETIRED_REDIRECTS = {
     "jasper-ai-original-platform": "guides/why-ai-products-die/",
+    "siri-classic": "guides/why-ai-products-die/",
 }
 
 REDIRECT_STUB = """<!DOCTYPE html>
