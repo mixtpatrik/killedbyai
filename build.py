@@ -1807,6 +1807,8 @@ RETIRED_TOMBSTONES = {  # slug -> coming-soon.json name it now redirects to
 RETIRED_REDIRECTS = {
     "jasper-ai-original-platform": "guides/why-ai-products-die/",
     "siri-classic": "guides/why-ai-products-die/",
+    "writer-gpt-wrapper-era": "guides/why-ai-products-die/",
+    "amazon-alexa-original-ai": "guides/why-ai-products-die/",
 }
 
 REDIRECT_STUB = """<!DOCTYPE html>
