@@ -25,7 +25,23 @@
     "collateral": "Developers who built and monetized plugins lost their distribution channel. User workflows built around specific plugins broke.",
     "deathType": "feature-removed",
     "dateAdded": "2026-03-26",
-    "slug": "chatgpt-plugins"
+    "slug": "chatgpt-plugins",
+    "timeline": [
+      {
+        "date": "2023-03-23",
+        "text": "OpenAI opens ChatGPT plugins in beta, letting ChatGPT browse the web, run code and call outside services such as Expedia and Zapier."
+      },
+      {
+        "date": "2024-03-19",
+        "text": "The plugin store closes. Users can no longer install plugins or start new conversations with the ones they have."
+      },
+      {
+        "date": "2024-04-09",
+        "text": "Existing plugin conversations can no longer be continued, and the plugins beta ends."
+      }
+    ],
+    "replacement": "GPTs. OpenAI moved the same idea into custom GPTs, which call outside services through actions, and developers rebuilt their plugins as GPTs listed in the GPT Store.",
+    "aftermath": "Plugins lasted about a year. Users got three weeks between the store closing on March 19 and the last plugin conversations ending on April 9. The GPTs that replaced them are on their own retirement schedule, set for December 11, 2026."
   },
   {
     "name": "Meta Galactica",
@@ -448,7 +464,43 @@
     "link": "https://developers.openai.com/api/docs/deprecations",
     "deathType": "model-upgrade",
     "dateAdded": "2026-03-26",
-    "slug": "openai-gpt-3-5-turbo"
+    "slug": "openai-gpt-3-5-turbo",
+    "timeline": [
+      {
+        "date": "2022-11-30",
+        "text": "ChatGPT launches on a GPT-3.5 model."
+      },
+      {
+        "date": "2023-06-13",
+        "text": "OpenAI gives notice that the first API snapshot, gpt-3.5-turbo-0301, will be retired; the date is later set for September 2024."
+      },
+      {
+        "date": "2023-11-06",
+        "text": "Notice follows for gpt-3.5-turbo-0613 and gpt-3.5-turbo-16k-0613."
+      },
+      {
+        "date": "2024-09-13",
+        "text": "The 0301, 0613 and 16k-0613 snapshots are shut down, with gpt-3.5-turbo named as the replacement."
+      },
+      {
+        "date": "2025-09-26",
+        "text": "OpenAI announces that gpt-3.5-turbo-1106 and gpt-3.5-turbo-instruct will shut down a year later."
+      },
+      {
+        "date": "2026-04-22",
+        "text": "Notice for the last snapshot: gpt-3.5-turbo-0125, together with the gpt-3.5-turbo alias and gpt-3.5-turbo-completions."
+      },
+      {
+        "date": "2026-09-28",
+        "text": "gpt-3.5-turbo-1106 and gpt-3.5-turbo-instruct are shut down."
+      },
+      {
+        "date": "2026-10-23",
+        "text": "gpt-3.5-turbo-0125, the bare gpt-3.5-turbo name and gpt-3.5-turbo-completions are shut down, ending the GPT-3.5 Turbo line."
+      }
+    ],
+    "replacement": "gpt-5.6-terra, which OpenAI's deprecations page names as the replacement for every GPT-3.5 Turbo model retired in 2026, including gpt-3.5-turbo-instruct.",
+    "aftermath": "Apps that called the plain gpt-3.5-turbo alias kept working through the 2024 retirements, because the alias moved to a newer snapshot each time. The October 2026 shutdown removed the alias itself, so code that had never pinned a version stopped working on that date. Each notice came with at least six months' warning; the last one gave six months, from April 22 to October 23."
   },
   {
     "name": "Samsung Gauss (first generation)",
@@ -731,16 +783,40 @@
   },
   {
     "name": "NYC MyCity Chatbot",
-    "dateOpen": "2024-10-01",
-    "dateClose": "2024-12-01",
-    "description": "New York City's AI chatbot meant to help residents with business and housing info. Instead, it told business owners they could legally steal workers' tips, fire employees who report sexual harassment, and serve food nibbled by rodents. Taken down after public outrage.",
+    "dateOpen": "2023-10-16",
+    "dateClose": "2026-02-04",
+    "description": "New York City's AI chatbot for business owners, launched by Mayor Eric Adams in October 2023 on Microsoft's cloud platform. Within months it was telling business owners they could take workers' tips, fire employees who report sexual harassment and serve food nibbled by rodents, and telling landlords they could turn away Section 8 tenants. Adams kept it running and promised to fix it. His successor, Zohran Mamdani, called it 'functionally unusable' and cut it in January 2026 to save money; the city's page announced on February 4 that its beta test had ended.",
     "type": "service",
     "causeOfDeath": "Dangerous Misinformation",
     "killedBy": "NYC Government",
-    "link": "https://www.cio.com/article/190888/5-famous-analytics-and-ai-disasters.html",
+    "link": "https://themarkup.org/artificial-intelligence/2026/01/30/mamdani-to-kill-the-nyc-ai-chatbot-we-caught-telling-businesses-to-break-the-law",
     "deathType": "product-killed",
     "dateAdded": "2026-03-26",
-    "slug": "nyc-mycity-chatbot"
+    "slug": "nyc-mycity-chatbot",
+    "timeline": [
+      {
+        "date": "2023-10-16",
+        "text": "Mayor Eric Adams releases the city's AI action plan, and the MyCity business chatbot launches in beta, built on Microsoft's cloud platform."
+      },
+      {
+        "date": "2024-03-29",
+        "text": "The Markup and THE CITY publish tests showing the bot telling bosses they can take workers' tips and telling landlords they can refuse tenants with Section 8 vouchers. It also says businesses can refuse cash, despite a 2020 city law against that, and gets the minimum wage wrong."
+      },
+      {
+        "date": "2024-04-02",
+        "text": "Adams defends the bot: \"we're gonna fix them, and we're going to have the best chatbot system on the globe.\""
+      },
+      {
+        "date": "2026-01",
+        "text": "Mayor Zohran Mamdani calls the chatbot \"functionally unusable\" and lists it among cuts to close a $12 billion budget shortfall."
+      },
+      {
+        "date": "2026-02-04",
+        "text": "The city's page says the chatbot's beta test has ended."
+      }
+    ],
+    "replacement": "None. The city has not announced a new chatbot for business owners.",
+    "aftermath": "Mamdani said the bot was costing the administration around half a million dollars, and building its foundations reportedly cost nearly $600,000. It stayed online for about 22 months after reporters first showed it giving illegal advice, with the Adams administration saying it would improve over time."
   },
   {
     "name": "Adobe Animate",
@@ -952,7 +1028,19 @@
     "deathType": "hardware-failed",
     "fundingM": 54,
     "dateAdded": "2026-03-26",
-    "slug": "moxie-robot"
+    "slug": "moxie-robot",
+    "timeline": [
+      {
+        "date": "2024-12-10",
+        "text": "Axios reports that Embodied has told customers Moxie robots will stop working, likely within days; the $799 robot comes with no refunds."
+      },
+      {
+        "date": "2024-12-30",
+        "text": "Moxie owners receive instructions for OpenMoxie, open-source software that lets them run the robot locally."
+      }
+    ],
+    "replacement": "OpenMoxie, community-maintained software posted on GitHub, lets owners keep a Moxie talking through a chatbot service of their choice, such as Google's or OpenAI's. Conversations then fall under that chatbot company's policies instead of Embodied's.",
+    "aftermath": "Embodied said a lead investor had been ready to close a funding round but \"at the last minute, they withdrew leaving us with no viable options to continue operations.\" Moxie was designed for children aged 5 to 10 and needed a constant connection to Embodied's cloud AI, so the server shutdown ended every robot's features at once. Embodied did not release the robot's base IP, which means it could still be bought by someone in the future."
   },
   {
     "name": "Google Gemini Image Generation (People)",
@@ -979,7 +1067,27 @@
     "deathType": "acqui-hired",
     "fundingM": 415,
     "dateAdded": "2026-03-26",
-    "slug": "adept-ai-independent"
+    "slug": "adept-ai-independent",
+    "timeline": [
+      {
+        "date": "2024-06-28",
+        "text": "Adept agrees to license its agent technology and models to Amazon. CEO David Luan and co-founders Augustus Odena, Maxwell Nye, Erich Elsen and Kelsey Szot join Amazon with other staff, and head of engineering Zach Brock becomes Adept's CEO."
+      },
+      {
+        "date": "2024-12",
+        "text": "Amazon formally sets up its AGI Lab, home of the former Adept team, in a year when the FTC reportedly examined the deal."
+      },
+      {
+        "date": "2025-03",
+        "text": "Amazon announces Nova Act, the agent technology Luan's team built, and makes it generally available on AWS at re:Invent in December 2025."
+      },
+      {
+        "date": "2026-02-24",
+        "text": "Luan announces he is leaving Amazon, the fourth of the five Adept co-founders to go."
+      }
+    ],
+    "replacement": "Amazon Nova Act, the AWS agent service built by the team that came from Adept. Adept itself kept operating with its remaining staff under Brock, refocused on enterprise agent products.",
+    "aftermath": "The co-founders did not stay long at Amazon. Elsen left after four months for Databricks, and Odena and Nye left after about a year to join Meta as research scientists. Szot was the only co-founder still on the AGI team after Luan's exit. Before the deal, Adept had raised more than $415 million from backers including Nvidia, Atlassian, Workday and Greylock, at a valuation of around $1 billion."
   },
   {
     "name": "Limitless Pendant (Rewind AI)",
@@ -1118,7 +1226,35 @@
     "deathType": "startup-failed",
     "fundingM": 114,
     "dateAdded": "2026-03-26",
-    "slug": "woebot"
+    "slug": "woebot",
+    "timeline": [
+      {
+        "date": "2017",
+        "text": "Woebot debuts on Facebook Messenger as a chatbot that teaches cognitive behavioral therapy techniques."
+      },
+      {
+        "date": "2018",
+        "text": "Woebot Health raises an $8 million Series A."
+      },
+      {
+        "date": "2021",
+        "text": "The FDA grants Breakthrough Device Designation to WB001, Woebot's digital therapeutic for postpartum depression, and the company raises $90 million the same year, followed by $9.5 million in 2022."
+      },
+      {
+        "date": "2025-04-25",
+        "text": "Users receive an email saying the app will be retired on June 30."
+      },
+      {
+        "date": "2025-06-30",
+        "text": "The Woebot app shuts down. This is also the last day to download conversation history."
+      },
+      {
+        "date": "2025-07-31",
+        "text": "Woebot's stated date after which all account data is anonymized."
+      }
+    ],
+    "replacement": "None for individual users. Woebot named no successor app, and its replies had always been pre-scripted rather than generated by a large language model, so there was no model to move elsewhere.",
+    "aftermath": "Founder and CEO Alison Darcy told STAT that the cost and difficulty of meeting FDA requirements for marketing authorization drove the decision. The company also wanted to use large language models, which the FDA had not worked out how to regulate. About 1.5 million people used Woebot over eight years, and as late as 2024 it signed a three-year agreement with Akron Children's and a partnership with Virtua Health."
   },
   {
     "name": "Google Interview Warmup",
@@ -1242,7 +1378,27 @@
     "slug": "google-assistant-on-mobile",
     "aliases": [
       "google-assistant-classic"
-    ]
+    ],
+    "timeline": [
+      {
+        "date": "2016-05-18",
+        "text": "Google announces Google Assistant at its I/O conference."
+      },
+      {
+        "date": "2025-12",
+        "text": "Google pushes the planned end-of-2025 retirement of Assistant on mobile into 2026."
+      },
+      {
+        "date": "2026-08-04",
+        "text": "Google emails users that \"Google Assistant is going away on mobile devices\" and that Gemini is now the assistant on Android."
+      },
+      {
+        "date": "2026-09-04",
+        "text": "Removal begins on phones, tablets, Wear OS watches, headphones and Android Auto projected from a phone. Google warns the rollout may take a few weeks to reach everyone."
+      }
+    ],
+    "replacement": "Gemini, which Google has made the default assistant on Android. After the removal, users \"will no longer be able to use or switch back to Google Assistant\" on their phone, tablet or paired devices.",
+    "aftermath": "Assistant did not disappear everywhere on September 4. Cars with Google built-in kept it, and Google said Gemini would come later to Google TV, Google Home speakers and smart displays, which still ran Assistant. It was unclear when the Pixel Tablet in its dock would make the switch. Routines and voice-command setups made for Assistant had to be set up again in Gemini."
   },
   {
     "name": "MiniMax API Free Tier",
@@ -1295,7 +1451,31 @@
     "deathType": "startup-failed",
     "fundingM": 44,
     "dateAdded": "2026-05-04",
-    "slug": "robin-ai"
+    "slug": "robin-ai",
+    "timeline": [
+      {
+        "date": "2019",
+        "text": "Richard Robinson, a former Clifford Chance lawyer, and machine-learning researcher James Clough found Robin AI, which uses AI to review contracts."
+      },
+      {
+        "date": "2025-01",
+        "text": "Robin AI places 10th on the Sunday Times 100 Tech list after three years of 227.39% annual sales growth. Its 2024 sales were £7.7 million, and its US business grew six-fold that year. Clough leaves for the startup Encord at the start of the year."
+      },
+      {
+        "date": "2025-10-27",
+        "text": "Artificial Lawyer reports a redundancy round at a company that had peaked at about 200 staff, after its push for a large new funding round failed."
+      },
+      {
+        "date": "2025-10-28",
+        "text": "Robin AI is listed for sale on an insolvency marketplace, claiming $10 million in annual recurring revenue and a $16 million pipeline. Final offers are due November 13."
+      },
+      {
+        "date": "2025-12-09",
+        "text": "Scissero, a UK law firm built around AI, buys Robin AI's legal services team, and about 75 staff move over. The contract review and drafting software is not part of the deal. CEO Richard Robinson helps with the handover but does not join Scissero."
+      }
+    ],
+    "replacement": "Scissero took over the managed legal services side, so customers of that service now deal with Scissero. No buyer was announced for the contract review and drafting assistant, the AI product Robin AI was known for.",
+    "aftermath": "A source told Legal Technology that Robin AI lost around £11 million in 2025. HM Revenue and Customs filed a winding-up petition over unpaid taxes while the company was looking for a buyer. Robin AI had also bought part of LawGeex's book of corporate clients and signed a deal with Dye & Durham to sell to small law firms; Artificial Lawyer called both a strategic stretch that probably did not pay off as hoped."
   },
   {
     "name": "Gmailify",
@@ -1742,7 +1922,19 @@
     "deathType": "startup-failed",
     "fundingM": 3.9,
     "dateAdded": "2026-08-22",
-    "slug": "reforged-labs"
+    "slug": "reforged-labs",
+    "timeline": [
+      {
+        "date": "2024",
+        "text": "Reforged Labs raises $3.9 million in seed funding led by DCM, with Y Combinator and Epakon Capital, and opens the beta of its AI video ad platform to indie developers and smaller studios."
+      },
+      {
+        "date": "2026-08-03",
+        "text": "Co-founder and CEO Robert Huynh's LinkedIn post announcing the wind-down is reported by PocketGamer.biz."
+      }
+    ],
+    "replacement": "None. Huynh's own explanation is that studios no longer need a vendor: the foundation models became capable enough for them to build the same ad tooling in-house.",
+    "aftermath": "Huynh said the company could have continued: \"We could have kept Reforged going as a smaller business. The revenue was real.\" The limit was the size of the market. Its best customers signed six-figure contracts, but there were few studios at that scale, and attempts to sell outside gaming did not work well enough. Reforged had already rebuilt its product around the newer models: \"The models became so capable that we rewrote major parts of our own product around them.\" His closing line: \"I'd rather end it clearly than shrink it slowly.\""
   },
   {
     "name": "Yupp.ai",
@@ -1870,15 +2062,43 @@
   {
     "name": "Microsoft MAI-Image-2 & MAI-Image-2e",
     "dateOpen": "2026-02-20",
-    "dateClose": "2026-08-15",
+    "dateClose": "2026-08-28",
     "type": "model",
     "causeOfDeath": "Model Upgrade",
     "killedBy": "Microsoft",
     "deathType": "model-upgrade",
     "link": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-    "description": "Microsoft's first in-house image models did not get long. MAI-Image-2 (February 20) and MAI-Image-2e (April 9) were retired from Azure Foundry on August 15, 2026 (176 and 128 days after release) in favour of MAI-Image-2.5 and 2.5-Flash. The successors are still in preview and already carry their own retirement date of October 1. Microsoft is now deprecating image models faster than most companies ship them.",
+    "description": "Microsoft's first in-house image models, MAI-Image-2 (released February 20, 2026) and MAI-Image-2e (April 9), had short lives. Microsoft's retirement schedule now lists MAI-Image-2e as retired on August 28, 2026, 141 days after its release, with MAI-Image-2.5-Flash as its replacement, and no longer lists MAI-Image-2 at all. The 2.5 previews that followed carried a retirement date of November 24, 2026, and the generally available MAI-Image-2.6 models released on July 31 are already scheduled to retire on May 1, 2027.",
     "dateAdded": "2026-09-09",
-    "slug": "microsoft-mai-image-2-mai-image-2e"
+    "slug": "microsoft-mai-image-2-mai-image-2e",
+    "timeline": [
+      {
+        "date": "2026-02-20",
+        "text": "MAI-Image-2, Microsoft's in-house image model, is released on Azure Foundry."
+      },
+      {
+        "date": "2026-04-09",
+        "text": "MAI-Image-2e follows."
+      },
+      {
+        "date": "2026-06-02",
+        "text": "MAI-Image-2.5 and MAI-Image-2.5-Flash arrive in preview, followed by MAI-Image-2.5-Pro on June 19."
+      },
+      {
+        "date": "2026-07-31",
+        "text": "MAI-Image-2.6 and MAI-Image-2.6-Flash become generally available, with a retirement date of May 1, 2027."
+      },
+      {
+        "date": "2026-08-28",
+        "text": "MAI-Image-2e is retired, with MAI-Image-2.5-Flash listed as its replacement."
+      },
+      {
+        "date": "2026-11-24",
+        "text": "This is the retirement date Microsoft lists for the three MAI-Image-2.5 preview models, which still show as preview after it passes."
+      }
+    ],
+    "replacement": "MAI-Image-2.5-Flash, according to Microsoft's retirement table. Apps that need a model with a longer listed life can use MAI-Image-2.6 or MAI-Image-2.6-Flash, which are generally available and scheduled to retire on May 1, 2027.",
+    "aftermath": "Microsoft's table has changed since the first retirement dates appeared: MAI-Image-2 has been removed from it entirely, and the 2.5 models still show as preview with a November 24 retirement date. Anyone running an MAI image model should check the table before relying on a date."
   },
   {
     "name": "Anthropic Legacy Workbench",
@@ -1905,7 +2125,27 @@
     "link": "https://github.com/FlowiseAI/Flowise/discussions/6727",
     "description": "The open-source drag-and-drop LLM builder with 55,000 GitHub stars, which Workday bought in August 2025, froze feature development on July 29, 2026, archived the repository on August 13 and declared end of life on August 31. Maintainer HenryHengZJ was frank about the cause: \"the typical rigid workflow low-code approach quickly hits the limit when it comes to complexity\" as developers hand complex work to coding agents instead. A tool for building AI without code, killed by AI that writes code. The Apache-2.0 source stays up for forks.",
     "dateAdded": "2026-09-09",
-    "slug": "flowise"
+    "slug": "flowise",
+    "timeline": [
+      {
+        "date": "2025-08",
+        "text": "Workday buys Flowise, the open-source drag-and-drop builder for LLM apps."
+      },
+      {
+        "date": "2026-07-29",
+        "text": "The maintainers announce the wind-down. Feature development stops at once, and new pull requests are no longer reviewed."
+      },
+      {
+        "date": "2026-08-13",
+        "text": "The GitHub repository becomes a public archive with issues and pull requests locked, and the npm packages and Docker images are marked deprecated."
+      },
+      {
+        "date": "2026-08-31",
+        "text": "End of life: the core team leaves the project's Discord and GitHub."
+      }
+    ],
+    "replacement": "No official successor. The code stays on GitHub under the Apache 2.0 license, and the maintainers encourage teams to fork it for internal updates or start community forks.",
+    "aftermath": "Teams that run Flowise themselves can keep their installs, but they now patch and update them on their own, because the npm packages and Docker images get no more releases. The maintainers' explanation was that coding agents now take on the complex work that low-code workflow tools were built for. Their goodbye post ended: \"We are super super grateful for your support over the years.\""
   },
   {
     "name": "Weights (weights.gg)",
@@ -1924,7 +2164,23 @@
       "title": "Weights AI shut down: what happened to weights.gg (2026)",
       "description": "Weights.gg closed on March 31, 2026 after announcing it was never profitable; OpenAI then acquired its voice-cloning tech and engineers. Timeline, reasons, and what happened to user voice models."
     },
-    "fundingM": 4
+    "fundingM": 4,
+    "timeline": [
+      {
+        "date": "2026-03-31",
+        "text": "Weights shuts down its hosted services, and every voice model stored only on the platform goes offline with them."
+      },
+      {
+        "date": "2026-05-15",
+        "text": "The New York Times reports that OpenAI bought Weights earlier in the year, taking its technology and a team of about six engineers. No financial terms are disclosed."
+      },
+      {
+        "date": "2026-05-19",
+        "text": "The FTC starts enforcing the platform rules of the TAKE IT DOWN Act, with a 48-hour removal requirement and penalties of up to $53,088 per violation."
+      }
+    ],
+    "replacement": "None. OpenAI has said it has no plans to revive Weights' Replay app or launch a comparable consumer voice-cloning app. Users who downloaded their RVC model files (.pth and .index) before March 31 can still run them locally with the open-source RVC tools.",
+    "aftermath": "Weights had raised about $4 million in venture capital, according to PitchBook. Its six engineers were spread across several OpenAI groups instead of being kept together for a new product. The catalog that drew users to the site, uploaded voice models of Taylor Swift, Kanye West, Samuel L. Jackson and other famous people, was also its biggest legal risk, and that risk grew through 2026: Taylor Swift filed trademark applications for her voice and likeness in April, and the federal TAKE IT DOWN Act became enforceable against platforms in May."
   },
   {
     "name": "Wsup AI",
@@ -1942,7 +2198,27 @@
     "seo": {
       "title": "Why did Wsup AI shut down? Closure timeline (June 2026)",
       "description": "Wsup.ai closed on June 19, 2026 after a staged wind-down announced in May. What the character-chat app was, why it died, and what happened to users' conversations and credits."
-    }
+    },
+    "timeline": [
+      {
+        "date": "2026-05-24",
+        "text": "Last day for new chats. Wsup had announced the wind-down earlier in May."
+      },
+      {
+        "date": "2026-05-25",
+        "text": "Accounts go read-only: users can open past conversations but cannot send messages."
+      },
+      {
+        "date": "2026-06-19",
+        "text": "Wsup.ai closes. Accounts, purchases, characters and chat histories are not transferred anywhere."
+      },
+      {
+        "date": "2026-07-29",
+        "text": "A paid press release announces a new service called WSUP AI. It is run by an operator with no link to the original app."
+      }
+    ],
+    "replacement": "None from the original team. The WSUP AI launched in July 2026 is a separate product from an unrelated operator, and it did not take over any accounts, characters, credits or chat histories from Wsup.ai.",
+    "aftermath": "The read-only weeks from May 25 to June 18 were the last chance to read and save conversations. Nothing carried over after that, including unused paid credits. The look-alike service that appeared six weeks later under almost the same name confuses searches for the old app, since any page about WSUP AI dated after June 2026 describes the new operator's product."
   },
   {
     "name": "HereAfter AI",
@@ -1960,7 +2236,39 @@
     "seo": {
       "title": "HereAfter AI shutting down: what happened (2026)",
       "description": "HereAfter AI, the app that let families talk to a recorded relative, posted a farewell notice in July 2026 and went dark in August. What it was, why it wound down, and how to recover recordings."
-    }
+    },
+    "timeline": [
+      {
+        "date": "2017-07-18",
+        "text": "Wired publishes James Vlahos's story of the Dadbot, a chatbot he built from recorded interviews with his dying father. The project became the starting point for HereAfter AI."
+      },
+      {
+        "date": "2021-11-16",
+        "text": "HereAfter AI launches: an app that interviews people about their lives and lets relatives ask questions later and hear the answers in the recorded voice."
+      },
+      {
+        "date": "2023-09",
+        "text": "The HereAfter AI app gets what turns out to be its last update."
+      },
+      {
+        "date": "2024-01",
+        "text": "Vlahos leaves the company."
+      },
+      {
+        "date": "2026-07-18",
+        "text": "A farewell notice is on the homepage. It tells families to email support@hereafter.ai to get recordings, with no deadline and no refund policy."
+      },
+      {
+        "date": "2026-08-18",
+        "text": "The HereAfter AI website stops loading."
+      },
+      {
+        "date": "2026-09-30",
+        "text": "hereafter.ai returns a 404 error, though app.hereafter.ai was still loading a day later."
+      }
+    ],
+    "replacement": "None. HereAfter AI named no successor service and offered no import into another app.",
+    "aftermath": "Plans cost $3.99, $5.99 and $7.99 a month, and only the $7.99 Unlimited plan let users download recordings as MP3 files. Everyone else depended on the support inbox for an export. The domain was listed for sale in July 2026. Most of the record of the closure comes from Afterlife.ai, a competing service, because HereAfter AI published no shutdown announcement of its own beyond the homepage notice."
   },
   {
     "name": "MAI-Code-1-Flash (GitHub Copilot)",
@@ -1987,7 +2295,31 @@
     "description": "Amazon's flagship Nova model and its speech sibling, launched at re:Invent 2024 as AWS's answer to frontier models. Both entered Legacy status in March 2026 and reached end of life on September 14, inside two years. AWS migrated nothing automatically; Legacy models also cut off any customer inactive for 15 days, so some accounts lost access before the deadline arrived.",
     "collateral": "No automatic migration. Provisioned Throughput could not be renewed, and accounts idle for 15 days lost access early.",
     "dateAdded": "2026-09-22",
-    "slug": "amazon-nova-premier-nova-sonic"
+    "slug": "amazon-nova-premier-nova-sonic",
+    "timeline": [
+      {
+        "date": "2024-12-03",
+        "text": "Amazon announces the Nova model family at AWS re:Invent, with Premier as its most capable model and Sonic for speech."
+      },
+      {
+        "date": "2026-03-18",
+        "text": "An AWS migration guide tells Nova Premier users to consider Nova 2 Lite, especially for agentic and tool-use work."
+      },
+      {
+        "date": "2026-03",
+        "text": "Both models enter Legacy status on Bedrock: new customers cannot use them, existing customers can lose access after 15 days of inactivity, and no new Provisioned Throughput can be bought."
+      },
+      {
+        "date": "2026-09-14",
+        "text": "End of life. The models are removed from all AWS Regions and requests to them fail."
+      },
+      {
+        "date": "2026-09-30",
+        "text": "Nova Canvas and two versions of Nova Reel, Amazon's image and video models, reach their own end of life."
+      }
+    ],
+    "replacement": "Nova 2 Lite for Premier workloads, according to AWS, which says it beats Premier at multi-step problem solving at lower cost and with faster responses (model ID us.amazon.nova-2-lite-v1:0, or global.amazon.nova-2-lite-v1:0 outside the US). AWS did not migrate anything automatically.",
+    "aftermath": "Business Insider reported that Amazon had put Premier in keep-the-lights-on mode, with maintenance but little new development, while it moved resources to a new frontier model from its Frontier Model Research team. Amazon has not confirmed when that model will launch. The 15-day inactivity rule meant some customers lost access months before September 14, without the model being switched off."
   },
   {
     "name": "MAI-Transcribe-1 (Microsoft Foundry)",
@@ -2168,7 +2500,35 @@
     "link": "https://www.digitaltoday.co.kr/en/view/105109/startup-reve-to-end-image-generation-service-after-openai-investment-sept-27",
     "description": "Reve's image generator (briefly the top-ranked text-to-image model on launch in March 2025) shut off at noon Pacific on September 27, the price of an investment from OpenAI, which also took its AI research team to lead multimodal work. The API went dark on August 14 and sign-ups stopped September 17; users have until October 31 to export, and September fees are refunded. Reve itself carries on without its image generator.",
     "dateAdded": "2026-09-29",
-    "slug": "reve-ai-image-generation"
+    "slug": "reve-ai-image-generation",
+    "timeline": [
+      {
+        "date": "2025-03-24",
+        "text": "Reve Image 1.0 launches. Co-founder and chief product officer Christian Cantrell previously had the same role at Stability AI."
+      },
+      {
+        "date": "2026-07-27",
+        "text": "Reve's blog post \"A New Chapter for Reve\" announces an investment from OpenAI. Members of the research team join OpenAI to lead multimodal research, and Reve says it will keep running as an independent company."
+      },
+      {
+        "date": "2026-09-17",
+        "text": "New sign-ups and paid subscriptions are suspended."
+      },
+      {
+        "date": "2026-09-18",
+        "text": "Reve announces that image generation will end."
+      },
+      {
+        "date": "2026-09-27",
+        "text": "Image generation stops at 12 p.m. Pacific."
+      },
+      {
+        "date": "2026-10-31",
+        "text": "Last day to download images made with Reve."
+      }
+    ],
+    "replacement": "None. Reve has not launched a successor image model, and the researchers who built Reve Image now lead multimodal research at OpenAI.",
+    "aftermath": "Reve Image went through versions 2.0 and 2.1, which added 4K output, before the shutdown. Paying users got their September fees refunded in mid-October. Eight weeks passed between the July post that said Reve would stay independent and the notice that switched off the product it was known for."
   },
   {
     "name": "Mistral Leanstral 1.5",
@@ -2247,7 +2607,27 @@
     "deathType": "product-killed",
     "link": "https://support.google.com/labs/answer/16689296",
     "description": "Google Labs' AI concepting board: an open canvas where Google's Nano Banana image model generated, remixed and edited pictures into mood boards and presentations. It launched as a US-only public beta on September 23, 2025, spread to more than 180 countries that October, and was taken offline on September 28, 2026, a year and five days later. Google said it had 'learned a lot from this experiment' and would apply the lessons to 'future Google Labs explorations and creative tooling.' It follows Whisk and Doppl, two other Labs experiments Google shut down on April 30, 2026.",
-    "collateral": "Boards, generated images, uploaded assets and prompt history were permanently deleted, and shared board links and presentations stopped working. Export was one board at a time, as a zip of PNGs."
+    "collateral": "Boards, generated images, uploaded assets and prompt history were permanently deleted, and shared board links and presentations stopped working. Export was one board at a time, as a zip of PNGs.",
+    "timeline": [
+      {
+        "date": "2025-09-23",
+        "text": "Mixboard launches as a US-only public beta in Google Labs."
+      },
+      {
+        "date": "2025-10",
+        "text": "A month after launch, Mixboard opens to more than 180 countries."
+      },
+      {
+        "date": "2026-04-30",
+        "text": "Google shuts down two other Labs experiments, Whisk and Doppl."
+      },
+      {
+        "date": "2026-09-28",
+        "text": "Mixboard goes offline. Shared board links and presentations now show a shutdown notice."
+      }
+    ],
+    "replacement": "None. Google's help page names no successor and only suggests trying other Google Labs tools at labs.google.",
+    "aftermath": "Boards could be exported one at a time until the last day, through More and then Download as PNG, which gave a .zip file of the board's images. Google offered no Takeout export and sent questions to mixboard-help@google.com. Once Mixboard closed, all boards, images, uploads and prompt history were permanently deleted."
   },
   {
     "name": "Perplexity Sonar Chat Completions API",
@@ -2423,7 +2803,19 @@
     "deathType": "feature-removed",
     "link": "https://support.microsoft.com/en-us/microsoft-365-copilot/frequently-asked-questions-about-retired-copilot-features",
     "description": "Microsoft's experimental sandbox for consumer Copilot, launched October 1, 2024 with Think Deeper, with Copilot Vision following soon after. Its biggest graduates had long since moved into the main app. On September 29, 2026 Labs was retired as part of the unified Copilot app, and Microsoft pointed early-access users to 'Frontier in Copilot' and the MAI Playground. What remained, experiments such as 3D and audio generation, died with it.",
-    "collateral": "3D assets, audio clips and other content generated in Labs experiments did not carry forward unless downloaded before the account update."
+    "collateral": "3D assets, audio clips and other content generated in Labs experiments did not carry forward unless downloaded before the account update.",
+    "timeline": [
+      {
+        "date": "2024-10-01",
+        "text": "Copilot Labs launches as the early-access area of consumer Copilot, starting with Think Deeper. Copilot Vision follows soon after."
+      },
+      {
+        "date": "2026-09-29",
+        "text": "Copilot Labs and its experiments are retired as part of the unified Copilot app update. Microsoft notes the timing may vary by account."
+      }
+    ],
+    "replacement": "Microsoft points early-access users to Frontier in Copilot and the MAI Playground, and warns that availability and features may differ from what Labs offered.",
+    "aftermath": "Microsoft described the move as consolidating its experiments and early-access programs into one approach. Content made inside Labs experiments, such as 3D assets and audio clips, does not carry forward after the update, so anything not saved or downloaded beforehand is lost. The features that had graduated from Labs, Think Deeper and Copilot Vision among them, were already part of the main Copilot app."
   },
   {
     "name": "Microsoft Edge Real-Time Video Translation",
@@ -2436,7 +2828,27 @@
     "killedBy": "Microsoft",
     "deathType": "feature-removed",
     "link": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel",
-    "description": "On-device AI dubbing for the web. You hovered over a video, clicked Translate, and Edge downloaded a roughly 200 MB language model and replaced the audio track in real time. Shown off at Build 2024, it shipped in Edge 141 in October 2025, but only on Windows PCs with at least 12 GB of RAM and a four-core CPU, and only in select markets. Edge 152 began retiring it on August 27, 2026, less than eleven months later, in the same release that killed Edge Drop. Microsoft gave no reason."
+    "description": "On-device AI dubbing for the web. You hovered over a video, clicked Translate, and Edge downloaded a roughly 200 MB language model and replaced the audio track in real time. Shown off at Build 2024, it shipped in Edge 141 in October 2025, but only on Windows PCs with at least 12 GB of RAM and a four-core CPU, and only in select markets. Edge 152 began retiring it on August 27, 2026, less than eleven months later, in the same release that killed Edge Drop. Microsoft gave no reason.",
+    "timeline": [
+      {
+        "date": "2024-05",
+        "text": "Microsoft shows real-time video translation at Build 2024: Edge dubs a web video into another language on the device."
+      },
+      {
+        "date": "2025-09-11",
+        "text": "The feature appears on the Microsoft 365 roadmap for Edge 141, with a minimum of 12 GB of RAM and a four-core CPU, and availability limited to select markets."
+      },
+      {
+        "date": "2025-10",
+        "text": "Real-time video translation reaches general availability in Edge 141. Administrators can control it with the LiveVideoTranslationEnabled policy."
+      },
+      {
+        "date": "2026-08-27",
+        "text": "Edge 152 starts retiring the feature in a gradual rollout, in the same release that removes Edge Drop."
+      }
+    ],
+    "replacement": "None. Microsoft named no successor inside Edge, and the LiveVideoTranslationEnabled policy is due to be deprecated in a future update.",
+    "aftermath": "Few people ever had the feature. It needed a Windows PC with at least 12 GB of RAM and a four-core processor, and it reached only some regions, so many Edge users never saw the Translate button. Because the retirement rolled out gradually, the feature disappeared on different days for different machines. Microsoft did not explain why it was dropped."
   },
   {
     "name": "Google Earth AI Image Generation",
@@ -2490,7 +2902,31 @@
     "deathType": "startup-failed",
     "link": "https://news.bgov.com/ip-law/voice-actors-suit-against-lovo-paused-amid-ai-firms-bankruptcy",
     "description": "A Berkeley AI voiceover and voice-cloning startup, founded in 2019, behind the Genny text-to-speech studio. LOVO filed for Chapter 7 liquidation on May 27, 2026, listing $245,224 in assets against $17,788 in liabilities. The filing landed less than three weeks before a June 16 hearing on its motion to dismiss Lehrman & Sage v. Lovo, a class action by voice actors who say their voices were cloned without permission; the bankruptcy automatically stayed the case. Paying customers had been reporting on Trustpilot since late April that they were locked out of their accounts.",
-    "collateral": "Paying users lost access to their accounts and generated voiceovers, and the voice actors' class action is frozen by the bankruptcy stay."
+    "collateral": "Paying users lost access to their accounts and generated voiceovers, and the voice actors' class action is frozen by the bankruptcy stay.",
+    "timeline": [
+      {
+        "date": "2019",
+        "text": "LOVO is founded in Berkeley to make AI voiceovers. Its Genny studio later adds text-to-speech and voice cloning."
+      },
+      {
+        "date": "2024-05",
+        "text": "Voice actors Paul Lehrman and Linnea Sage sue Lovo Inc. in federal court in New York, accusing it of training its platform on their voices without proper permission."
+      },
+      {
+        "date": "2026-04",
+        "text": "Paying customers start posting on Trustpilot that they are locked out of their accounts."
+      },
+      {
+        "date": "2026-05-27",
+        "text": "LOVO files for Chapter 7 liquidation, estimating $245,224 in assets and $17,788 in liabilities."
+      },
+      {
+        "date": "2026-05-28",
+        "text": "Judge J. Paul Oetken stays the voice actors' lawsuit because of the bankruptcy, halting a June 16 hearing on LOVO's motion to dismiss."
+      }
+    ],
+    "replacement": "None. Chapter 7 is a liquidation, not a reorganization, so the company is not coming back, and LOVO named no service to move to.",
+    "aftermath": "The automatic stay froze Lehrman and Sage's case before the court could rule on LOVO's motion to dismiss. LOVO has not explained the filing in public, and its petition lists more assets than liabilities, so unpaid debt alone does not account for it. Customers who lost access in April got no announced window to download their projects or voice clones."
   },
   {
     "name": "Untether AI",
@@ -2533,7 +2969,39 @@
     "deathType": "startup-failed",
     "fundingM": 135,
     "link": "https://www.nzherald.co.nz/business/ai-casualty-once-high-flying-soul-machines-in-receivership/YCN66TQ7BJDFLAMSWGKQCIJNN4/",
-    "description": "A New Zealand maker of AI 'Digital People' avatars, co-founded in 2016 by Greg Cross and Mark Sagar, a two-time Sci-Tech Academy Award winner for facial-capture work at Weta Digital. It raised more than US$135M (about NZ$225M) from backers including Horizons Ventures, SoftBank Vision Fund 2, Salesforce Ventures and Temasek. On February 5, 2026 KPMG's Leon Bowker and Luke Norman were appointed receivers. On September 28, 2026 AppDirect announced it had acquired Soul Machines on undisclosed terms and would build the avatars into Devs.ai, so the faces live on with a different employer."
+    "description": "A New Zealand maker of AI 'Digital People' avatars, co-founded in 2016 by Greg Cross and Mark Sagar, a two-time Sci-Tech Academy Award winner for facial-capture work at Weta Digital. It raised more than US$135M (about NZ$225M) from backers including Horizons Ventures, SoftBank Vision Fund 2, Salesforce Ventures and Temasek. On February 5, 2026 KPMG's Leon Bowker and Luke Norman were appointed receivers. On September 28, 2026 AppDirect announced it had acquired Soul Machines on undisclosed terms and would build the avatars into Devs.ai, so the faces live on with a different employer.",
+    "timeline": [
+      {
+        "date": "2016",
+        "text": "Soul Machines is spun out of the University of Auckland by Greg Cross and Mark Sagar. It goes on to raise about US$135 million across six rounds."
+      },
+      {
+        "date": "2023-07",
+        "text": "Headcount reaches 253; a year later it is down to 70."
+      },
+      {
+        "date": "2023-09",
+        "text": "Co-founder and CEO Greg Cross leaves."
+      },
+      {
+        "date": "2024-06",
+        "text": "Co-founder Mark Sagar steps down as a director."
+      },
+      {
+        "date": "2026-02-05",
+        "text": "KPMG's Leon Bowker and Luke Norman are appointed receivers over all of Soul Machines' assets, under a security deed held by its largest shareholder, Bartok International, for convertible noteholders. The company has 45 staff."
+      },
+      {
+        "date": "2026-04-13",
+        "text": "NBR reports that the first receivers' report shows Soul Machines owes creditors more than $19.5 million."
+      },
+      {
+        "date": "2026-09-28",
+        "text": "AppDirect announces it has acquired Soul Machines, on undisclosed terms, and will run it as a standalone business."
+      }
+    ],
+    "replacement": "Soul Machines itself, under AppDirect. The avatars stay on sale (the Pro plan listed $29,160 a year for 120,000 interactive minutes in September 2026) and are due to become available in apps built on Devs.ai, AppDirect's app-building platform.",
+    "aftermath": "Big-name customers had left before the receivership: ANZ retired its avatar Jamie in early 2022, and Air New Zealand replaced Sophie with an in-house assistant. Its UK accounts to March 2023 showed $12.3 million in cash against $38.1 million of net outflows for the year. Under Soul Machines' published terms, the company owns the Digital People and Custom Avatars it builds for customers, so those rights passed to AppDirect with the rest of the assets. Customers who end their contracts must delete the avatars and have 30 days to ask for a backup of their data."
   },
   {
     "name": "PlayAI (PlayHT)",
@@ -2672,7 +3140,23 @@
     "link": "https://docs.x.ai/developers/migration/imagine-image-quality-nov-2",
     "description": "The Grok Imagine API's Quality Mode launched for enterprise developers on May 6, 2026, and xAI retired the grok-imagine-image-quality model 180 days later, on November 2, after 60 days' notice. Nothing visibly broke: the slug still resolves, but every request is now served by grok-imagine-image-2.0 at its 'low' quality setting, billed $0.01 per image less, and only the model field in the response shows the swap. Apps that called grok-imagine-image-pro were already redirected to this model in May, so their images have now been forwarded twice.",
     "dateAdded": "2026-11-05",
-    "slug": "xai-grok-imagine-image-quality"
+    "slug": "xai-grok-imagine-image-quality",
+    "timeline": [
+      {
+        "date": "2026-05-06",
+        "text": "xAI launches Quality Mode for the Grok Imagine API, served by the grok-imagine-image-quality model. Calls to grok-imagine-image-pro are redirected to it in May."
+      },
+      {
+        "date": "2026-09-02",
+        "text": "xAI's 60-day retirement notice for grok-imagine-image-quality begins."
+      },
+      {
+        "date": "2026-11-02",
+        "text": "The model is retired. Requests to /v1/images/generations and /v1/images/edits that name it are served by grok-imagine-image-2.0 with quality set to low."
+      }
+    ],
+    "replacement": "grok-imagine-image-2.0. xAI calls the move a one-line change to the model field, and the old slug keeps working through the redirect. Version 2.0 takes a quality setting (low, medium or auto, the default), accepts up to five source images for edits and adds the 21:9 and 5:2 aspect ratios. At the low setting it costs $0.04 per 1K image and $0.06 per 2K image, plus $0.01 per input image on edits, which is $0.01 per image less than the retired model at every resolution.",
+    "aftermath": "Because request and response shapes did not change, an app could be running on a different model without anyone noticing. The two places to check are the usage.cost_in_usd_ticks field, which reflects the 2.0 low price, and, for gRPC calls through the xAI SDK, the model field, which reports grok-imagine-image-2.0-low. The original grok-imagine-image (1.0) model was not affected."
   },
   {
     "name": "Ollie",
@@ -2699,7 +3183,27 @@
     "link": "https://www.vellum.ai/vellum-assistant-platform-shutdown",
     "description": "Vellum introduced its 'Personal Intelligence' assistant on May 7, 2026: persistent memory, integrations across desktop, mobile and messaging, hosted in Vellum's cloud or self-hosted. Six months later the company cancelled paid plans on November 2, took a final export of every cloud assistant on November 7 and switched them off, citing competition that had 'grown incredibly fierce' and distribution it could not grow. Downloads close and data is deleted on December 13. The open-source assistant code stays online but is no longer maintained; a fork called Cadet carries the self-hosted version.",
     "dateAdded": "2026-11-08",
-    "slug": "vellum-personal-assistant-cloud"
+    "slug": "vellum-personal-assistant-cloud",
+    "timeline": [
+      {
+        "date": "2026-05-07",
+        "text": "Vellum launches its Personal Intelligence assistant, with persistent memory and integrations across desktop, mobile and messaging, hosted in Vellum's cloud or self-hosted."
+      },
+      {
+        "date": "2026-11-02",
+        "text": "Active paid subscriptions are cancelled automatically, with a prorated refund for the rest of the billing period."
+      },
+      {
+        "date": "2026-11-07",
+        "text": "Vellum takes a final export of every cloud-hosted assistant and then switches them off."
+      },
+      {
+        "date": "2026-12-13",
+        "text": "Downloads close, logins to vellum.ai end and all cloud-hosted assistant data is permanently deleted."
+      }
+    ],
+    "replacement": "Self-hosting the same assistant. Users could download a .vbundle export from vellum.ai/export, restore it on a Mac with the vellum command-line tool and desktop app 0.12.8 or newer, and add their own LLM API key. The open-source code stays on GitHub without active maintenance, and Vellum's founding engineer maintains a fork called Cadet for self-hosters.",
+    "aftermath": "Vellum said the market had changed, competition had become fierce, and it had not been able to grow distribution enough to keep the product going. Assistants that ran on users' own machines from the start, with no Vellum account, kept working. Exports did not include saved credentials, so restored assistants needed every integration reconnected, and the closed-source cloud platform behind the hosted version is gone."
   },
   {
     "name": "Google Opal",
