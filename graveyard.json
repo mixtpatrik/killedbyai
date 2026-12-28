@@ -1378,7 +1378,27 @@
     "slug": "google-assistant-on-mobile",
     "aliases": [
       "google-assistant-classic"
-    ]
+    ],
+    "timeline": [
+      {
+        "date": "2016-05-18",
+        "text": "Google announces Google Assistant at its I/O conference."
+      },
+      {
+        "date": "2025-12",
+        "text": "Google pushes the planned end-of-2025 retirement of Assistant on mobile into 2026."
+      },
+      {
+        "date": "2026-08-04",
+        "text": "Google emails users that \"Google Assistant is going away on mobile devices\" and that Gemini is now the assistant on Android."
+      },
+      {
+        "date": "2026-09-04",
+        "text": "Removal begins on phones, tablets, Wear OS watches, headphones and Android Auto projected from a phone. Google warns the rollout may take a few weeks to reach everyone."
+      }
+    ],
+    "replacement": "Gemini, which Google has made the default assistant on Android. After the removal, users \"will no longer be able to use or switch back to Google Assistant\" on their phone, tablet or paired devices.",
+    "aftermath": "Assistant did not disappear everywhere on September 4. Cars with Google built-in kept it, and Google said Gemini would come later to Google TV, Google Home speakers and smart displays, which still ran Assistant. It was unclear when the Pixel Tablet in its dock would make the switch. Routines and voice-command setups made for Assistant had to be set up again in Gemini."
   },
   {
     "name": "MiniMax API Free Tier",
@@ -2042,15 +2062,43 @@
   {
     "name": "Microsoft MAI-Image-2 & MAI-Image-2e",
     "dateOpen": "2026-02-20",
-    "dateClose": "2026-08-15",
+    "dateClose": "2026-08-28",
     "type": "model",
     "causeOfDeath": "Model Upgrade",
     "killedBy": "Microsoft",
     "deathType": "model-upgrade",
     "link": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-    "description": "Microsoft's first in-house image models did not get long. MAI-Image-2 (February 20) and MAI-Image-2e (April 9) were retired from Azure Foundry on August 15, 2026 (176 and 128 days after release) in favour of MAI-Image-2.5 and 2.5-Flash. The successors are still in preview and already carry their own retirement date of October 1. Microsoft is now deprecating image models faster than most companies ship them.",
+    "description": "Microsoft's first in-house image models, MAI-Image-2 (released February 20, 2026) and MAI-Image-2e (April 9), had short lives. Microsoft's retirement schedule now lists MAI-Image-2e as retired on August 28, 2026, 141 days after its release, with MAI-Image-2.5-Flash as its replacement, and no longer lists MAI-Image-2 at all. The 2.5 previews that followed carried a retirement date of November 24, 2026, and the generally available MAI-Image-2.6 models released on July 31 are already scheduled to retire on May 1, 2027.",
     "dateAdded": "2026-09-09",
-    "slug": "microsoft-mai-image-2-mai-image-2e"
+    "slug": "microsoft-mai-image-2-mai-image-2e",
+    "timeline": [
+      {
+        "date": "2026-02-20",
+        "text": "MAI-Image-2, Microsoft's in-house image model, is released on Azure Foundry."
+      },
+      {
+        "date": "2026-04-09",
+        "text": "MAI-Image-2e follows."
+      },
+      {
+        "date": "2026-06-02",
+        "text": "MAI-Image-2.5 and MAI-Image-2.5-Flash arrive in preview, followed by MAI-Image-2.5-Pro on June 19."
+      },
+      {
+        "date": "2026-07-31",
+        "text": "MAI-Image-2.6 and MAI-Image-2.6-Flash become generally available, with a retirement date of May 1, 2027."
+      },
+      {
+        "date": "2026-08-28",
+        "text": "MAI-Image-2e is retired, with MAI-Image-2.5-Flash listed as its replacement."
+      },
+      {
+        "date": "2026-11-24",
+        "text": "This is the retirement date Microsoft lists for the three MAI-Image-2.5 preview models, which still show as preview after it passes."
+      }
+    ],
+    "replacement": "MAI-Image-2.5-Flash, according to Microsoft's retirement table. Apps that need a model with a longer listed life can use MAI-Image-2.6 or MAI-Image-2.6-Flash, which are generally available and scheduled to retire on May 1, 2027.",
+    "aftermath": "Microsoft's table has changed since the first retirement dates appeared: MAI-Image-2 has been removed from it entirely, and the 2.5 models still show as preview with a November 24 retirement date. Anyone running an MAI image model should check the table before relying on a date."
   },
   {
     "name": "Anthropic Legacy Workbench",
@@ -2780,7 +2828,27 @@
     "killedBy": "Microsoft",
     "deathType": "feature-removed",
     "link": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel",
-    "description": "On-device AI dubbing for the web. You hovered over a video, clicked Translate, and Edge downloaded a roughly 200 MB language model and replaced the audio track in real time. Shown off at Build 2024, it shipped in Edge 141 in October 2025, but only on Windows PCs with at least 12 GB of RAM and a four-core CPU, and only in select markets. Edge 152 began retiring it on August 27, 2026, less than eleven months later, in the same release that killed Edge Drop. Microsoft gave no reason."
+    "description": "On-device AI dubbing for the web. You hovered over a video, clicked Translate, and Edge downloaded a roughly 200 MB language model and replaced the audio track in real time. Shown off at Build 2024, it shipped in Edge 141 in October 2025, but only on Windows PCs with at least 12 GB of RAM and a four-core CPU, and only in select markets. Edge 152 began retiring it on August 27, 2026, less than eleven months later, in the same release that killed Edge Drop. Microsoft gave no reason.",
+    "timeline": [
+      {
+        "date": "2024-05",
+        "text": "Microsoft shows real-time video translation at Build 2024: Edge dubs a web video into another language on the device."
+      },
+      {
+        "date": "2025-09-11",
+        "text": "The feature appears on the Microsoft 365 roadmap for Edge 141, with a minimum of 12 GB of RAM and a four-core CPU, and availability limited to select markets."
+      },
+      {
+        "date": "2025-10",
+        "text": "Real-time video translation reaches general availability in Edge 141. Administrators can control it with the LiveVideoTranslationEnabled policy."
+      },
+      {
+        "date": "2026-08-27",
+        "text": "Edge 152 starts retiring the feature in a gradual rollout, in the same release that removes Edge Drop."
+      }
+    ],
+    "replacement": "None. Microsoft named no successor inside Edge, and the LiveVideoTranslationEnabled policy is due to be deprecated in a future update.",
+    "aftermath": "Few people ever had the feature. It needed a Windows PC with at least 12 GB of RAM and a four-core processor, and it reached only some regions, so many Edge users never saw the Translate button. Because the retirement rolled out gradually, the feature disappeared on different days for different machines. Microsoft did not explain why it was dropped."
   },
   {
     "name": "Google Earth AI Image Generation",
