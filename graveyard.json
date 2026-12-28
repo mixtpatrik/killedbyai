@@ -25,7 +25,23 @@
     "collateral": "Developers who built and monetized plugins lost their distribution channel. User workflows built around specific plugins broke.",
     "deathType": "feature-removed",
     "dateAdded": "2026-03-26",
-    "slug": "chatgpt-plugins"
+    "slug": "chatgpt-plugins",
+    "timeline": [
+      {
+        "date": "2023-03-23",
+        "text": "OpenAI opens ChatGPT plugins in beta, letting ChatGPT browse the web, run code and call outside services such as Expedia and Zapier."
+      },
+      {
+        "date": "2024-03-19",
+        "text": "The plugin store closes. Users can no longer install plugins or start new conversations with the ones they have."
+      },
+      {
+        "date": "2024-04-09",
+        "text": "Existing plugin conversations can no longer be continued, and the plugins beta ends."
+      }
+    ],
+    "replacement": "GPTs. OpenAI moved the same idea into custom GPTs, which call outside services through actions, and developers rebuilt their plugins as GPTs listed in the GPT Store.",
+    "aftermath": "Plugins lasted about a year. Users got three weeks between the store closing on March 19 and the last plugin conversations ending on April 9. The GPTs that replaced them are on their own retirement schedule, set for December 11, 2026."
   },
   {
     "name": "Meta Galactica",
@@ -2231,7 +2247,31 @@
     "description": "Amazon's flagship Nova model and its speech sibling, launched at re:Invent 2024 as AWS's answer to frontier models. Both entered Legacy status in March 2026 and reached end of life on September 14, inside two years. AWS migrated nothing automatically; Legacy models also cut off any customer inactive for 15 days, so some accounts lost access before the deadline arrived.",
     "collateral": "No automatic migration. Provisioned Throughput could not be renewed, and accounts idle for 15 days lost access early.",
     "dateAdded": "2026-09-22",
-    "slug": "amazon-nova-premier-nova-sonic"
+    "slug": "amazon-nova-premier-nova-sonic",
+    "timeline": [
+      {
+        "date": "2024-12-03",
+        "text": "Amazon announces the Nova model family at AWS re:Invent, with Premier as its most capable model and Sonic for speech."
+      },
+      {
+        "date": "2026-03-18",
+        "text": "An AWS migration guide tells Nova Premier users to consider Nova 2 Lite, especially for agentic and tool-use work."
+      },
+      {
+        "date": "2026-03",
+        "text": "Both models enter Legacy status on Bedrock: new customers cannot use them, existing customers can lose access after 15 days of inactivity, and no new Provisioned Throughput can be bought."
+      },
+      {
+        "date": "2026-09-14",
+        "text": "End of life. The models are removed from all AWS Regions and requests to them fail."
+      },
+      {
+        "date": "2026-09-30",
+        "text": "Nova Canvas and two versions of Nova Reel, Amazon's image and video models, reach their own end of life."
+      }
+    ],
+    "replacement": "Nova 2 Lite for Premier workloads, according to AWS, which says it beats Premier at multi-step problem solving at lower cost and with faster responses (model ID us.amazon.nova-2-lite-v1:0, or global.amazon.nova-2-lite-v1:0 outside the US). AWS did not migrate anything automatically.",
+    "aftermath": "Business Insider reported that Amazon had put Premier in keep-the-lights-on mode, with maintenance but little new development, while it moved resources to a new frontier model from its Frontier Model Research team. Amazon has not confirmed when that model will launch. The 15-day inactivity rule meant some customers lost access months before September 14, without the model being switched off."
   },
   {
     "name": "MAI-Transcribe-1 (Microsoft Foundry)",
@@ -3075,7 +3115,27 @@
     "link": "https://www.vellum.ai/vellum-assistant-platform-shutdown",
     "description": "Vellum introduced its 'Personal Intelligence' assistant on May 7, 2026: persistent memory, integrations across desktop, mobile and messaging, hosted in Vellum's cloud or self-hosted. Six months later the company cancelled paid plans on November 2, took a final export of every cloud assistant on November 7 and switched them off, citing competition that had 'grown incredibly fierce' and distribution it could not grow. Downloads close and data is deleted on December 13. The open-source assistant code stays online but is no longer maintained; a fork called Cadet carries the self-hosted version.",
     "dateAdded": "2026-11-08",
-    "slug": "vellum-personal-assistant-cloud"
+    "slug": "vellum-personal-assistant-cloud",
+    "timeline": [
+      {
+        "date": "2026-05-07",
+        "text": "Vellum launches its Personal Intelligence assistant, with persistent memory and integrations across desktop, mobile and messaging, hosted in Vellum's cloud or self-hosted."
+      },
+      {
+        "date": "2026-11-02",
+        "text": "Active paid subscriptions are cancelled automatically, with a prorated refund for the rest of the billing period."
+      },
+      {
+        "date": "2026-11-07",
+        "text": "Vellum takes a final export of every cloud-hosted assistant and then switches them off."
+      },
+      {
+        "date": "2026-12-13",
+        "text": "Downloads close, logins to vellum.ai end and all cloud-hosted assistant data is permanently deleted."
+      }
+    ],
+    "replacement": "Self-hosting the same assistant. Users could download a .vbundle export from vellum.ai/export, restore it on a Mac with the vellum command-line tool and desktop app 0.12.8 or newer, and add their own LLM API key. The open-source code stays on GitHub without active maintenance, and Vellum's founding engineer maintains a fork called Cadet for self-hosters.",
+    "aftermath": "Vellum said the market had changed, competition had become fierce, and it had not been able to grow distribution enough to keep the product going. Assistants that ran on users' own machines from the start, with no Vellum account, kept working. Exports did not include saved credentials, so restored assistants needed every integration reconnected, and the closed-source cloud platform behind the hosted version is gone."
   },
   {
     "name": "Google Opal",
