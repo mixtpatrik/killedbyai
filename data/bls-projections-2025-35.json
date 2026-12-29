@@ -6,7 +6,7 @@
   "occupations": [
     {
       "soc": "43-4051",
-      "label": "Customer service representatives",
+      "label": "Customer service reps",
       "change_pct": -5,
       "source": "https://www.bls.gov/ooh/office-and-administrative-support/customer-service-representatives.htm"
     },
@@ -30,7 +30,7 @@
     },
     {
       "soc": "13-1161",
-      "label": "Market research and marketing specialists",
+      "label": "Marketing specialists",
       "change_pct": 7,
       "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
     },
@@ -54,7 +54,7 @@
     },
     {
       "soc": "43-6014",
-      "label": "Secretaries and admin assistants",
+      "label": "Admin assistants",
       "change_pct": -6,
       "source": "https://www.bls.gov/ooh/office-and-administrative-support/secretaries-and-administrative-assistants.htm"
     },
@@ -66,7 +66,7 @@
     },
     {
       "soc": "13-1071",
-      "label": "Human resources specialists",
+      "label": "HR specialists",
       "change_pct": 6,
       "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
     },
@@ -84,7 +84,7 @@
     },
     {
       "soc": "25-2031",
-      "label": "Secondary school teachers",
+      "label": "High school teachers",
       "change_pct": 0,
       "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
     },
