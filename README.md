@@ -29,7 +29,7 @@ To add a tombstone, append an entry to `graveyard.json` with the required fields
 `/play/` asks which of two dead products lived longer, five pairs a game. `build_play()` takes the lifespans from `graveyard.json` and the products from `PLAY_GRAVES` in `build.py`, a hand-picked list of names most readers know. New tombstones are not added to it automatically.
 
 ## 📄 License
-The data in `graveyard.json`, `layoffs.json`, `coming-soon.json` and `roles.json` is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse it and link back to killedbyai.net. The code is proprietary, all rights reserved; see `LICENSE`. `data/microsoft-ai-applicability-scores.csv` is third-party data from Microsoft's research on AI applicability by occupation and keeps its original terms.
+All rights reserved for the data and the code; see `LICENSE`. The graphics, widgets and badges on `/embed/` may be embedded with a link back to killedbyai.net. `data/microsoft-ai-applicability-scores.csv` is third-party data from Microsoft's research on AI applicability by occupation and keeps its original terms.
 
 ---
 *Disclaimer: This project is not affiliated with OpenAI, Google, or the original 'Killed by Google'. It is maintained by Patrik Rojan; contributions are welcome via pull request.*

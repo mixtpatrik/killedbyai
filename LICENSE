@@ -4,12 +4,16 @@ Killed by AI — Licensing
 DATA (graveyard.json, layoffs.json, coming-soon.json, feed.xml and the
 generated pages presenting them)
 ---------------------------------------------------------------------
-Licensed under the Creative Commons Attribution 4.0 International
-License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Copyright (c) 2026 Patrik Rojan. All rights reserved.
 
-You are free to share and adapt this data for any purpose, including
-commercially, provided you give appropriate credit to
-"Killed by AI" (https://killedbyai.net) and indicate if changes were made.
+No licence to copy or redistribute the dataset is granted from this version
+onward. Copies obtained while earlier versions were published under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0) remain
+covered by the terms they were obtained under.
+
+The charts, widgets and badges offered on https://killedbyai.net/embed/ may
+be embedded on other sites, provided the link back to killedbyai.net that the
+embed code includes is kept.
 
 Each entry cites its own source; the underlying facts are drawn from the
 publicly reported material linked in every record.
