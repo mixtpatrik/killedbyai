@@ -1,6 +1,6 @@
 # Killed by AI
 
-> Killed by AI (killedbyai.net) is a graveyard of dead AI products: 196 models, apps, services, startups and devices that were shut down, deprecated or abandoned. Every entry has a launch date, a death date, a cause and a link to its source. The site also tracks layoffs that companies attributed to AI, funding raised by failed AI startups, and AI products with an announced shutdown date.
+> Killed by AI (killedbyai.net) is a graveyard of dead AI products: 191 models, apps, services, startups and devices that were shut down, deprecated or abandoned. Every entry has a launch date, a death date, a cause and a link to its source. The site also tracks layoffs that companies attributed to AI, funding raised by failed AI startups, and AI products with an announced shutdown date.
 
 The data is free to reuse under CC BY 4.0. Credit "Killed by AI" and link to https://killedbyai.net/.
 
@@ -14,7 +14,7 @@ The data is free to reuse under CC BY 4.0. Credit "Killed by AI" and link to htt
 - [Failed AI startups](https://killedbyai.net/funding/): startups that shut down, ranked by money raised
 - [Killers](https://killedbyai.net/killed-by/): dead products grouped by the company that ended them
 - [Jobs replaced by AI](https://killedbyai.net/jobs/): the layoffs grouped by role
-- [Play](https://killedbyai.net/play/): a daily puzzle and a lifespan game built from the tombstones
+- [Play](https://killedbyai.net/play/): a short game, guess which of two dead AI products lived longer
 - [About and methodology](https://killedbyai.net/about/): what counts as a death, how dates are chosen, how entries are verified
 
 ## Data
