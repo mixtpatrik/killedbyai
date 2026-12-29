@@ -1150,12 +1150,11 @@ def render_job_risk(ldata):
 
     def table(items, start=1, bars=True):  # bars: a small bar beside each score (left out where every score is about zero)
         bar = (lambda s: f'<span class="mini"><span style="--w:{s / top[0][2] * 100:.0f}%"></span></span>') if bars else (lambda s: "")
-        return ('<table class="rank-table"><thead><tr><th scope="col">#</th><th scope="col">Occupation</th><th scope="col">AI applicability</th><th scope="col"><span class="sr-only">Test</span></th></tr></thead><tbody>'
-                + "".join(f'<tr><td>{start + k}</td><td>{esc(t)}</td><td>{bar(s)}{s:.2f}</td>'
-                          f'<td><a href="#test" data-job="{soc}" rel="nofollow">Test →</a></td></tr>' for k, (soc, t, s) in enumerate(items))
+        return ('<table class="rank-table"><thead><tr><th scope="col">#</th><th scope="col">Occupation</th><th scope="col">Score</th></tr></thead><tbody>'
+                + "".join(f'<tr><td>{start + k}</td><td><a href="#test" data-job="{soc}" rel="nofollow">{esc(t)}</a></td><td>{bar(s)}{s:.2f}</td></tr>' for k, (soc, t, s) in enumerate(items))
                 + "</tbody></table>")
 
-    all_rows = "".join(f'<tr><td>{k + 1}</td><td>{esc(t)}</td><td>{s:.2f}</td><td><a href="#test" data-job="{soc}" rel="nofollow">Test →</a></td></tr>' for k, (soc, t, s) in enumerate(top))
+    all_rows = "".join(f'<tr><td>{k + 1}</td><td><a href="#test" data-job="{soc}" rel="nofollow">{esc(t)}</a></td><td>{s:.2f}</td></tr>' for k, (soc, t, s) in enumerate(top))
     # common jobs with a US government forecast (BLS), most exposed first
     bls = json.loads((ROOT / "data" / "bls-projections-2025-35.json").read_text())["occupations"]
     bls.sort(key=lambda x: (-pct[x["soc"]], x["label"]))
@@ -1168,8 +1167,8 @@ def render_job_risk(ldata):
         if not r:
             return "0"
         return f'<a href="/jobs/{soc_role(soc)}/">{r["n"]}</a>' if r["page"] else str(r["n"])
-    bls_table = ('<table class="job-table"><thead><tr><th scope="col">Job</th><th scope="col">More exposed than</th><th scope="col">US forecast to 2035</th><th scope="col">AI layoffs tracked</th></tr></thead><tbody>'
-                 + "".join(f'<tr><th scope="row"><a href="#test" data-job="{x["soc"]}" rel="nofollow">{esc(x["label"])}</a></th><td>{pct[x["soc"]]}%</td>'
+    bls_table = ('<table class="job-table"><thead><tr><th scope="col">Job</th><th scope="col">AI exposure</th><th scope="col">US jobs by 2035</th><th scope="col">AI layoffs tracked</th></tr></thead><tbody>'
+                 + "".join(f'<tr><th scope="row"><a href="#test" data-job="{x["soc"]}" rel="nofollow">{esc(x["label"])}</a></th><td><span class="exp"><i style="--w:{pct[x["soc"]]}%"></i><span>{pct[x["soc"]]}%</span></span></td>'
                            f'<td{" class=" + chr(34) + "dn" + chr(34) if x["change_pct"] < 0 else ""}><a href="{x["source"]}" target="_blank" rel="noopener">{signed(x["change_pct"])}</a></td><td>{layoffs_cell(x["soc"])}</td></tr>' for x in bls)
                  + "</tbody></table>")
     most_cut = [lc_label(v["label"]) for _, v in sorted(role_info.items(), key=lambda kv: (-kv[1]["n"], -kv[1]["jobs"]))]
@@ -1198,8 +1197,8 @@ def render_job_risk(ldata):
            .replace("{{BLS_JSON}}", json.dumps({x["soc"]: x["change_pct"] for x in bls}, separators=(",", ":")))
            .replace("{{BLS_TABLE}}", bls_table)
            .replace("{{N_BLS}}", str(len(bls)))
-           .replace("{{TOP_TABLE}}", table(top[:20]))
-           .replace("{{BOTTOM_TABLE}}", table(bottom[:20], bars=False))
+           .replace("{{TOP_TABLE}}", table(top[:10]))
+           .replace("{{BOTTOM_TABLE}}", table(bottom[:10], bars=False))
            .replace("{{ALL_ROWS}}", all_rows)
            .replace("{{FAQ}}", faq_html)
            .replace("{{N_OCC}}", str(n))
