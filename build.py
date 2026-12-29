@@ -19,7 +19,6 @@ from urllib.parse import quote_plus
 
 ROOT = Path(__file__).parent
 SITE_URL = "https://killedbyai.net/"
-DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 # Newsletter signups go to two database functions on Supabase (setup.sql in the private killedbyai-private repo). The key is the project's
 # publishable key: it is meant to be public and can only call those two functions. With either value empty, no form
 # and no /newsletter/ page are built. The KBAI_ variables override them for local previews.
@@ -412,7 +411,7 @@ def faq_jsonld(items):
 
 EMBED_FAQ = [
     ("Is it free to embed these charts and widgets?",
-     "Yes. The graphics, widgets and badges are free for commercial and non-commercial use under CC BY 4.0. "
+     "Yes. The graphics, widgets and badges are free to embed, for commercial and non-commercial use. "
      "The one condition is a link back to killedbyai.net, which the embed code already includes."),
     ("Do the embedded graphics update on their own?",
      "Yes. An embedded image or widget loads from this site, so it shows the current numbers after every data update. "
@@ -1442,10 +1441,9 @@ def build_jsonld(items):
                 "@type": "Dataset",
                 "@id": SITE_URL + "api/#graveyard",
                 "name": "Killed by AI Graveyard",
-                "description": "An open dataset of discontinued AI products, models, startups, and hardware: the casualties of the artificial intelligence gold rush.",
+                "description": "A dataset of discontinued AI products, models, startups, and hardware: the casualties of the artificial intelligence gold rush.",
                 "url": SITE_URL,
                 "keywords": "AI graveyard, killed by AI, discontinued AI, deprecated AI models, AI shutdown, dead AI products",
-                "license": DATA_LICENSE,
                 "isAccessibleForFree": True,
                 "creator": PERSON_REF,
                 "dateModified": lm(["graveyard.json"]),
@@ -1480,8 +1478,6 @@ def build_llms_txt():
 
 > Killed by AI (killedbyai.net) is a graveyard of dead AI products: {n} models, apps, services, startups and devices that were shut down, deprecated or abandoned. Every entry has a launch date, a death date, a cause and a link to its source. The site also tracks layoffs that companies attributed to AI, funding raised by failed AI startups, and AI products with an announced shutdown date.
 
-The data is free to reuse under CC BY 4.0. Credit "Killed by AI" and link to {SITE_URL}.
-
 ## Main pages
 
 - [The AI graveyard]({SITE_URL}): every dead AI product, searchable by name, type, year and killer
@@ -1500,7 +1496,7 @@ The data is free to reuse under CC BY 4.0. Credit "Killed by AI" and link to {SI
 - [graveyard.json]({SITE_URL}graveyard.json): all dead products
 - [coming-soon.json]({SITE_URL}coming-soon.json): upcoming shutdowns
 - [layoffs.json]({SITE_URL}layoffs.json): AI-attributed layoffs
-- [API notes]({SITE_URL}api/): field definitions, no key and no rate limit
+- [API notes]({SITE_URL}api/): field definitions and terms of use. The data is all rights reserved; reuse needs permission
 - [RSS feed]({SITE_URL}feed.xml): newest tombstones
 - [Shutdown calendar]({SITE_URL}deprecations.ics): upcoming shutdowns as an .ics file
 """
@@ -1914,7 +1910,6 @@ def build_layoffs_jsonld(ldata):
                 ),
                 "url": SITE_URL + "layoffs/",
                 "keywords": "AI layoffs, jobs killed by AI, AI job cuts, automation layoffs, AI unemployment",
-                "license": DATA_LICENSE,
                 "isAccessibleForFree": True,
                 "dateModified": lm(["layoffs.json"]),
                 "creator": PERSON_REF,
@@ -1961,7 +1956,6 @@ def build_coming_soon_jsonld(cs_data):
                 "description": f"{len(cs_data)} AI products and models with publicly confirmed shutdown dates.",
                 "url": SITE_URL + "coming-soon/",
                 "keywords": "AI deprecation schedule, upcoming AI shutdowns, model retirement dates, AI sunset",
-                "license": DATA_LICENSE,
                 "isAccessibleForFree": True,
                 "dateModified": lm(["coming-soon.json"]),
                 "creator": PERSON_REF,
@@ -1991,7 +1985,6 @@ def build_funding_jsonld(funded, total_b):
         ),
         "url": SITE_URL + "funding/",
         "keywords": "failed AI startups, AI startup failures, AI funding burned, AI bubble, failed self-driving companies, wasted venture capital",
-        "license": DATA_LICENSE,
         "isAccessibleForFree": True,
         "dateModified": lm(["graveyard.json"]),
         "creator": PERSON_REF,
@@ -2121,7 +2114,7 @@ def _guide_why(data, cs_data, killer_counts):
 <p>The graveyard started in March 2026, and earlier years are recorded less completely than the current one, so the jump in {this_year} is partly a matter of coverage. Even so, vendors now release models faster than before, and each release retires an older one. Shutdowns that are announced but have not happened yet are tracked on <a href="/coming-soon/">Dying soon</a>: there are {len(cs_data)} on the list today.</p>
 
 <h2 id="method">How these figures are made</h2>
-<p>Every number on this page is computed from the graveyard data each time the site is rebuilt, so it stays current as entries are added. Lifespan runs from the public launch date to the date the product stopped working for its users. What counts as a death, and how each entry is sourced and corrected, is set out on the <a href="/about/">about page</a>. The full dataset is free to reuse under CC BY 4.0 through the <a href="/api/">JSON API</a>.</p>
+<p>Every number on this page is computed from the graveyard data each time the site is rebuilt, so it stays current as entries are added. Lifespan runs from the public launch date to the date the product stopped working for its users. What counts as a death, and how each entry is sourced and corrected, is set out on the <a href="/about/">about page</a>. The full dataset is available through the <a href="/api/">JSON API</a>.</p>
 """
     return body
 
@@ -2702,6 +2695,11 @@ def main():
         d = ROOT / "killed-by" / killer_slug(killer); d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(render_killer_page(killer, [i for i in data if i["killedBy"] == killer], list_tpl, len(data)))
         killer_pages.append(killer)
+    # A killer that drops below 2 tombstones loses its page; the old URL redirects instead of serving stale numbers.
+    kept = {killer_slug(k) for k in killer_pages}
+    for d in (ROOT / "killed-by").iterdir():
+        if d.is_dir() and d.name not in kept:
+            (d / "index.html").write_text(REDIRECT_STUB.format(target=f"{SITE_URL}killed-by/"))
     # Tombstones published too early (the product turned out not to be dead yet) keep their URL as a redirect
     # to the matching Dying-soon card instead of 404ing or still claiming a death.
     for slug, cs_name in RETIRED_TOMBSTONES.items():
