@@ -152,75 +152,6 @@
     "slug": "humane-ai-pin"
   },
   {
-    "name": "Rabbit R1",
-    "dateOpen": "2024-04-23",
-    "dateClose": "2026-09-22",
-    "description": "The $199 orange 'AI-native' gadget that promised a 'Large Action Model' to replace apps, and was widely panned at launch as a repackaged Android app. Rabbit kept shipping software for it, rabbitOS 2 in September 2025 and OS3 in September 2026, but OS3 no longer needs the device. On September 22, 2026 Wired reported that 'Rabbit is no longer manufacturing the R1, and the existing stock is dwindling', and that CEO Jesse Lyu has no plans for an R2. The R1 still works with OS3 and Rabbit still sells what is left.",
-    "type": "hardware",
-    "causeOfDeath": "Market Rejection",
-    "killedBy": "Reality",
-    "link": "https://www.wired.com/story/rabbit-r1-os3-jesse-lyu/",
-    "deathType": "hardware-failed",
-    "fundingM": 30,
-    "dateAdded": "2026-03-26",
-    "seo": {
-      "title": "Rabbit R1 Discontinued? Can You Still Buy One in 2026",
-      "description": "Rabbit has stopped making the R1 but still sells its remaining stock at $199. Where to buy one, what still works, and what the R1 service portal is.",
-      "h1": "Is the Rabbit R1 discontinued?"
-    },
-    "slug": "rabbit-r1",
-    "timeline": [
-      {
-        "date": "2024-01-09",
-        "text": "Rabbit introduces the R1 at CES for $199 with no subscription. The company says the first 10,000 units sold out within 24 hours."
-      },
-      {
-        "date": "2024-04-23",
-        "text": "The first batch reaches buyers in the United States, and Rabbit holds a launch event at the TWA Hotel in New York. Early reviews describe the device as unfinished."
-      },
-      {
-        "date": "2024-08-13",
-        "text": "Sales open in more EU markets and the UK. Rabbit says all new orders now ship within three business days."
-      },
-      {
-        "date": "2025-09-08",
-        "text": "Rabbit releases rabbitOS 2, which it calls its largest software update for the R1 so far."
-      },
-      {
-        "date": "2026-01-29",
-        "text": "Rabbit announces Project Cyberdeck, a small Linux computer for AI-assisted coding, as its second hardware project."
-      },
-      {
-        "date": "2026-09-22",
-        "text": "Rabbit makes OS3 generally available. It is an AI agent that runs in the cloud and works without the R1. Wired's report on the release says Rabbit is no longer manufacturing the R1 and that the existing stock is dwindling."
-      }
-    ],
-    "replacement": "Rabbit moved to software that does not need the device: OS3, an AI agent that runs in the cloud and on Windows, Mac and Linux computers, and also works with the R1. Its next hardware is Project Cyberdeck, and Wired reports that CEO Jesse Lyu has no plans for an R2.",
-    "aftermath": "The R1 was never switched off. As of November 2026 Rabbit's own site still sells it for $199 with no subscription, and owners can run OS3 on it or go back to the earlier assistant in retro mode. Wired's September 2026 report says a handful of employees had gone on strike, claiming they were not being paid, and that Lyu said there were 'no issues with the company's health.' Lyu also claimed more than 100,000 R1s had been delivered.",
-    "faq": [
-      {
-        "q": "Can you still buy a Rabbit R1?",
-        "a": "Yes, for now. As of November 2026 Rabbit's own store lists the R1 at $199 and says it ships in three business days. Wired reported in September 2026 that Rabbit has stopped manufacturing it and that stock is dwindling, so sales last only while units remain."
-      },
-      {
-        "q": "Is the Rabbit R1 discontinued?",
-        "a": "Production has ended, according to Wired's September 2026 report, and CEO Jesse Lyu said there are no plans for an R2. Rabbit has not shut the device down: it still sells the remaining units and still supports the R1 in software."
-      },
-      {
-        "q": "Does the Rabbit R1 still work?",
-        "a": "Yes. The R1 works with OS3, the agent software Rabbit released in September 2026, and a retro mode brings back the earlier assistant. Rabbit says no subscription is required."
-      },
-      {
-        "q": "What is the R1 service portal?",
-        "a": "Rabbit has no page with that name. Returns and warranty claims start with an email to Rabbit support, which issues a return authorization. Device settings are now in the OS3 web app; before OS3, owners managed connected services in a web portal Rabbit called the rabbithole."
-      },
-      {
-        "q": "Where can I find a used Rabbit R1 for sale?",
-        "a": "Rabbit's support pages say used units appear on secondhand marketplaces such as eBay and Facebook Marketplace. Ask the seller to factory reset the R1 and unlink it from their account, because only the previous owner can unlink it. Rabbit says it cannot guarantee a used device."
-      }
-    ]
-  },
-  {
     "name": "Google Duplex on the Web",
     "dateOpen": "2019-11-01",
     "dateClose": "2022-12-01",
@@ -789,19 +720,6 @@
     ],
     "replacement": "None. The city has not announced a new chatbot for business owners.",
     "aftermath": "Mamdani said the bot was costing the administration around half a million dollars, and building its foundations reportedly cost nearly $600,000. It stayed online for about 22 months after reporters first showed it giving illegal advice, with the Adams administration saying it would improve over time."
-  },
-  {
-    "name": "Adobe Animate",
-    "dateOpen": "1996-01-01",
-    "dateClose": "2026-03-01",
-    "description": "Originally Macromedia Flash, then Adobe Flash Professional, then Adobe Animate. After 30 years, Adobe announced it would kill the app to refocus on AI tools. Intense backlash forced a reversal: Adobe put it on 'maintenance mode' instead, but no new features will be developed.",
-    "type": "app",
-    "causeOfDeath": "AI Pivot (Reversed)",
-    "killedBy": "Adobe",
-    "link": "https://techcrunch.com/2026/02/02/adobe-animate-is-shutting-down-as-company-focuses-on-ai/",
-    "deathType": "product-killed",
-    "dateAdded": "2026-03-26",
-    "slug": "adobe-animate"
   },
   {
     "name": "Claude 3.5 Sonnet",
@@ -3513,5 +3431,33 @@
     "link": "https://inc42.com/buzz/blume-backed-flash-ai-to-shut-down-after-failing-to-raise-fresh-capital/",
     "description": "A Bengaluru shopping startup founded in 2022 by former Flipkart senior vice president Ranjith Boyanapalli. It began in April 2023 as an inbox that tracked online orders and rewards, and in September 2025 it became an AI shopping assistant that compared products and summarized reviews. It raised $12.5 million from Blume Ventures, PeerCapital, Binny Bansal and Kunal Shah, among others. Each AI answer cost tokens while affiliate money came only when someone bought, and Flash could not raise bridge funding. Its app, website, browser extension and WhatsApp bot went offline on December 5, 2026. Boyanapalli: 'Being right about where a market is heading isn't the same as building a business that lasts long enough to get there.'",
     "collateral": "The app and extension were pulled from download on December 15, and user data is deleted by January 5, 2027."
+  },
+  {
+    "name": "Claude 3.5 Haiku",
+    "slug": "claude-3-5-haiku",
+    "dateAdded": "2026-12-29",
+    "dateOpen": "2024-11-04",
+    "dateClose": "2026-02-19",
+    "type": "model",
+    "causeOfDeath": "Model Deprecation",
+    "killedBy": "Anthropic",
+    "deathType": "model-upgrade",
+    "link": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "description": "Anthropic's small, fast model of late 2024, released on November 4, 2024 at a higher price than the Claude 3 Haiku it followed. Anthropic told developers on December 19, 2025 that it would be retired, and switched off claude-3-5-haiku-20241022 on the Claude API on February 19, 2026, two months later. Claude 3.7 Sonnet was retired the same day.",
+    "replacement": "claude-haiku-4-5-20251001, the replacement Anthropic names."
+  },
+  {
+    "name": "Claude 3 Haiku (Claude API)",
+    "slug": "claude-3-haiku-claude-api",
+    "dateAdded": "2026-12-29",
+    "dateOpen": "2024-03-13",
+    "dateClose": "2026-04-20",
+    "type": "model",
+    "causeOfDeath": "Model Deprecation",
+    "killedBy": "Anthropic",
+    "deathType": "model-upgrade",
+    "link": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "description": "The smallest and cheapest model of the Claude 3 family, released on March 13, 2024. It outlived Claude 3 Sonnet and Claude 3 Opus, and the Claude 3.5 Haiku that was meant to follow it. Anthropic gave notice on February 19, 2026 and retired claude-3-haiku-20240307 on the Claude API on April 20. Google Cloud kept serving it until August 23 and Amazon Bedrock until September 10.",
+    "replacement": "claude-haiku-4-5-20251001, the replacement Anthropic names."
   }
 ]
