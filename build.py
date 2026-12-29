@@ -1808,6 +1808,8 @@ RETIRED_REDIRECTS = {
     "siri-classic": "guides/why-ai-products-die/",
     "writer-gpt-wrapper-era": "guides/why-ai-products-die/",
     "amazon-alexa-original-ai": "guides/why-ai-products-die/",
+    "adobe-animate": "guides/why-ai-products-die/",          # maintenance mode, never shut down
+    "rabbit-r1": "guides/when-an-ai-app-shuts-down/",        # production ended, the device still works
 }
 
 REDIRECT_STUB = """<!DOCTYPE html>
@@ -2022,11 +2024,14 @@ GUIDES = [
 ]
 
 
-def _tbl(head, rows, num_cols=()):
+def _tbl(head, rows, num_cols=(), stack=None):
+    """stack: on a phone each row becomes a block under its first cell. "rows" puts every other cell on its own line,
+    "line" joins them on one line with dots."""
     cls = lambda k: ' class="num"' if k in num_cols else ""
     th = "".join(f'<th scope="col"{cls(k)}>{h}</th>' for k, h in enumerate(head))
     trs = "".join("<tr>" + "".join(f"<td{cls(k)}>{c}</td>" for k, c in enumerate(r)) + "</tr>" for r in rows)
-    return f'<div class="scroll"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+    tcls = f' class="stack stack-{stack}"' if stack else ""
+    return f'<div class="scroll"><table{tcls}><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 
 def _guide_why(data, cs_data, killer_counts):
@@ -2268,7 +2273,7 @@ REPORT_POLICIES = [
      "https://platform.claude.com/docs/en/about-claude/model-deprecations"),
     ("Google (Gemini API)", "States no notice period in days or months. The page lists the earliest possible shutdown date for each model.",
      "https://ai.google.dev/gemini-api/docs/deprecations"),
-    ("Microsoft (Foundry Models)", "60 days of notification for generally available models, a minimum of 15 days for preview models.",
+    ("Microsoft (Foundry Models)", "At least 60 days of notice for generally available models and at least 15 days for preview models.",
      "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements"),
     ("Mistral", "6 months for generally available models, 1 month for Labs, public preview and third-party models.",
      "https://docs.mistral.ai/inference/model-lifecycle"),
@@ -2284,6 +2289,9 @@ def _report_csv(rows):
         w.writerow([o["name"], o["type"], o["dateOpen"], o["dateClose"], days_between(o["dateOpen"], o["dateClose"]), o.get("deathType", ""),
                     o["causeOfDeath"], o["killedBy"], o.get("fundingM", ""), o["link"], product_url(o)])
     return buf.getvalue()
+
+
+NA_NOTE = '<p class="src">n/a: fewer than three entries, so no median is given.</p>'
 
 
 def build_report(data, ldata, cs_data):
@@ -2340,7 +2348,7 @@ def build_report(data, ldata, cs_data):
     funded = sorted((o for o in rows if o.get("fundingM")), key=lambda o: -o["fundingM"])
     fund_total = sum(o["fundingM"] for o in funded)
     startup_rows = [(link(o), fmt_month(o["dateClose"]), esc(sc_label(o["causeOfDeath"])), format_lifespan_long(life(o)),
-                     money1(o["fundingM"]) if o.get("fundingM") else "not disclosed")
+                     '<span class="m-only">funding </span>' + (money1(o["fundingM"]) if o.get("fundingM") else "not disclosed"))
                     for o in sorted(startups, key=lambda o: -(o.get("fundingM") or 0))]
 
     notice = sorted(((days_between(c["dateAnnounced"], c["dateShutdown"]), c) for c in cs_data if c.get("dateAnnounced") and c.get("dateShutdown")), key=lambda x: x[0])
@@ -2391,7 +2399,7 @@ def build_report(data, ldata, cs_data):
 
     policy_rows = [(esc(v), esc(p), f'<a href="{u}" rel="noopener">{esc(v.split(" (")[0])} policy page</a>') for v, p, u in REPORT_POLICIES]
     body = f"""
-<p class="lede">Killed by AI recorded {n} AI products, models and startups that shut down in {Y}: {len(models)} models switched off and {len(non_models)} apps, services, startups and devices. The median one lived {med(lives)}. {top2[0][0]} and {top2[1][0]} were behind {top2_n} of the {n}.</p>
+<p class="lede">Killed by AI recorded {n} AI products, models and startups that shut down in {Y}: {len(models)} models switched off and {len(non_models)} apps, services{", startups and devices" if any(o["type"] == "hardware" for o in rows) else " and startups"}. The median one lived {med(lives)}. {top2[0][0]} and {top2[1][0]} were behind {top2_n} of the {n}.</p>
 {prelim}
 {signup("report-top")}
 <div class="tiles">{tiles}</div>
@@ -2414,13 +2422,14 @@ def build_report(data, ldata, cs_data):
 <p>Models were the largest group, at {len(models)} of {n}. A model entry can cover several model IDs that were retired together, so the number of individual API identifiers switched off in {Y} is higher than {len(models)}.</p>
 <figure>{dash_hbars(type_bars)}<figcaption>Shutdowns in {Y} by type of product. Count and share of {n}.</figcaption></figure>
 {_tbl(["Type", "Shutdowns", "Median lifespan"], type_rows, (1,))}
-<p class="src">n/a: fewer than three entries, so no median is given.</p>
+{NA_NOTE if any(r[-1] == "n/a" for r in type_rows) else ""}
 <p>Startups lived longest before they closed, {med([life(o) for o in startups])} on median, because the clock runs from the company's launch. Models lived shortest. A model retired in {Y} had been available for {med([life(o) for o in models])} on median, and {sum(1 for o in models if life(o) < 183)} of the {len(models)} were withdrawn less than six months after launch.</p>
 
 <h2 id="killers">Who shut down the most AI products in {Y}</h2>
 <p>{top2[0][0]} and {top2[1][0]} account for {top2_n} of the {n} shutdowns ({pct(top2_n)}). The top four vendors account for {top4_n} ({pct(top4_n)}). Cloud arms and subsidiaries are counted with their parent here: Google includes Google Cloud, Microsoft includes GitHub, Amazon includes AWS.</p>
 <figure>{dash_hbars(vendor_bars)}<figcaption>Shutdowns in {Y} by the company that ended the product. Count and share of {n}.</figcaption></figure>
 {_tbl(["Vendor", "Shutdowns", "Of which models", "Median model lifespan"], vendor_rows, (1, 2))}
+{NA_NOTE if any(r[-1] == "n/a" for r in vendor_rows) else ""}
 <p>A high count is mostly a sign of how much a vendor ships. The count still matters to anyone who builds on these platforms, because each retirement is a migration for the teams that depend on it. {single} of the {len(by_parent)} names on the full list appear only once. The full ranking, including regulators and the market, is on <a href="/killed-by/">the killers page</a>.</p>
 
 <h2 id="causes">Why AI products were shut down in {Y}</h2>
@@ -2433,17 +2442,17 @@ def build_report(data, ldata, cs_data):
 <h2 id="lifespan">How long AI products lived before shutting down</h2>
 <p>The median AI product that died in {Y} lived {med(lives)}. {under1} of {n} ({pct(under1)}) lasted less than a year and {under2} ({pct(under2)}) less than two. The mean is longer, {format_lifespan_long(int(statistics.mean(lives)))}, because a few products that predate generative AI were retired this year.</p>
 {_tbl(["Lifespan", "Shutdowns", "Share"], [(b, k, pct(k)) for b, k in bucket_rows], (1, 2))}
-<p>The shortest lives of {Y} were {", ".join(f"{link(o)} ({format_lifespan_long(life(o))})" for o in shortest)}. The longest-lived entries were {", ".join(f"{link(o)} (launched {o['dateOpen'][:4]})" for o in oldest)}.{f" {len(revived)} of the {n} entries were later reversed or softened ({', '.join(link(o) for o in revived)}). They stay in the count, and each tombstone says what happened next." if revived else ""}</p>
+<p>The shortest lives of {Y} were {", ".join(f"{link(o)} ({format_lifespan_long(life(o))})" for o in shortest)}. The longest-lived entries were {", ".join(f"{link(o)} (launched {o['dateOpen'][:4]})" for o in oldest)}.{f" {len(revived)} of the {n} entries {'was' if len(revived) == 1 else 'were'} later reversed or softened ({', '.join(link(o) for o in revived)}). {'It stays' if len(revived) == 1 else 'They stay'} in the count, and {'its' if len(revived) == 1 else 'each'} tombstone says what happened next." if revived else ""}</p>
 
 <h2 id="startups">AI startups that shut down in {Y}</h2>
-<p>{len(startups)} startups in the {Y} data closed, went into liquidation, pivoted away from the product or were absorbed by a buyer that ended it. {len([o for o in startups if o.get("fundingM")])} of them disclosed funding. Across all {len(funded)} entries of {Y} with a disclosed figure, which adds {len(funded) - len([o for o in startups if o.get("fundingM")])} that are filed as a device or an app, the total raised is {fmt_money_m(fund_total)}. Some of those companies still trade, so the figure is money raised and not money lost.</p>
-{_tbl(["Startup", "Died", "Cause", "Lifespan", "Raised"], startup_rows, (4,))}
+<p>{len(startups)} startups in the {Y} data closed, went into liquidation, pivoted away from the product or were absorbed by a buyer that ended it. {len([o for o in startups if o.get("fundingM")])} of them disclosed funding. Across all {len(funded)} entries of {Y} with a disclosed figure, which adds {len(funded) - len([o for o in startups if o.get("fundingM")])} not filed as a startup, the total raised is {fmt_money_m(fund_total)}. Some of those companies still trade, so the figure is money raised and not money lost.</p>
+{_tbl(["Startup", "Died", "Cause", "Lifespan", "Raised"], startup_rows, (4,), stack="line")}
 <p>Set against the money going into AI, these sums are small. Crunchbase counted <a href="https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/" rel="noopener">$102 billion of venture funding for AI companies in the third quarter of {Y}</a> alone. Funding figures for every dead AI startup on record are on the <a href="/funding/">failed AI startups page</a>.</p>
 
 <h2 id="notice">How much notice vendors give before an AI shutdown</h2>
 <p>The {len(nd)} announced shutdowns tracked on <a href="/coming-soon/">Dying soon</a> give a median of {med(nd)} between announcement and switch-off. {sum(1 for d in nd if d < 90)} give less than 90 days, and the shortest gives {nd[0]} days ({esc(notice[0][1]["name"])}).</p>
 <p>The notice that vendors commit to in their published policies varies widely. As read in {MONTH_FULL[int(REPORT_POLICY_CHECKED[5:7]) - 1]} {REPORT_POLICY_CHECKED[:4]}:</p>
-{_tbl(["Vendor", "Published notice before a model is retired", "Source"], policy_rows)}
+{_tbl(["Vendor", "Published notice before a model is retired", "Source"], policy_rows, stack="rows")}
 <p>Anthropic's deprecation page lists dates for both the notice and the retirement, so its record can be measured: the eight Claude model IDs retired from the Claude API in {Y} had between 60 and 189 days of notice. A short published minimum is the figure to plan around, because a vendor can meet its policy and still leave a team 60 days to migrate. The <a href="/guides/model-deprecation-checklist/">model deprecation checklist</a> covers how to prepare.</p>
 
 <h2 id="jobs">Job cuts attributed to AI in {Y}</h2>
@@ -2452,12 +2461,12 @@ def build_report(data, ldata, cs_data):
 
 <h2 id="next">AI shutdowns already scheduled for {next_year}</h2>
 <p>{len(due_next)} shutdowns already have a date in {next_year}{f", and {busiest_due[1]} of them fall in {MONTH_FULL[int(busiest_due[0][5:7]) - 1]}" if busiest_due else ""}. {", ".join(f"{esc(k)} ({v})" for k, v in due_vendor)} have the most on the calendar. The next five:</p>
-{_tbl(["Shutting down", "Vendor", "Date"], [(esc(c["name"]), esc(c["killedBy"]), fmt_date(c["dateShutdown"])) for c in soonest])}
+{_tbl(["Shutting down", "Vendor", "Date"], [(esc(c["name"]), esc(c["killedBy"]), fmt_date(c["dateShutdown"])) for c in soonest], stack="line")}
 <p>Every dated announcement is on <a href="/coming-soon/">Dying soon</a>, and <a href="/migrate/">What to migrate to</a> lists the replacement each vendor named. The dates are also available as a <a href="/deprecations.ics">calendar feed</a>.</p>
 
 <h2 id="method">Method and data</h2>
-<p>A shutdown is counted when an AI product, model, feature or company stopped working for its users on a date in {Y}, and a public source confirms it. Announcements are not counted until the date passes. Rumours, rebrands, price changes and "maintenance mode" with no end date are not counted. Hardware counts from the day the maker stopped producing it. Products that predate generative AI are included when their owner retired them in favour of an AI product. Lifespan runs from public launch to the day the product stopped working. Each entry carries one cause of death and one killer, assigned by the editor from the sources, so those two fields involve judgment. The full rules are on the <a href="/about/">about page</a>.</p>
-<p>The figures on this page are computed from the dataset each time the site is rebuilt, so a correction to an entry corrects the report. The {Y} entries are available as a <a href="/report/{Y}/ai-shutdowns-{Y}.csv" download>CSV file</a> ({n} rows), and the whole graveyard through the <a href="/api/">JSON API</a>. Both are free to reuse under <a href="{DATA_LICENSE}" rel="license noopener">CC BY 4.0</a>.</p>
+<p>A shutdown is counted when an AI product, model, feature or company stopped working for its users on a date in {Y}, and a public source confirms it. Announcements are not counted until the date passes. Rumours, rebrands, price changes and "maintenance mode" with no end date are not counted. Hardware that still works after its maker stopped producing it is not counted. Products that predate generative AI are included when their owner retired them in favour of an AI product. Lifespan runs from public launch to the day the product stopped working. Each entry carries one cause of death and one killer, assigned by the editor from the sources, so those two fields involve judgment. The full rules are on the <a href="/about/">about page</a>.</p>
+<p>The figures on this page are computed from the dataset each time the site is rebuilt, so a correction to an entry corrects the report. The {Y} entries are available as a <a href="/report/{Y}/ai-shutdowns-{Y}.csv" download>CSV file</a> ({n} rows), and the whole graveyard through the <a href="/api/">JSON API</a>.</p>
 <p class="cite">To cite this report: Killed by AI, "{title}", {url}</p>
 {signup("report-end")}
 <p class="next">Related: <a href="/guides/why-ai-products-die/">Why AI products die</a> (all years) · <a href="/guides/model-deprecation-checklist/">How to survive an AI model deprecation</a> · <a href="/">The graveyard</a></p>
@@ -2471,10 +2480,10 @@ def build_report(data, ldata, cs_data):
         {"@type": "Report", "@id": url + "#report", "headline": title, "name": title, "description": desc, "url": url, "mainEntityOfPage": url,
          "datePublished": REPORT_PUBLISHED, "dateModified": modified, "author": PERSON_REF,
          "publisher": {"@type": "Organization", "name": "Killed by AI", "url": SITE_URL},
-         "image": SITE_URL + "og-image.png", "inLanguage": "en", "license": DATA_LICENSE,
+         "image": SITE_URL + "og-image.png", "inLanguage": "en",
          "temporalCoverage": f"{Y}-01-01/{Y}-12-31", "isBasedOn": SITE_URL + "graveyard.json"},
         {"@type": "Dataset", "@id": url + "#data", "name": f"AI shutdowns {Y}", "description": f"{n} AI products, models and startups that shut down in {Y}, with launch date, death date, cause, killer and source.",
-         "url": url, "license": DATA_LICENSE, "creator": PERSON_REF, "temporalCoverage": f"{Y}-01-01/{Y}-12-31", "isAccessibleForFree": True,
+         "url": url, "creator": PERSON_REF, "temporalCoverage": f"{Y}-01-01/{Y}-12-31", "isAccessibleForFree": True,
          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{url}ai-shutdowns-{Y}.csv"}]}]}
     page = read_template("report-template.html")
     for k, v in {"{{TITLE}}": esc(f"{title}: {n} AI products and models that died | Killed by AI"), "{{META_DESC}}": esc(desc), "{{URL}}": url, "{{OG_TYPE}}": "article",
@@ -2534,7 +2543,6 @@ PLAY_GRAVES = {
     "openai-atlas": ("OpenAI Atlas", "The ChatGPT web browser"),
     "openai-assistants-api": ("Assistants API", "OpenAI's first tool for building agents"),
     "google-assistant-on-mobile": ("Google Assistant", "The voice assistant on Android phones"),
-    "rabbit-r1": ("Rabbit R1", "The $199 orange AI gadget"),
     "notion-mail": ("Notion Mail", "Notion's AI email client"),
     "excel-copilot-function": ("Excel's =COPILOT()", "An AI model inside a spreadsheet cell"),
     "google-mixboard": ("Google Mixboard", "An AI mood board"),

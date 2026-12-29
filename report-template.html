@@ -51,6 +51,7 @@
         th{border-bottom-color:var(--line);font-size:.8125rem;font-weight:600}
         td:first-child{color:var(--text);white-space:nowrap}
         .scroll{overflow-x:auto}
+        .m-only{display:none}
         .prose .short{margin-left:0}
         .prose .short li{margin-top:0;color:var(--text)}
         .prose .crumbs a{color:inherit;text-decoration:none}
@@ -98,7 +99,7 @@
         .prelim{margin-top:1rem;padding:.75rem 1rem;border-left:2px solid var(--acc);color:var(--text-muted);font-size:.9375rem}
         .src{font-size:.8125rem;color:var(--text-dim)}
         .cite{margin-top:.75rem;padding:.875rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-size:.9375rem;color:var(--text)}
-        @media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem}.tile-val{font-size:1.5rem}.hbar{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) auto}.vbars{height:170px;gap:.25rem}.vbar-val,.vbar-lbl{font-size:.6875rem}}
+        @media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem}.tile-val{font-size:1.5rem}.hbar{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) auto}.vbars{height:170px;gap:.25rem}.vbar-val,.vbar-lbl{font-size:.6875rem}table{font-size:.875rem}th,td{padding-right:.625rem}th:last-child,td:last-child{padding-right:0}td:first-child{white-space:normal}table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table.stack tr{display:block;padding:.75rem 0;border-bottom:1px solid var(--border)}table.stack td{display:block;padding:.125rem 0;border:0;text-align:left}table.stack td:first-child{font-size:.9375rem;font-weight:600;padding-bottom:.25rem}table.stack td:empty{display:none}.m-only{display:inline}table.stack-line td:not(:first-child){display:inline;white-space:nowrap}table.stack-line td:nth-child(n+3):not(:empty)::before{content:"\00a0\00b7  "}}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
     </style>
     <script type="application/ld+json">{{JSONLD}}</script>
@@ -116,7 +117,6 @@
     </main>
     <footer class="site-footer">
         {{FOOTER_LINKS}}
-        <p class="footer-note">Data is <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: reuse it and link back.</p>
     </footer>
 </body>
 </html>
