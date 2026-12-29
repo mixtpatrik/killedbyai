@@ -1078,6 +1078,9 @@ POPULAR_JOBS = [["15-1252", "Software developer"], ["43-4051", "Customer service
                 ["29-1141", "Nurse"], ["25-2031", "Teacher"], ["27-3043", "Writer"], ["13-1071", "HR / recruiter"], ["53-3032", "Truck driver"]]
 
 
+JOB_RISK_SOURCES = ["layoffs.json", "job-risk-template.html", "data/microsoft-ai-applicability-scores.csv", "data/bls-projections-2025-35.json"]
+
+
 def soc_role(soc):
     """Map a SOC code onto the role tags used in layoffs.json (roles.json)."""
     exact = {
@@ -1153,18 +1156,37 @@ def render_job_risk(ldata):
                 + "</tbody></table>")
 
     all_rows = "".join(f'<tr><td>{k + 1}</td><td>{esc(t)}</td><td>{s:.2f}</td><td><a href="#test" data-job="{soc}" rel="nofollow">Test →</a></td></tr>' for k, (soc, t, s) in enumerate(top))
+    # common jobs with a US government forecast (BLS), most exposed first
+    bls = json.loads((ROOT / "data" / "bls-projections-2025-35.json").read_text())["occupations"]
+    bls.sort(key=lambda x: (-pct[x["soc"]], x["label"]))
+
+    def signed(v):
+        return f"+{v}%" if v > 0 else f"\u2212{-v}%" if v < 0 else "0%"
+
+    def layoffs_cell(soc):
+        r = role_info.get(soc_role(soc))
+        if not r:
+            return "0"
+        return f'<a href="/jobs/{soc_role(soc)}/">{r["n"]}</a>' if r["page"] else str(r["n"])
+    bls_table = ('<table class="job-table"><thead><tr><th scope="col">Job</th><th scope="col">More exposed than</th><th scope="col">US forecast to 2035</th><th scope="col">AI layoffs tracked</th></tr></thead><tbody>'
+                 + "".join(f'<tr><th scope="row"><a href="#test" data-job="{x["soc"]}" rel="nofollow">{esc(x["label"])}</a></th><td>{pct[x["soc"]]}%</td>'
+                           f'<td{" class=" + chr(34) + "dn" + chr(34) if x["change_pct"] < 0 else ""}><a href="{x["source"]}" target="_blank" rel="noopener">{signed(x["change_pct"])}</a></td><td>{layoffs_cell(x["soc"])}</td></tr>' for x in bls)
+                 + "</tbody></table>")
+    most_cut = [lc_label(v["label"]) for _, v in sorted(role_info.items(), key=lambda kv: (-kv[1]["n"], -kv[1]["jobs"]))]
     total_jobs = sum(l["jobs"] for l in ldata)
     url = SITE_URL + "will-ai-take-my-job/"
+    n_companies = len({company_key(l["company"]) for l in ldata})
     faq = [
-        ("Will AI take my job?", f"Probably not all of it, and not all at once, but some jobs are far more exposed than others. Microsoft's analysis of 200,000 real Copilot conversations found the highest AI overlap in interpreters and translators, writers, customer service representatives and sales roles, and almost none in hands-on work such as dredge operators, roofers or nursing assistants. Meanwhile {len({company_key(l['company']) for l in ldata})} companies have already cut {total_jobs:,} jobs while explicitly blaming AI. The test on this page combines both with how you work."),
-        ("Which jobs are most at risk from AI?", "By Microsoft's AI applicability score, the most exposed occupations are " + ", ".join(t for _, t, _ in top[:6]) + ". Among real layoffs where employers named AI as the reason, customer support is hit hardest by far, followed by operations, software engineering and sales."),
-        ("Which jobs are safest from AI?", "Jobs built on physical, on-site work in unpredictable environments score lowest: " + ", ".join(t for _, t, _ in bottom[:6]) + ". Work that needs a licence, legal accountability or in-person trust is also slower to automate."),
-        ("Are young workers more at risk?", "So far, yes. Stanford's Digital Economy Lab found that by mid-2026 employment for 22- to 25-year-olds in the most AI-exposed occupations was about 19% below where it would have been had it kept pace with less-exposed jobs, mostly because of fewer hires rather than firings. Experienced workers show no comparable drop."),
-        ("How accurate is this AI job risk score?", "It is an informed estimate rather than a prediction. The occupation part is Microsoft's measured overlap between AI and the tasks of each job, which its authors stress is not the same as displacement. The personal part reflects findings on early-career exposure, codified versus tacit knowledge, physical work and employer signals. Use it to see where you are exposed, and don't read it as a verdict."),
+        ("Will AI take my job?", f"For most people AI is more likely to change the job than remove it, but the risk depends heavily on what you do. Writers, translators and customer service representatives do a lot of work that AI can already help with. Roofers and dredge operators do almost none. We have tracked {total_jobs:,} jobs cut at {n_companies} companies that gave AI as a reason. The test on this page scores your occupation and the way you work."),
+        ("Which jobs are most at risk from AI?", "By Microsoft's AI applicability score, the most exposed occupations are " + ", ".join(t for _, t, _ in top[:6]) + f". In our layoffs tracker, companies citing AI mention {most_cut[0]} most often, followed by {most_cut[1]} and {most_cut[2]}."),
+        ("Which jobs are safest from AI?", "Physical jobs score lowest: " + ", ".join(t for _, t, _ in bottom[:6]) + ". A low score only means that chatbots are of little use for the work. Robots, or a weak economy, can still cost those jobs."),
+        ("Will AI replace software developers?", "The US Bureau of Labor Statistics expects 10% more software developer jobs in 2035 than in 2025. It expects 7% fewer jobs for computer programmers, a separate and much smaller group. Getting a first job is the harder part: Stanford's payroll data shows employment of 22- to 25-year-olds falling in the most exposed occupations."),
+        ("Are young workers more at risk?", "So far, yes. Stanford's Digital Economy Lab found that by June 2026 employment of 22- to 25-year-olds in the most AI-exposed occupations was about 19% below where it would have been had it kept pace with less exposed jobs, mostly because employers hired fewer of them. A December 2026 preprint argues that most of the decline began before ChatGPT."),
+        ("How accurate is this AI job risk score?", "Treat it as an informed estimate. The occupation part is Microsoft's measure of how much AI overlaps with the tasks of each job, and its authors stress that overlap is not the same as job loss. The personal part turns three answers into points, and we chose those point values ourselves. The score has not been tested against real job losses."),
     ]
     faq_html = "".join(f'<details class="faq-item"><summary><h3>{esc(q)}</h3></summary><div class="faq-answer"><p>{esc(a)}</p></div></details>' for q, a in faq)
     jsonld = {"@context": "https://schema.org", "@graph": [
-        webpage_node(url, "Will AI Take My Job? The AI Job Risk Test", f"Free AI job risk test: score your job against {n} occupations using Microsoft's AI applicability data and {total_jobs:,} real AI layoffs.", lm(["layoffs.json", "job-risk-template.html", "data/microsoft-ai-applicability-scores.csv"])),
+        webpage_node(url, "Will AI Take My Job? The AI Job Risk Test", f"Free AI job risk test: score your job against {n} occupations using Microsoft's AI applicability data and {total_jobs:,} real AI layoffs.", lm(JOB_RISK_SOURCES)),
         {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Killed by AI", "item": SITE_URL}, {"@type": "ListItem", "position": 2, "name": "Will AI take my job?", "item": url}]},
     ]}
@@ -1173,6 +1195,9 @@ def render_job_risk(ldata):
            .replace("{{OCC_JSON}}", json.dumps(occ, separators=(",", ":")).replace("</", "<\\/"))
            .replace("{{ROLE_JSON}}", json.dumps(role_info, separators=(",", ":")).replace("</", "<\\/"))
            .replace("{{POPULAR_JSON}}", json.dumps(POPULAR_JOBS))
+           .replace("{{BLS_JSON}}", json.dumps({x["soc"]: x["change_pct"] for x in bls}, separators=(",", ":")))
+           .replace("{{BLS_TABLE}}", bls_table)
+           .replace("{{N_BLS}}", str(len(bls)))
            .replace("{{TOP_TABLE}}", table(top[:20]))
            .replace("{{BOTTOM_TABLE}}", table(bottom[:20], bars=False))
            .replace("{{ALL_ROWS}}", all_rows)
@@ -2955,7 +2980,7 @@ def main():
         (SITE_URL + "layoffs/", "0.9", "weekly", lm(["layoffs.json", "layoffs-template.html"])),
         (SITE_URL + "coming-soon/", "0.8", "weekly", lm(["coming-soon.json", "coming-soon-template.html"])),
         (SITE_URL + "funding/", "0.8", "weekly", lm(["graveyard.json", "funding-template.html"])),
-        (SITE_URL + "will-ai-take-my-job/", "0.9", "weekly", lm(["layoffs.json", "job-risk-template.html", "data/microsoft-ai-applicability-scores.csv"])),
+        (SITE_URL + "will-ai-take-my-job/", "0.9", "weekly", lm(JOB_RISK_SOURCES)),
         (SITE_URL + "api/", "0.6", "monthly", lm(["api/index.html"])),
         (SITE_URL + "about/", "0.5", "monthly", lm(["about/index.html"])),
         (SITE_URL + "embed/", "0.6", "weekly", lm(["embed.py", "embed-template.html", "graveyard.json", "layoffs.json"])),

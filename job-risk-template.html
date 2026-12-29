@@ -170,6 +170,16 @@
         .all-filter{position:sticky;top:0;width:100%;height:44px;margin-bottom:.25rem;padding:0 .875rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);outline-offset:-2px;color:var(--text);font:inherit;font-size:.9375rem}
         .all-filter::placeholder{color:var(--text-dim)}
         .all-filter:hover{border-color:var(--line)}
+        .job-scroll{max-width:48rem;margin-top:1.25rem;overflow-x:auto}
+        .job-table{width:100%;border-collapse:collapse;font-size:.9375rem}
+        .job-table th,.job-table td{padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;font-weight:400}
+        .job-table thead th{font-size:.8125rem;color:var(--text-muted);vertical-align:bottom}
+        .job-table th:first-child{text-align:left;white-space:normal}
+        .job-table th:last-child,.job-table td:last-child{padding-right:0}
+        .job-table tbody a{display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px}
+        .job-table .dn{color:var(--red-text);font-weight:600}
+        .job-note{max-width:48rem;margin-top:.625rem}
+        .job-note a{text-decoration:underline;text-underline-offset:3px}
         .prose p{max-width:44rem;margin-top:.75rem;color:var(--text-muted)}
         .prose b{color:var(--text);font-weight:600}
 
@@ -209,6 +219,9 @@
             .stat{grid-template-columns:minmax(0,1fr)}
             .stat b{grid-row:auto}
             .rank-table .mini{display:none}
+            .job-table{font-size:.875rem}
+            .job-table thead th{white-space:normal}
+            .job-table th,.job-table td{padding-right:.5rem}
             .rank-table th,.rank-table td{padding-right:.5rem}
             .rank-table td:first-child{width:1.875rem}
             .rank-table th:nth-child(3){white-space:normal}
@@ -256,21 +269,41 @@
     </section>
 
     <section class="section" id="stats">
-        <h2>The numbers behind the fear</h2>
-        <p class="lead">What the latest research and layoff filings say, with a source for every figure.</p>
+        <h2>AI and jobs in numbers</h2>
+        <p class="lead">Figures checked on December 29, 2026. Every one links to its source.</p>
         <div class="stats">
+            <div class="stat"><b>142,393</b><p>US job cuts announced from January to November 2026 with AI cited as a reason, about 21% of all announced cuts. In the same months of 2025 it was 54,694.</p><cite><a href="https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf" target="_blank" rel="noopener">Challenger, Gray &amp; Christmas, Dec 2026</a></cite></div>
+            <div class="stat"><b>{{TOTAL_JOBS}}</b><p>jobs cut at {{TOTAL_COMPANIES}} companies that gave AI as a reason, worldwide since 2024. We list each company with a source.</p><cite><a href="/layoffs/">Killed by AI layoffs tracker</a></cite></div>
+            <div class="stat"><b>1 in 100</b><p>employers using AI say it played a major role in cutting their headcount over the past year.</p><cite><a href="https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html" target="_blank" rel="noopener">OECD survey of 8,000+ employers, Nov 2026</a></cite></div>
+            <div class="stat"><b>−4.2%</b><p>employment of 22- to 25-year-olds in the most AI-exposed US jobs, November 2026 against a year earlier. In the least exposed jobs it fell 1.3%.</p><cite><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf" target="_blank" rel="noopener">Stanford and ADP Canaries Dashboard, Dec 2026</a></cite></div>
             <div class="stat"><b>71%</b><p>of Americans expect AI to mean fewer jobs over the next 20 years, up from 64% in 2024.</p><cite><a href="https://www.pewresearch.org/short-reads/2026/08/18/young-adults-in-the-us-are-increasingly-wary-of-ai-concerned-it-will-take-jobs/" target="_blank" rel="noopener">Pew Research, June 2026</a></cite></div>
-            <div class="stat"><b>34 of 37</b><p>countries surveyed lean toward AI causing job losses rather than gains.</p><cite><a href="https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/" target="_blank" rel="noopener">Pew global survey, Sept 2026</a></cite></div>
-            <div class="stat"><b>121,401</b><p>US job cuts attributed to AI in 2026 through October: about 20% of all announced cuts. In October, economic conditions overtook AI as the top reason this year.</p><cite><a href="https://www.challengergray.com/blog/october-layoffs-at-three-year-low-seasonal-hiring-plans-up-26/" target="_blank" rel="noopener">Challenger, Gray &amp; Christmas, Oct 2026</a></cite></div>
-            <div class="stat"><b>−19%</b><p>employment for 22- to 25-year-olds in the most AI-exposed jobs, measured against less-exposed ones. Experienced workers show no such drop.</p><cite><a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Stanford Digital Economy Lab, Aug 2026</a></cite></div>
-            <div class="stat"><b>{{TOTAL_JOBS}}</b><p>jobs cut at {{TOTAL_COMPANIES}} companies that explicitly named AI as the reason, each with a source.</p><cite><a href="/layoffs/">Killed by AI layoffs tracker</a></cite></div>
-            <div class="stat"><b>0.00</b><p>AI applicability for dredge operators, bridge tenders and floor sanders. Interpreters score 0.49, the highest of {{N_OCC}} jobs.</p><cite><a href="https://github.com/microsoft/working-with-ai" target="_blank" rel="noopener">Microsoft Research, 2025</a></cite></div>
         </div>
+    </section>
+
+    <section class="section" id="jobs-compared">
+        <h2>Will AI replace your job? {{N_BLS}} common jobs compared</h2>
+        <p class="lead">Exposure says how much of a job AI can help with. It does not say the job will shrink, so this table puts it next to the US government's ten-year job forecast.</p>
+        <div class="job-scroll" tabindex="0" role="region" aria-label="Common jobs compared">{{BLS_TABLE}}</div>
+        <p class="dnote job-note">Exposure: share of {{N_OCC}} occupations that score lower on Microsoft's AI applicability scale. Forecast: <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">US Bureau of Labor Statistics</a>, change in jobs from 2025 to 2035, where the average for all occupations is +3.5%. Layoffs: entries in <a href="/layoffs/">our tracker</a> that mention this kind of work.</p>
+        <div class="prose">
+            <p>Interpreters have the highest exposure score of all, and the forecast still has them growing by 2%. The BLS says the tools make translators faster but cannot yet match them on most work. Software developers are forecast to grow 10% while computer programmers, who mostly turn someone else's design into code, lose 7%.</p>
+            <p>Customer service has the weakest position in the table: near the top for exposure, a falling forecast, and more AI layoffs in our tracker than any other kind of work.</p>
+        </div>
+    </section>
+
+    <section class="section prose" id="evidence">
+        <h2>Is AI already taking jobs?</h2>
+        <p>Yes, but the clearest effect so far is on who gets hired.</p>
+        <p><b>Young people are losing ground.</b> By June 2026, employment of 22- to 25-year-olds in the most exposed US jobs was about 19% below where it would be had it kept pace with less exposed work, according to <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Stanford's Digital Economy Lab</a>. Most of that came from employers hiring fewer of them. Experienced workers showed no comparable drop.</p>
+        <p><b>Finding the next job takes longer.</b> The <a href="https://www.clevelandfed.org/publications/economic-commentary/2026/ec-202626-job-finding-and-unemployment-in-the-age-of-ai" target="_blank" rel="noopener">Cleveland Fed</a> found that the monthly chance of an unemployed person landing a job fell about six percentage points more in the most exposed occupations than in the least exposed. It found no consistent rise in people losing the jobs they had.</p>
+        <p><b>Most employers who cut staff don't point to AI.</b> In the OECD survey, 11% of employers using AI reduced headcount in the past year, and 9% of those said AI played a major role. Far more of them, 39%, added staff.</p>
+        <p><b>Researchers still disagree on the cause.</b> The <a href="https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market" target="_blank" rel="noopener">Yale Budget Lab</a>, updated in December 2026, sees no clear AI effect on the overall US job market. A <a href="https://arxiv.org/abs/2612.39375" target="_blank" rel="noopener">December preprint</a> argues that workers aged 20 to 24 in exposed jobs had already lost most of that ground in 2022, the year ChatGPT came out.</p>
+        <p><b>Layoff counts need care too.</b> Challenger files a cut under AI whenever the employer mentions AI, even if there were other reasons, Andy Challenger <a href="https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/" target="_blank" rel="noopener">told CFO Dive</a>. Our own tracker has the same limit: it records what companies said, and a company can have other reasons to say it.</p>
     </section>
 
     <section class="section" id="ranking">
         <h2>Jobs most and least exposed to AI</h2>
-        <p class="lead">Microsoft Research's AI applicability score measures how much of an occupation's work overlaps with what people successfully use AI for, on a scale from 0 (none) to about 0.5. High overlap means exposure rather than a death sentence.</p>
+        <p class="lead">Microsoft Research's AI applicability score measures how much of an occupation's work overlaps with what people successfully use AI for, on a scale from 0 (none) to about 0.5. Its authors say the score <a href="https://www.microsoft.com/en-us/research/blog/applicability-vs-job-displacement-further-notes-on-our-recent-research-on-ai-and-occupations/" target="_blank" rel="noopener">does not show which jobs will be eliminated</a>.</p>
         <div class="two">
             <div class="tcard"><h3>Most exposed to AI</h3><p class="dnote">Top 20 of {{N_OCC}} occupations</p>{{TOP_TABLE}}</div>
             <div class="tcard"><h3>Least exposed to AI</h3><p class="dnote">Bottom 20 of {{N_OCC}} occupations</p>{{BOTTOM_TABLE}}</div>
@@ -286,8 +319,8 @@
 
     <section class="section prose" id="method">
         <h2>How the score works</h2>
-        <p><b>55% is your occupation.</b> We take the <a href="https://arxiv.org/abs/2507.07935" target="_blank" rel="noopener">AI applicability score</a> Microsoft Research computed for {{N_OCC}} US occupations from 200,000 anonymized Bing Copilot conversations (how often AI is used for each work activity, how successfully, and how much of the job it covers) and convert it to a percentile: how many occupations are less exposed than yours. The authors stress that applicability is not displacement; a job is more than its task list. If your work is hands-on, the occupation part counts 40% less, because Microsoft's score measures overlap with chatbot use and does not cover physical work.</p>
-        <p><b>45% is how you work.</b> Three questions move the score up or down using what has predicted real losses so far: early-career workers in exposed jobs are being hired less (Stanford), roles built on codified, rule-following knowledge have shrunk while tacit, experience-based ones have not, physical and on-site work is largely outside what chatbots can do, and licences and legal accountability slow automation down.</p>
+        <p><b>55% is your occupation.</b> We take the <a href="https://arxiv.org/abs/2507.07935" target="_blank" rel="noopener">AI applicability score</a> Microsoft Research computed for {{N_OCC}} US occupations from 200,000 anonymized Bing Copilot conversations (how often AI is used for each work activity, how successfully, and how much of the job it covers) and convert it to a percentile: how many occupations are less exposed than yours. The authors stress that applicability is not displacement; a job is more than its task list. The US job forecast appears beside your result where we have it and does not change your score. If your work is hands-on, the occupation part counts 40% less, because Microsoft's score measures overlap with chatbot use and does not cover physical work.</p>
+        <p><b>45% is how you work.</b> Three questions move the score up or down using what has predicted real losses so far: employers are hiring fewer early-career workers in exposed jobs, and young workers have lost the most ground where the job runs on written-down knowledge (both from Stanford). Chatbots can't do most physical work, and we assume that licences and legal accountability slow automation down. The point values are our own judgment.</p>
         <p>Nothing you enter leaves your browser except anonymous totals in our analytics. Occupation data: Microsoft Research, <a href="https://github.com/microsoft/working-with-ai" target="_blank" rel="noopener">working-with-ai</a>, CC BY 4.0. Layoff data updated {{LAST_UPDATED}}.</p>
     </section>
 
@@ -308,6 +341,7 @@
 (function () {
   var OCC = {{OCC_JSON}};           // [soc, title, score, percentile, roleTag, aliases]
   var ROLES = {{ROLE_JSON}};
+  var BLS = {{BLS_JSON}};            // soc: projected % change in US jobs, 2025-35 (common jobs only)
   var POPULAR = {{POPULAR_JSON}};
   var BY = Object.create(null); OCC.forEach(function (o) { BY[o[0]] = o; });
   var POP = {}; POPULAR.forEach(function (x) { POP[x[0]] = 1; });
@@ -317,26 +351,26 @@
   // [label, points, why it matters, how to fight back]
   var Q = [
     { q: 'How experienced are you?', o: [
-      ['Just starting out (0-3 years)', 12, 'AI hits hiring first: Stanford found 19% lower employment for 22- to 25-year-olds in exposed work.', 'Get <b>hands-on experience fast</b>. Learned-on-the-job know-how is what has protected senior workers.'],
+      ['Just starting out (0-3 years)', 12, 'Employers cut back on junior hiring first. Stanford puts employment of 22- to 25-year-olds in exposed jobs about 19% below less exposed work.', 'Get <b>hands-on experience fast</b>. Stanford found that experienced workers gained jobs where know-how comes from practice.'],
       ['Mid-level', 3, 'The routine half of mid-level work is exposed.', 'Move toward <b>decisions and ownership</b>, away from first drafts.'],
       ['Senior or managing people', -6, 'Experienced workers show no AI-linked drop in employment so far.', '<b>Own the outcome.</b> Be the person who decides which AI drafts are good enough to ship.']] },
     { q: 'Where does your work happen?', o: [
-      ['On a screen (could be fully remote)', 14, 'If it can be done from anywhere, it can increasingly be done by AI.', 'Build <b>in-person value</b>: clients, workshops, the room where decisions get made.'],
+      ['On a screen (could be fully remote)', 14, 'People use AI tools mostly for work done on a screen.', 'Build <b>in-person value</b>: client meetings, workshops, site visits.'],
       ['Mostly screen, some in person', 5, 'Most of your work happens where AI operates.', '<b>Grow the in-person half.</b> Client meetings, site visits and workshops are where AI is weakest.'],
-      ['Hands-on or on-site', -18, 'Physical, real-world work is the strongest protection there is.', '<b>Let AI do the paperwork.</b> Use it for quotes, reports and scheduling so you spend more time on the work only you can do.']] },
+      ['Hands-on or on-site', -18, 'Chatbots can’t do most physical work.', '<b>Let AI do the paperwork.</b> Use it for quotes, reports and scheduling so you spend more time on the work only you can do.']] },
     { q: 'What is your work mostly?', o: [
-      ['Following set processes', 12, 'Rule-based, repeatable work is exactly what AI learns from.', 'Become the person who <b>writes and fixes the playbook</b> instead of following it.'],
-      ['Judgment calls and relationships', -4, 'Messy one-off decisions and relationships are slow to automate.', '<b>Make your judgment visible.</b> Write down the calls you made and why: context only you hold is your moat.'],
-      ['Signing off: I’m licensed or accountable', -10, 'Licences and legal liability keep a human in the loop.', '<b>Stay the accountable signature.</b> Let AI do the prep while you keep the sign-off.']] }
+      ['Following set processes', 12, 'Work that follows written rules is the easiest to hand to software.', 'Become the person who <b>writes and fixes the playbook</b> instead of following it.'],
+      ['Judgment calls and relationships', -4, 'One-off decisions and personal trust are slow to automate.', '<b>Make your judgment visible.</b> Write down the calls you made and why, so your manager can see what you add.'],
+      ['Signing off: I’m licensed or accountable', -10, 'Licences and legal liability keep a human in the loop.', '<b>Stay the accountable signature.</b> Use AI for the prep and keep the sign-off yourself.']] }
   ];
   var MIN = 0, MAX = 0;
   Q.forEach(function (q) { var p = q.o.map(function (o) { return o[1]; }); MIN += Math.min.apply(null, p); MAX += Math.max.apply(null, p); });
   var TIERS = [  // [upper bound, name, colour, blurb]
-    [20, 'Safe (for now)', '#22c55e', 'Little of what you do overlaps with what AI can do today. Stay curious: the frontier moves every quarter.'],
-    [40, 'Augmented, not replaced', '#84cc16', 'AI will change how you work more than whether you work. The people who learn it will set the pace.'],
-    [60, 'Exposed', '#f59e0b', 'A real share of your work is automatable. Your job likely changes shape before it disappears, so make sure you pick the new shape.'],
-    [80, 'On the chopping block', '#f97316', 'Your work is right in AI’s path, and employers in your field are already acting on it. Time to move up the value chain.'],
-    [101, 'Grave already dug', '#ef4444', 'Your occupation and the way you work both line up with where companies are cutting. Start the next chapter before someone else writes it.']
+    [20, 'Safe (for now)', '#22c55e', 'Little of what you do overlaps with what AI can do today. Check again in a year, because the tools keep improving.'],
+    [40, 'Augmented, not replaced', '#84cc16', 'AI will probably change some of your tasks before it threatens the job. Learn the tools your field is starting to use.'],
+    [60, 'Exposed', '#f59e0b', 'AI can already do a fair share of your tasks. Work out which ones, and spend more of your week on the rest.'],
+    [80, 'On the chopping block', '#f97316', 'Your job and the way you work are both highly exposed. Start moving toward the parts that need judgment, trust or a signature.'],
+    [101, 'Grave already dug', '#ef4444', 'This is about as exposed as a job gets on our scale. It is not a prediction, but it is a good reason to plan your next move now.']
   ];
 
   var HANDS_ON = 0.6;  // Microsoft's score measures overlap with chatbot use, not physical work: hands-on work shrinks the occupation part
@@ -501,14 +535,15 @@
     ups.sort(function (a, b) { return b[0] - a[0]; });
     var tips = ups.slice(0, 2).map(function (u) { return '<li>' + u[1] + '</li>'; });
     if (tips.length < 2) tips.push('<li><b>Learn the AI tools in your field</b> before your employer picks them for you.</li>');
-    tips.push('<li><b>Track the signals.</b> Watch the <a href="/layoffs/">AI layoffs tracker</a> for your industry. Cuts come in waves, and the first movers tell you where it goes next.</li>');
+    tips.push('<li><b>Track the signals.</b> Watch the <a href="/layoffs/">AI layoffs tracker</a> for your industry. If companies like yours start showing up there, take it as an early warning.</li>');
     var html = (state.shared ? '<div class="shared-banner"><span>Someone shared their result with you. What’s yours?</span><button class="btn primary" type="button" data-act="retake">Take the test →</button></div>' : '') +
       '<div class="res-head"><h2 class="res-job">AI job risk score <b>' + esc(o[1]) + '</b></h2>' +
       '<div class="score"><b style="--tc:' + t[2] + '" id="snum" aria-hidden="true">' + (still ? s : 0) + '</b><span class="sr-only">' + s + ' </span><span>out of 100</span></div>' + gauge(s, t) +
       '<div class="tier" style="--tc:' + t[2] + '">' + t[1] + '</div><p class="tier-blurb">' + t[3] + '</p></div>' +
       '<div class="res-grid"><div class="rstat"><b>' + o[3] + '%</b><span>of {{N_OCC}} occupations are less exposed to AI than yours</span></div>' +
       '<div class="rstat"><b>#' + (idx + 1) + '</b><span>most AI-exposed job of {{N_OCC}} (Microsoft score ' + o[2].toFixed(2) + ')</span></div>' +
-      '<div class="rstat"><b>' + (role ? role.jobs.toLocaleString('en-US') : '0') + '</b><span>' + (role ? 'jobs cut in AI-attributed layoffs that hit ' + esc(role.label) + ' (whole layoffs, not only this role)' : 'AI-attributed layoffs tracked for this kind of role so far') + '</span></div></div>' +
+      '<div class="rstat"><b>' + (role ? role.jobs.toLocaleString('en-US') : '0') + '</b><span>' + (role ? 'jobs cut in AI-attributed layoffs that hit ' + esc(role.label) + ' (whole layoffs, not only this role)' : 'AI-attributed layoffs tracked for this kind of role so far') + '</span></div>' +
+      (o[0] in BLS ? '<div class="rstat"><b>' + (BLS[o[0]] > 0 ? '+' : BLS[o[0]] < 0 ? '−' : '') + Math.abs(BLS[o[0]]) + '%</b><span>US government forecast for jobs like yours, 2025 to 2035 (average for all jobs: +3.5%)</span></div>' : '') + '</div>' +
       (role ? '<div class="res-sec"><div class="evidence"><p><b class="big">' + role.n + ' compan' + (role.n === 1 ? 'y</b> has' : 'ies</b> have') + ' cut ' + esc(role.label.toLowerCase()) + ' jobs and said AI was the reason:</p><ul>' +
         role.top.map(function (x) { return '<li>' + esc(x[0]) + ' <span>' + x[1].toLocaleString('en-US') + ' · ' + x[2] + '</span></li>'; }).join('') + '</ul>' +
         (role.page ? '<a href="/jobs/' + o[4] + '/">See every ' + esc(role.label.toLowerCase()) + ' layoff →</a>' : '<a href="/layoffs/">See all AI layoffs →</a>') + '</div></div>' : '') +
@@ -600,7 +635,7 @@
     });
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('.rank-table a[data-job]'); if (!a) return;
+    var a = e.target.closest('.rank-table a[data-job], .job-table a[data-job]'); if (!a) return;
     e.preventDefault(); state = { job: null, a: [], shared: false }; pick(a.dataset.job);
     document.getElementById('test').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });

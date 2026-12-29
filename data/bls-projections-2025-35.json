@@ -1,0 +1,110 @@
+{
+  "source": "US Bureau of Labor Statistics, Employment Projections 2025-35 (released August 27, 2026)",
+  "checked": "2026-12-29",
+  "note": "Projected change in US employment, 2025 to 2035, rounded to a whole percent. Next BLS edition (2026-36) is due in 2027.",
+  "all_occupations_pct": 3.5,
+  "occupations": [
+    {
+      "soc": "43-4051",
+      "label": "Customer service representatives",
+      "change_pct": -5,
+      "source": "https://www.bls.gov/ooh/office-and-administrative-support/customer-service-representatives.htm"
+    },
+    {
+      "soc": "27-3043",
+      "label": "Writers and authors",
+      "change_pct": 0,
+      "source": "https://www.bls.gov/ooh/media-and-communication/writers-and-authors.htm"
+    },
+    {
+      "soc": "27-3091",
+      "label": "Interpreters and translators",
+      "change_pct": 2,
+      "source": "https://www.bls.gov/ooh/media-and-communication/interpreters-and-translators.htm"
+    },
+    {
+      "soc": "15-2051",
+      "label": "Data scientists",
+      "change_pct": 35,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "13-1161",
+      "label": "Market research and marketing specialists",
+      "change_pct": 7,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "15-1251",
+      "label": "Computer programmers",
+      "change_pct": -7,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "41-2011",
+      "label": "Cashiers",
+      "change_pct": -6,
+      "source": "https://www.bls.gov/ooh/sales/cashiers.htm"
+    },
+    {
+      "soc": "15-1252",
+      "label": "Software developers",
+      "change_pct": 10,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "43-6014",
+      "label": "Secretaries and admin assistants",
+      "change_pct": -6,
+      "source": "https://www.bls.gov/ooh/office-and-administrative-support/secretaries-and-administrative-assistants.htm"
+    },
+    {
+      "soc": "27-1024",
+      "label": "Graphic designers",
+      "change_pct": -2,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "13-1071",
+      "label": "Human resources specialists",
+      "change_pct": 6,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "13-2011",
+      "label": "Accountants and auditors",
+      "change_pct": 5,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "23-1011",
+      "label": "Lawyers",
+      "change_pct": 5,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "25-2031",
+      "label": "Secondary school teachers",
+      "change_pct": 0,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    },
+    {
+      "soc": "47-2111",
+      "label": "Electricians",
+      "change_pct": 9,
+      "source": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm"
+    },
+    {
+      "soc": "53-3032",
+      "label": "Heavy truck drivers",
+      "change_pct": 4,
+      "source": "https://www.bls.gov/ooh/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm"
+    },
+    {
+      "soc": "29-1141",
+      "label": "Registered nurses",
+      "change_pct": 6,
+      "source": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
+    }
+  ]
+}
