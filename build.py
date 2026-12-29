@@ -1441,7 +1441,7 @@ def build_jsonld(items):
                 "@type": "Dataset",
                 "@id": SITE_URL + "api/#graveyard",
                 "name": "Killed by AI Graveyard",
-                "description": "An open dataset of discontinued AI products, models, startups, and hardware: the casualties of the artificial intelligence gold rush.",
+                "description": "A dataset of discontinued AI products, models, startups, and hardware: the casualties of the artificial intelligence gold rush.",
                 "url": SITE_URL,
                 "keywords": "AI graveyard, killed by AI, discontinued AI, deprecated AI models, AI shutdown, dead AI products",
                 "isAccessibleForFree": True,
@@ -1496,7 +1496,7 @@ def build_llms_txt():
 - [graveyard.json]({SITE_URL}graveyard.json): all dead products
 - [coming-soon.json]({SITE_URL}coming-soon.json): upcoming shutdowns
 - [layoffs.json]({SITE_URL}layoffs.json): AI-attributed layoffs
-- [API notes]({SITE_URL}api/): field definitions, no key and no rate limit
+- [API notes]({SITE_URL}api/): field definitions and terms of use. The data is all rights reserved; reuse needs permission
 - [RSS feed]({SITE_URL}feed.xml): newest tombstones
 - [Shutdown calendar]({SITE_URL}deprecations.ics): upcoming shutdowns as an .ics file
 """
