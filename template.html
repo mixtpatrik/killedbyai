@@ -300,7 +300,7 @@
         <p class="lede">The AI graveyard: every dead AI tool, model and startup that didn't survive the gold rush. Each one is sourced and dated, with a launch, a death, a killer and a link.</p>
         <p class="facts">
             <span><b id="total-count">{{COUNT}}</b> products buried</span>
-            <span><b>{{KILLS_YTD}}</b> so far in {{CURRENT_YEAR}}</span>
+            <span>{{YEAR_FACT}}</span>
             <span>Latest: <a href="{{LATEST_URL}}">{{LATEST_NAME}}</a>, {{LATEST_DATE}}</span>
             <span>Updated {{LAST_UPDATED}}</span>
             <span><a href="/play/">Play: which lived longer?</a></span>
@@ -328,10 +328,10 @@
                 </div>
             </section>
             <section class="fig" aria-labelledby="fig-pace">
-                <h2 id="fig-pace">{{CURRENT_YEAR}} so far</h2>
+                <h2 id="fig-pace">{{PACE_TITLE}}</h2>
                 <dl class="facts-list">
                     <div><dt>Deaths per month</dt><dd>{{PACE_PER_MONTH}}</dd></div>
-                    <div><dt>Projected by year end</dt><dd>~{{PROJECTED_EOY}}</dd></div>
+                    <div>{{PACE_TOTAL}}</div>
                     <div><dt>Average lifespan</dt><dd>{{AVG_LIFESPAN}}</dd></div>
                     <div><dt>Shortest lived</dt><dd>{{SHORTEST_NAME}}, {{SHORTEST_DAYS}}</dd></div>
                     <div><dt><a href="/funding/">Raised by failed AI startups</a></dt><dd class="v-funding">${{FUNDING_B}}B</dd></div>

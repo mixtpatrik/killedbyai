@@ -3459,5 +3459,21 @@
     "link": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
     "description": "The smallest and cheapest model of the Claude 3 family, released on March 13, 2024. It outlived Claude 3 Sonnet and Claude 3 Opus, and the Claude 3.5 Haiku that was meant to follow it. Anthropic gave notice on February 19, 2026 and retired claude-3-haiku-20240307 on the Claude API on April 20. Google Cloud kept serving it until August 23 and Amazon Bedrock until September 10.",
     "replacement": "claude-haiku-4-5-20251001, the replacement Anthropic names."
+  },
+  {
+    "name": "Rocket (rocket.new)",
+    "slug": "rocket-new",
+    "dateAdded": "2027-01-02",
+    "dateOpen": "2025-06-01",
+    "dateClose": "2026-12-31",
+    "type": "startup",
+    "causeOfDeath": "Funding Collapse",
+    "killedBy": "Market",
+    "deathType": "startup-failed",
+    "fundingM": 25.2,
+    "link": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+    "description": "The vibe-coding platform from Surat, India, built by the team that founded DhiWise in 2021. Rocket opened in beta in June 2025 and raised a $15 million seed round led by Salesforce Ventures that September, for $25.2 million in total. It claimed more than 1.5 million users. In late September 2026 co-founder and CEO Vishal Virani had a serious medical event, and investors then cancelled a planned funding round. A spokesperson said the company had 'only a couple of months of runway left' and could not launch the next version of its platform without him. Users were emailed on November 28, building stopped after December 5, and on December 31 the company closed.",
+    "collateral": "Sites hosted on Rocket went offline with the platform, including those on custom domains. Projects that were not exported by December 31 became unreachable.",
+    "replacement": "None named. Users were told to download their code and data."
   }
 ]
