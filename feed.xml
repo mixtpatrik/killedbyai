@@ -5,8 +5,32 @@
     <link>https://killedbyai.net/</link>
     <description>A digital cemetery for discontinued AI models, apps, startups, and hardware.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://killedbyai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Rocket (rocket.new): Killed by the market (2026-12-31)</title>
+      <link>https://killedbyai.net/dead/rocket-new/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/rocket-new/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <description>The vibe-coding platform from Surat, India, built by the team that founded DhiWise in 2021. Rocket opened in beta in June 2025 and raised a $15 million seed round led by Salesforce Ventures that September, for $25.2 million in total. It claimed more than 1.5 million users. In late September 2026 co-founder and CEO Vishal Virani had a serious medical event, and investors then cancelled a planned funding round. A spokesperson said the company had &#x27;only a couple of months of runway left&#x27; and could not launch the next version of its platform without him. Users were emailed on November 28, building stopped after December 5, and on December 31 the company closed.</description>
+      <category>startup</category>
+    </item>
+    <item>
+      <title>Claude 3 Haiku (Claude API): Killed by Anthropic (2026-04-20)</title>
+      <link>https://killedbyai.net/dead/claude-3-haiku-claude-api/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/claude-3-haiku-claude-api/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The smallest and cheapest model of the Claude 3 family, released on March 13, 2024. It outlived Claude 3 Sonnet and Claude 3 Opus, and the Claude 3.5 Haiku that was meant to follow it. Anthropic gave notice on February 19, 2026 and retired claude-3-haiku-20240307 on the Claude API on April 20. Google Cloud kept serving it until August 23 and Amazon Bedrock until September 10.</description>
+      <category>model</category>
+    </item>
+    <item>
+      <title>Claude 3.5 Haiku: Killed by Anthropic (2026-02-19)</title>
+      <link>https://killedbyai.net/dead/claude-3-5-haiku/</link>
+      <guid isPermaLink="true">https://killedbyai.net/dead/claude-3-5-haiku/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Anthropic&#x27;s small, fast model of late 2024, released on November 4, 2024 at a higher price than the Claude 3 Haiku it followed. Anthropic told developers on December 19, 2025 that it would be retired, and switched off claude-3-5-haiku-20241022 on the Claude API on February 19, 2026, two months later. Claude 3.7 Sonnet was retired the same day.</description>
+      <category>model</category>
+    </item>
     <item>
       <title>Inception Mercury API: Killed by Inception Labs (2026-12-28)</title>
       <link>https://killedbyai.net/dead/inception-mercury-api/</link>
@@ -76,7 +100,7 @@
       <link>https://killedbyai.net/dead/chatgpt-custom-gpts/</link>
       <guid isPermaLink="true">https://killedbyai.net/dead/chatgpt-custom-gpts/</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Custom GPTs were announced at OpenAI&#x27;s first DevDay on November 6, 2023 and replaced ChatGPT Plugins. On December 11, 2026 they were themselves replaced by plugins. OpenAI said timing &#x27;can vary by account and workspace&#x27;: some Enterprise workspaces lost GPT creation on October 26, and approved deferrals run to February 11, 2027. Each GPT&#x27;s instructions became a skill and its knowledge files carried over.</description>
+      <description>Custom GPTs were announced at OpenAI&#x27;s first DevDay on November 6, 2023 and replaced ChatGPT Plugins. On December 11, 2026 they were themselves replaced by plugins and left the GPT directory, which OpenAI had opened as the GPT Store on January 10, 2024. OpenAI said timing &#x27;can vary by account and workspace&#x27;: some Enterprise workspaces lost GPT creation on October 26, and approved deferrals run to February 11, 2027. Each GPT&#x27;s instructions became a skill and its knowledge files carried over.</description>
       <category>app</category>
     </item>
     <item>
@@ -221,30 +245,6 @@
       <guid isPermaLink="true">https://killedbyai.net/dead/xai-grok-imagine-image-quality/</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <description>The Grok Imagine API&#x27;s Quality Mode launched for enterprise developers on May 6, 2026, and xAI retired the grok-imagine-image-quality model 180 days later, on November 2, after 60 days&#x27; notice. Nothing visibly broke: the slug still resolves, but every request is now served by grok-imagine-image-2.0 at its &#x27;low&#x27; quality setting, billed $0.01 per image less, and only the model field in the response shows the swap. Apps that called grok-imagine-image-pro were already redirected to this model in May, so their images have now been forwarded twice.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>OpenAI GPT-4 Turbo, o1, o1-pro, o3-mini &amp; o4-mini (API): Killed by OpenAI (2026-10-23)</title>
-      <link>https://killedbyai.net/dead/openai-gpt-4-turbo-o1-o1-pro-o3-mini-o4-mini-api/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/openai-gpt-4-turbo-o1-o1-pro-o3-mini-o4-mini-api/</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
-      <description>OpenAI&#x27;s largest single cull. On October 23, 2026 it shut down GPT-4 Turbo (gpt-4-turbo and gpt-4-1106-preview, launched at DevDay in November 2023), most of its first reasoning generation (o1, o1-pro, o3-mini and o4-mini), plus gpt-4o-2024-05-13, gpt-4.1-nano and gpt-image-1, together with gpt-4 and gpt-3.5-turbo. Fine-tunes on every one of them died the same day. The notice went out April 22: six months for one of the biggest migrations in API history. Replacements are the gpt-5.6 models and gpt-image-2.5.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>Gemini Deep Research Pro Preview (12-2025): Killed by Google (2026-10-23)</title>
-      <link>https://killedbyai.net/dead/gemini-deep-research-pro-preview-12-2025/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/gemini-deep-research-pro-preview-12-2025/</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The Gemini API&#x27;s first managed Deep Research agent, deep-research-pro-preview-12-2025, launched December 11, 2025 and was shut down October 23, 2026, fifteen days after Google deprecated it. Developers were sent to the April 2026 Deep Research preview or its Max variant, both still labelled preview.</description>
-      <category>model</category>
-    </item>
-    <item>
-      <title>Gemini Omni Flash Preview &amp; Veo 3.1 Previews: Killed by Google (2026-10-22)</title>
-      <link>https://killedbyai.net/dead/gemini-omni-flash-preview-veo-3-1-previews/</link>
-      <guid isPermaLink="true">https://killedbyai.net/dead/gemini-omni-flash-preview-veo-3-1-previews/</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Google&#x27;s video previews on the Gemini API all went on October 22, 2026: veo-3.1-generate-preview and veo-3.1-fast-generate-preview (October 2025), veo-3.1-lite-generate-preview (March 2026) and gemini-omni-flash-preview, which lived 114 days from its June 30 launch. All four point to gemini-omni-1.1-flash, GA since August 27. With Veo 2 and 3.0 already gone in June, no Veo model is left on the Gemini API.</description>
       <category>model</category>
     </item>
   </channel>

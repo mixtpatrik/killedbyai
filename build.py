@@ -1654,11 +1654,25 @@ def build_killer_leaderboard(items):
     return "\n".join(rows)
 
 
+def stat_year(dates, minimum, now=None):
+    """The year that year-based statistics describe: the current one once it has `minimum` entries, else the last one.
+
+    Without this, every January the pages announce "0 in 2027", "Down 100%" and an empty top list."""
+    now = now or datetime.utcnow()
+    return now.year if sum(1 for d in dates if d[:4] == str(now.year)) >= minimum else now.year - 1
+
+
+STAT_MIN_DEATHS, STAT_MIN_LAYOFFS, STAT_MIN_FUNDED = 10, 5, 3   # entries a new year needs before its figures are shown
+
+
 def build_pace(items):
     from collections import Counter
     years = Counter(int(year(i["dateClose"])) for i in items)
     now = datetime.utcnow()
     current_year = now.year
+    shown = stat_year([i["dateClose"] for i in items], STAT_MIN_DEATHS, now)
+    if shown != current_year:   # a finished year has a monthly average and nothing left to project
+        return shown, years.get(shown, 0), round(years.get(shown, 0) / 12, 1), None
     kills_this_year = years.get(current_year, 0)
     # Scale by elapsed days, not whole calendar months (Oct 7 is not 10/12 of the year). The floor keeps an
     # early-January rebuild from extrapolating one death into hundreds.
@@ -1667,7 +1681,7 @@ def build_pace(items):
     per_day = kills_this_year / elapsed
     pace_per_month = round(per_day * days_in_year / 12, 1)
     projected = max(kills_this_year, round(per_day * days_in_year))
-    return kills_this_year, pace_per_month, projected
+    return current_year, kills_this_year, pace_per_month, projected
 
 
 def build_stats(items):
@@ -1697,6 +1711,8 @@ def build_timeline(items):
     from collections import Counter
     current_year = datetime.utcnow().year
     years = Counter(int(year(item["dateClose"])) for item in items)
+    if not years.get(current_year):   # no empty column for a year that has only just started
+        current_year -= 1
     min_y = current_year - 4
     max_y = current_year
     max_count = max(years.get(y, 0) for y in range(min_y, max_y + 1))
@@ -2064,7 +2080,7 @@ def _guide_why(data, cs_data, killer_counts):
     for o in data:
         by_type[o["type"]].append(o); by_cause[o["causeOfDeath"]].append(o); by_dt[o.get("deathType", "")].append(o)
     years = Counter(o["dateClose"][:4] for o in data)
-    this_year = max(years)
+    this_year = max(years, key=lambda y: years[y])   # the peak year, not the newest: one January death must not take its place
     models = by_type.get("model", []); startups = by_type.get("startup", [])
     killers = [(k, c) for k, c in killer_counts.most_common() if k not in KILLER_PROSE][:8]
     top_causes = sorted(by_cause.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:10]
@@ -2087,7 +2103,7 @@ def _guide_why(data, cs_data, killer_counts):
 <li>Models are the most common casualty ({len(models)} of {n}) and the shortest-lived, at {L([life(o) for o in models])} on median.</li>
 <li>{len(by_dt.get('model-upgrade', []))} deaths were models retired for a successor. Routine for the vendor, a forced migration for everyone who built on them.</li>
 <li>{', '.join(big3[:-1])} and {big3[-1]} account for {big3_n} of the {n} deaths between them.</li>
-<li>{years[this_year]} deaths are dated {this_year}, more than in any earlier year recorded here.</li>
+<li>{years[this_year]} deaths are dated {this_year}, more than in any other year recorded here.</li>
 </ul>
 
 <h2 id="lifespan">How long AI products live</h2>
@@ -2111,7 +2127,7 @@ def _guide_why(data, cs_data, killer_counts):
 
 <h2 id="years">Deaths by year</h2>
 {_tbl(["Year", "Deaths recorded"], year_rows, (1,))}
-<p>The graveyard started in March 2026, and earlier years are recorded less completely than the current one, so the jump in {this_year} is partly a matter of coverage. Even so, vendors now release models faster than before, and each release retires an older one. Shutdowns that are announced but have not happened yet are tracked on <a href="/coming-soon/">Dying soon</a>: there are {len(cs_data)} on the list today.</p>
+<p>The graveyard started in March 2026, and the years before it are recorded less completely, so the jump in {this_year} is partly a matter of coverage. Even so, vendors now release models faster than before, and each release retires an older one. Shutdowns that are announced but have not happened yet are tracked on <a href="/coming-soon/">Dying soon</a>: there are {len(cs_data)} on the list today.</p>
 
 <h2 id="method">How these figures are made</h2>
 <p>Every number on this page is computed from the graveyard data each time the site is rebuilt, so it stays current as entries are added. Lifespan runs from the public launch date to the date the product stopped working for its users. What counts as a death, and how each entry is sourced and corrected, is set out on the <a href="/about/">about page</a>. The full dataset is available through the <a href="/api/">JSON API</a>.</p>
@@ -2610,7 +2626,7 @@ def main():
     stats = build_stats(data)
     faq_schema, faq_html = build_faq(data)
     leaderboard_html = build_killer_leaderboard(data)
-    kills_ytd, pace_per_month, projected_eoy = build_pace(data)
+    pace_year, kills_ytd, pace_per_month, projected_eoy = build_pace(data)
 
     type_counts = {}
     for item in data:
@@ -2637,10 +2653,10 @@ def main():
               .replace("{{COUNT_STARTUP}}", str(type_counts.get("startup", 0)))
               .replace("{{COUNT_HARDWARE}}", str(type_counts.get("hardware", 0)))
               .replace("{{LEADERBOARD}}", leaderboard_html)
-              .replace("{{KILLS_YTD}}", str(kills_ytd))
+              .replace("{{YEAR_FACT}}", f"<b>{kills_ytd}</b> " + (f"died in {pace_year}" if projected_eoy is None else f"so far in {pace_year}"))
+              .replace("{{PACE_TITLE}}", f"{pace_year} in numbers" if projected_eoy is None else f"{pace_year} so far")
               .replace("{{PACE_PER_MONTH}}", str(pace_per_month))
-              .replace("{{PROJECTED_EOY}}", str(projected_eoy))
-              .replace("{{CURRENT_YEAR}}", str(datetime.utcnow().year))
+              .replace("{{PACE_TOTAL}}", f"<dt>Deaths in {pace_year}</dt><dd>{kills_ytd}</dd>" if projected_eoy is None else f"<dt>Projected by year end</dt><dd>~{projected_eoy}</dd>")
               .replace("{{FUNDING_B}}", f"{sum(d.get('fundingM', 0) for d in data) / 1000:.1f}")
               .replace("{{FOOTER_LINKS}}", footer_links())
               .replace("{{NAV}}", site_nav("/", "/"))
@@ -2733,7 +2749,9 @@ def main():
         first_year = min(l["date"] for l in layoffs)[:4]
         layoffs_sorted = sorted(layoffs, key=lambda l: l["jobs"], reverse=True)
         now = datetime.utcnow()
-        this_year = str(now.year)
+        shown_year = stat_year([l["date"] for l in layoffs], STAT_MIN_LAYOFFS, now)
+        in_progress = shown_year == now.year
+        this_year = str(shown_year)
 
         by_role = {}
         for l in layoffs:
@@ -2777,7 +2795,7 @@ def main():
                       + f"<tr><th scope=\"row\">Total</th><th>{len(layoffs)}</th><th>{total_jobs:,}</th></tr></tbody></table>")
         largest = sorted([l for l in layoffs if l["date"].startswith(this_year)], key=lambda l: -l["jobs"])[:5]
         largest_html = "<ol class=\"largest\">" + "".join(f'<li><a href="#{slugify(l["company"])}"><b>{esc(l["company"])}</b>: {l["jobs"]:,} jobs</a> <span>{fmt_month(l["date"])}</span></li>' for l in largest) + "</ol>"
-        year_2026_jobs = by_year.get(this_year, 0)
+        this_year_jobs = by_year.get(this_year, 0)
 
         # --- dashboard ---
         jobs_sorted = sorted(l["jobs"] for l in layoffs)
@@ -2786,11 +2804,11 @@ def main():
         role_rank = sorted(((r, sum(x["jobs"] for x in rows), len(rows)) for r, rows in by_role.items() if r != "various"), key=lambda t: -t[1])
         top_role = max(role_rank, key=lambda t: (t[2], t[1]))   # most often named; its job figure is the size of those layoffs
         latest = sorted(layoffs, key=lambda l: l["date"], reverse=True)
-        prev_year = str(now.year - 1)
-        ytd_prev = sum(l["jobs"] for l in layoffs if l["date"][:4] == prev_year and l["date"][5:] <= now.strftime("%m-%d"))
+        prev_year = str(shown_year - 1)
+        ytd_prev = sum(l["jobs"] for l in layoffs if l["date"][:4] == prev_year and (not in_progress or l["date"][5:] <= now.strftime("%m-%d")))
         tiles = "".join([
             dash_tile(f"{total_jobs:,}", "Jobs cut, AI blamed", f"across {total_companies} companies since {first_year}", hero=True),
-            dash_tile(f"{year_2026_jobs:,}", f"Cut in {this_year}", f"{len(by_year_c.get(this_year, ()))} companies · {prev_year}: {by_year.get(prev_year, 0):,}"),
+            dash_tile(f"{this_year_jobs:,}", f"Cut in {this_year}", f"{len(by_year_c.get(this_year, ()))} companies · {prev_year}: {by_year.get(prev_year, 0):,}"),
             dash_tile(f"{biggest['jobs']:,}", "Biggest single cut", f"{esc(biggest['company'])}, {fmt_month(biggest['date'])}", href=f"#{slugify(biggest['company'])}"),
             dash_tile(f"{median_jobs:,}", "Median cut", "jobs per announcement"),
             dash_tile(esc(roles_map.get(top_role[0], top_role[0])), "Most-cited role", f"named in {top_role[2]} layoffs · {top_role[1]:,} jobs in those cuts", href=f"/jobs/{top_role[0]}/" if top_role[0] in role_pages else None, txt=True),
@@ -2807,17 +2825,20 @@ def main():
             if qq == 5:
                 qy, qq = qy + 1, 1
         now_q = f"Q{cur_q[1]} '{str(cur_q[0])[2:]}"
+        now_note = f" {now_q} is in progress: {q_items[-1][1]:,} so far."
+        if not q_items[-1][1]:   # a quarter with no layoffs yet gets no empty column
+            q_items.pop(); now_note = ""
         peak_q = max(q_items, key=lambda t: t[1])
         cards = "".join([
-            dash_card("AI layoffs by quarter", f"Jobs cut where the employer blamed AI. Peak: {peak_q[0]} with {peak_q[1]:,}. {now_q} is in progress: {q_items[-1][1]:,} so far.", dash_vbars(q_items, now_q), wide=True),
+            dash_card("AI layoffs by quarter", f"Jobs cut where the employer blamed AI. Peak: {peak_q[0]} with {peak_q[1]:,}.{now_note}", dash_vbars(q_items, now_q), wide=True),
             dash_card("Biggest AI layoffs", "Top 10 single announcements", dash_hbars([(l["company"], l["jobs"], fmt_k(l["jobs"]), f"#{slugify(l['company'])}") for l in layoffs_sorted[:10]])),
             dash_card("Layoffs that named each role", "Total size of the layoffs naming each role; a layoff that names several roles counts in full under each",
                       dash_hbars([(roles_map.get(r, r), j, fmt_k(j), f"/jobs/{r}/" if r in role_pages else None) for r, j, _ in role_rank[:10]])),
             dash_card("Latest AI layoffs", "Most recent announcements first",
                       '<ul class="recent">' + "".join(f'<li><a href="#{slugify(l["company"])}">{esc(l["company"])}</a> <em>{l["jobs"]:,}</em><span>{fmt_month(l["date"])}</span></li>' for l in latest[:8]) + "</ul>"),
-            dash_card(f"{this_year} so far vs. {prev_year}", f"Same calendar window, Jan 1 to {now.strftime('%b %-d')}",
-                      dash_hbars([(this_year, year_2026_jobs, f"{year_2026_jobs:,}", None), (prev_year, ytd_prev, f"{ytd_prev:,}", None)])
-                      + f'<p class="dnote after">{"Up" if year_2026_jobs >= ytd_prev else "Down"} {abs(year_2026_jobs - ytd_prev) / max(ytd_prev, 1) * 100:.0f}% on the same point last year. Companies citing AI in {this_year}: {len(by_year_c.get(this_year, ()))}.</p>'),
+            dash_card(f"{this_year} so far vs. {prev_year}" if in_progress else f"{this_year} vs. {prev_year}", f"Same calendar window, Jan 1 to {now.strftime('%b %-d')}" if in_progress else "Full calendar years, by date of announcement",
+                      dash_hbars([(this_year, this_year_jobs, f"{this_year_jobs:,}", None), (prev_year, ytd_prev, f"{ytd_prev:,}", None)])
+                      + f'<p class="dnote after">{"Up" if this_year_jobs >= ytd_prev else "Down"} {abs(this_year_jobs - ytd_prev) / max(ytd_prev, 1) * 100:.0f}% on {"the same point last year" if in_progress else prev_year}. Companies citing AI in {this_year}: {len(by_year_c.get(this_year, ()))}.</p>'),
         ])
         dashboard = f'<div class="dash"><div class="tiles">{tiles}</div><div class="dash-grid">{cards}</div></div>'
         years_desc = sorted(by_year_n, reverse=True)
@@ -2843,7 +2864,10 @@ def main():
              f"{role_name(roles_by_mentions[1][0]).capitalize()} ({roles_by_mentions[1][2]} layoffs) and {role_name(roles_by_mentions[2][0])} ({roles_by_mentions[2][2]}) come next. "
              'Each role has its own page under <a href="/jobs/">jobs replaced by AI</a>.'),
             (f"How many AI layoffs have there been in {this_year}?",
-             f"{yr_jobs:,} jobs across {yr_n} layoffs so far in {this_year}. At the same point in {prev_year} the count was {ytd_prev:,}."),
+             f"{yr_jobs:,} jobs across {yr_n} layoffs so far in {this_year}. At the same point in {prev_year} the count was {ytd_prev:,}.") if in_progress else
+            (f"How many AI layoffs were there in {this_year}?",
+             f"{yr_jobs:,} jobs across {yr_n} layoffs in {this_year}, against {ytd_prev:,} jobs in {prev_year}."
+             + (f" {now.year} has {by_year[str(now.year)]:,} so far." if by_year.get(str(now.year)) else "")),
             ("What counts as an AI layoff on this tracker?",
              "Only a cut the employer itself tied to AI: a statement from the company or its CEO, an internal memo, or a regulatory filing. "
              "A layoff at an AI company, or one a reporter linked to AI without the company saying so, is left out."),
@@ -2870,7 +2894,7 @@ def main():
                        .replace("{{YEAR_TABLE}}", year_table)
                        .replace("{{LARGEST_HTML}}", largest_html)
                        .replace("{{THIS_YEAR}}", this_year)
-                       .replace("{{THIS_YEAR_JOBS}}", f"{year_2026_jobs:,}")
+                       .replace("{{THIS_YEAR_JOBS}}", f"{this_year_jobs:,}")
                        .replace("{{FOOTER_LINKS}}", footer_links())
                        .replace("{{LAST_UPDATED}}", fmt_date(lm(["layoffs.json"]))))
         publish("layoffs", layoffs_out)
@@ -2925,12 +2949,12 @@ def main():
         top = funded[0]
         fastest = max(funded, key=burn_day)
         avg_life = sum(days_alive(i) for i in funded) / len(funded) / 365.25
-        this_year = str(datetime.utcnow().year)
+        this_year = str(stat_year([i["dateClose"] for i in funded], STAT_MIN_FUNDED))
         ytd = [i for i in funded if i["dateClose"][:4] == this_year]
         slug_of = lambda i: i.get("slug") or slugify(i["name"])
         tiles = "".join([
             dash_tile(f"${total_b}B", "Funding burned", f"raised by {len(funded)} dead AI companies", hero=True),
-            dash_tile(fmt_money_m(sum(i["fundingM"] for i in ytd)), f"Died in {this_year}", f"{len(ytd)} companies so far"),
+            dash_tile(fmt_money_m(sum(i["fundingM"] for i in ytd)), f"Died in {this_year}", f"{len(ytd)} companies" + (" so far" if this_year == str(datetime.utcnow().year) else "")),
             dash_tile(fmt_money_m(top["fundingM"]), "Most expensive death", esc(top["name"]), href=f"/dead/{slug_of(top)}/"),
             dash_tile(fmt_money_m(median_m), "Median raise", "for a failed AI startup"),
             dash_tile(fmt_burn(burn_day(fastest)) + "/day", "Fastest burn", esc(fastest["name"]), href=f"/dead/{slug_of(fastest)}/"),

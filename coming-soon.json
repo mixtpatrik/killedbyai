@@ -197,14 +197,5 @@
     "replacement": "Not named: OpenAI says 'the most capable cyber model available to you'",
     "link": "https://developers.openai.com/api/docs/deprecations",
     "description": "OpenAI's preview model for vetted security defenders, gpt-5.5-cyber-preview, leaves the API on February 1, 2027. The notice names no specific successor, only 'the most capable cyber model available to you.' Its predecessor, GPT-5.4-Cyber, is already in the graveyard."
-  },
-  {
-    "name": "Rocket (rocket.new)",
-    "dateAnnounced": "2026-11-29",
-    "dateShutdown": "2026-12-31",
-    "killedBy": "Rocket",
-    "replacement": "None named; users are told to download their code and data before December 31",
-    "link": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
-    "description": "The Gujarat-based vibe-coding platform, founded in 2021 as DhiWise and relaunched as Rocket in a June 2025 beta, shuts down on December 31. Co-founder and CEO Vishal Virani had a serious medical event in late September, and investors then cancelled a planned funding round. A spokesperson said the company had \"only a couple of months of runway left\" and could not launch the next version of its platform without him. Rocket has stopped selling plans and told users by email to download their code and data before the shutdown date. It had raised $25.2 million, including a $15 million seed round led by Salesforce Ventures, and says more than 1.5 million people have used the platform."
   }
 ]
